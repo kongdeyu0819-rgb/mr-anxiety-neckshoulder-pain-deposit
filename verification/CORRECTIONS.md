@@ -89,3 +89,23 @@ computation that contradicts the same log's power curve; it is not a source for
 the reported 1.129 and 1.089. See `verification/REVERSE_MR_POWER_NOTES.md`.
 
 `code/` and `results/` in the deposit are unchanged. No new analysis was run.
+
+
+## 2026-12-04 — Final reporting corrections (final public version)
+
+A further read-only audit before upload identified three reporting issues, all
+corrected before the final release:
+
+1. The abstract now qualifies the reverse-MR power statement ("uninformative
+   under an approximate power calculation") instead of reporting the 80% threshold
+   without qualification.
+2. "Recomputed from/with the archived parameters" in the Results and in Table S4(b)
+   was replaced by wording that does not imply the power calculation was repeated
+   for the final 25-variant instrument set.
+3. The Statistical Verification Record no longer claims that every reported
+   estimate is enumerated as a row; it states that heterogeneity statistics,
+   MR-Egger intercepts and reverse-MR power inputs are documented in the table
+   notes and in the archived outputs named in Section 6.
+
+No numerical result, instrument set, figure, or any file under `code/` or
+`results/` changed. No new data were collected and no new MR analysis was run.

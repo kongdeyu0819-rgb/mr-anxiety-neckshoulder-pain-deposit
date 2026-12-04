@@ -74,6 +74,10 @@ numeric values 1.129 and 1.089 are unchanged.
 
 ## 5. Files supplied
 
+Paths in this section refer to the public repository layout. In the accompanying
+analytical-output package the same files appear under `original_outputs/`;
+Section 6 of `STATISTICAL_VERIFICATION_RECORD.md` gives the full mapping.
+
 | File | Content |
 |---|---|
 | `run_log_04_05_v2.txt` | original reverse-MR and external-validation run log (not previously in the public deposit) |

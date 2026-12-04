@@ -4,9 +4,12 @@
 
 This record accompanies the point-by-point response. It was produced in response to the
 request to verify **all** reported statistical estimates against the original analytical
-outputs, not only the four examples identified in the editorial letter. Every estimate
-reported in the manuscript, Tables 1-3 and Tables S1-S7 is listed below with the archived
-file that carries it. No new analysis was run to produce this record; all figures are
+outputs, not only the four examples identified in the editorial letter. The 52 rows below
+list the reported MR estimates in the manuscript, Tables 1-3 and Tables S1-S7, each with
+the archived file that carries it. Heterogeneity statistics, MR-Egger intercepts and the
+reverse-MR power inputs are documented in the table notes and in the archived outputs
+named in Section 6 rather than enumerated as rows. No new analysis was run to produce
+this record; all figures are
 transcribed from deposited outputs or recomputed arithmetically from their printed values.
 
 ## 1. Verification procedure

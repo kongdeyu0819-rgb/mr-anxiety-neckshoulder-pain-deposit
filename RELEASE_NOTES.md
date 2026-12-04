@@ -43,3 +43,19 @@ No other scripts, result tables, metadata or figure files were changed.
   response letter were corrected as described in `CORRECTIONS.md`.
 - Files under `code/` and `results/` are unchanged. No new analysis was run and
   no new data were collected. Creators remain Anonymous for double-anonymous review.
+
+
+## 2026-12-04 — v1.0.10 (final referenced version)
+
+- Final reporting corrections: the abstract qualifies the reverse-MR power
+  statement; "Recomputed" wording was removed from the Results and Table S4(b);
+  the Statistical Verification Record states precisely which quantities are
+  enumerated as rows and which are documented in notes and archived outputs.
+- `CORRECTIONS.md` and `REVERSE_MR_POWER_NOTES.md` updated accordingly; the
+  latter now gives the repository-to-package path mapping.
+- `verification/STATISTICAL_VERIFICATION_RECORD.md` is byte-identical to the
+  accompanying Statistical Verification Record.
+- This is the version cited in the separate title page. v1.0.9 was an
+  intermediate evidence-only release and is superseded. Files under `code/`
+  and `results/` are unchanged. No new analysis was run and no new data were
+  collected. Creators remain Anonymous for double-anonymous review.

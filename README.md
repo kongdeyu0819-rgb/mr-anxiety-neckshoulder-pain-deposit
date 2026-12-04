@@ -119,3 +119,26 @@ combined R-squared cannot be reproduced from the deposited code and an earlier
 attribution is withdrawn, and the 3.095 power paragraph in the archived run log
 is a superseded early computation, not the source of the reported 1.129/1.089.
 No file under `code/` or `results/` was changed; no new analysis was run.
+
+
+## v1.0.10 — final reporting corrections (added 2026-12-04)
+
+A final read-only audit before upload identified three reporting issues, now
+corrected throughout the manuscript, the supplementary materials, the response
+letter, the cover letter and the Statistical Verification Record:
+
+- The abstract now qualifies the reverse-MR power statement ("uninformative
+  under an approximate power calculation") rather than reporting the 80%
+  threshold without qualification.
+- "Recomputed from/with the archived parameters" was replaced in the Results
+  and in Table S4(b), so that no wording implies power was recalculated for
+  the final 25-variant instrument set.
+- The Verification Record no longer claims that every reported estimate is
+  enumerated as a row; heterogeneity statistics, MR-Egger intercepts and
+  reverse-MR power inputs are documented in the table notes and in the
+  archived outputs named in Section 6.
+
+`CORRECTIONS.md` documents these corrections, and
+`REVERSE_MR_POWER_NOTES.md` now states the repository-to-package path mapping.
+No numerical result, instrument set, figure, or file under `code/` or
+`results/` was changed; no new analysis was run and no new data were collected.
