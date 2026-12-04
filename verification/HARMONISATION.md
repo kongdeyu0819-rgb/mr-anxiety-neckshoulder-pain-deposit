@@ -41,12 +41,17 @@ rest on the IVW estimator.
 
 Yes. The IVW, weighted-median and MR-Egger lines in Figure 2 were computed from
 the same 40 signed coefficient pairs and the same weights as the estimates in
-`results/verify_estimates.log`, which is the archived output of the verification
-script `verify_strict_threshold_estimates.py`. That script reads
-`real_snp_data.csv`, selects the 40 variants with `mr_keep = TRUE` and
-p < 5 × 10⁻⁸, fits IVW, a weighted median and a weighted MR-Egger regression on
-those signed pairs, and prints the results. The plotted lines are those fits;
-they are not fitted to a different variant set or to a re-oriented set.
+`results/verify_estimates.log`. The lines are drawn by `code/make_figures.py`
+(lines 44-67 and 118-132), supplied with this revision: it reads
+`real_snp_data.csv`, selects the same 40 variants, computes the IVW, weighted
+median and weighted MR-Egger slopes with the same estimators as
+`verify_strict_threshold_estimates.py`, and plots `b_ivw*x`, `b_wm*x` and
+`b_eg*x + ic_eg`. The printed estimates (IVW 1.249, WM 1.185, Egger 1.249)
+and the legend of the deposited TIFF agree. The TIFF itself was inspected for
+this revision: it shows one solid, one dashed and one dotted line, positive and
+negative SNP-exposure coefficients, and no figure number inside the image.
+The line coordinates were not exported separately; the plotting script and its
+input data are the reproducible record.
 
 ## Slope and intercept against the original output
 
@@ -70,9 +75,13 @@ SE = (ln 4.384 − ln 0.356) / 3.92 gives a two-sided p of approximately 0.728.
 
 Because the instruments were not oriented to the exposure-increasing allele,
 the MR-Egger fit is not the standard parameterisation, and its intercept cannot
-be interpreted as an average directional pleiotropy effect on a defined scale.
-We have restricted its use accordingly and have not used it to support the
-primary association. The 40-variant primary estimates are carried by a Python
+be interpreted as an average directional pleiotropy *effect size* on a defined
+scale. The manuscript therefore reports the near-zero intercept (p = 0.979)
+only as a descriptive diagnostic and as a statement that there is no statistical
+evidence of directional pleiotropy; it draws no quantitative pleiotropy estimate
+from the intercept and does not use it to support the primary association,
+which rests on IVW. This is the sense in which the phrase "used only to test
+directional pleiotropy" in the Methods and response letter should be read. The 40-variant primary estimates are carried by a Python
 verification output and the harmonised variant-level data rather than by a saved
 R/TwoSampleMR session; this is disclosed in the response letter and in the
 Statistical Verification Record.

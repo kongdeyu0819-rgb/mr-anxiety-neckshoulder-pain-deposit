@@ -1,0 +1,164 @@
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+TwoSampleMR version 0.7.8 
+
+ [>] New authentication requirements: https://mrcieu.github.io/ieugwasr/articles/guide.html#authentication.
+ [>] Major upgrades to our servers completed to improve service and stability.
+ [>] We need your help to shape our emerging roadmap!
+     Please take 2 minutes to give us feedback -
+     https://forms.office.com/e/eSr7EFAfCG
+
+Attaching package: 'MendelianRandomization'
+
+The following objects are masked from 'package:TwoSampleMR':
+
+    mr_ivw, mr_median
+
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+========================================================
+  COMBINED ANALYSIS: 02 + 03 + 06
+  Start: 2026-06-18 18:51:23 
+========================================================
+
+
+########## ANALYSIS 02: PHENOTYPE COMPARISON ##########
+
+--- 02.1: PGC-MDD (ieu-a-1187) -> CNSP ---
+MDD instruments (p<5e-8): 35 
+MDD F-stat: mean = 37.2 min = 30.4 
+Extracting data for 35 SNP(s) from 1 GWAS(s)
+Querying id chunk 1 of 1
+Querying variant chunk 1 of 1
+Finding proxies for 4 SNPs in outcome ukb-b-16118
+Extracting data for 4 SNP(s) from 1 GWAS(s)
+Querying id chunk 1 of 1
+Querying variant chunk 1 of 1
+MDD outcome SNPs matched: 35 
+Harmonising Major Depressive Disorder || id:ieu-a-1187 (ieu-a-1187) and Neck/shoulder pain for 3+ months || id:ukb-b-16118 (ukb-b-16118)
+Removing the following SNPs for being palindromic with intermediate allele frequencies:
+rs1363104, rs34215985, rs62099069
+MDD harmonized pairs: 35 
+Analysing 'ieu-a-1187' on 'ukb-b-16118'
+
+MDD -> CNSP MR Results:
+                                     method nsnp           b         se
+1 Inverse variance weighted (fixed effects)   32  0.01906829 0.01195100
+2                           Weighted median   32  0.02227620 0.01690266
+3                      MR Egger (bootstrap)   32 -0.01221164 0.05502651
+       pval        OR  OR_lower OR_upper
+1 0.1105916 1.0192513 0.9956538 1.043408
+2 0.1875336 1.0225262 0.9892057 1.056969
+3 0.4180000 0.9878626 0.8868640 1.100363
+
+MDD Heterogeneity Q_pval: 0.518 
+MDD MR-Egger intercept p: 0.484 
+Running MR-PRESSO for MDD...
+
+MDD MR-PRESSO:
+       Exposure       MR Analysis Causal Estimate        Sd   T-stat    P-value
+1 beta.exposure               Raw       0.0199638 0.0107585 1.855629 0.07219239
+2 beta.exposure Outlier-corrected              NA        NA       NA         NA
+Warning messages:
+1: In `[.data.table`(d, !duplicated(proxy_snp.outcome), , by = outcome) :
+  Ignoring by/keyby because 'j' is not supplied
+2: In mr_presso(BetaOutcome = "beta.outcome", BetaExposure = "beta.exposure",  :
+  No outlier were identified, therefore the results for the outlier-corrected MR are set to NA
+
+--- 02.2: GP-ANXD (ukb-b-6991) -> CNSP (replication) ---
+GP-ANXD instruments (p<1e-5): 191 
+Extracting data for 191 SNP(s) from 1 GWAS(s)
+Querying id chunk 1 of 1
+Querying variant chunk 1 of 3
+Querying variant chunk 2 of 3
+Querying variant chunk 3 of 3
+Harmonising Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991 (ukb-b-6991) and Neck/shoulder pain for 3+ months || id:ukb-b-16118 (ukb-b-16118)
+Removing the following SNPs for incompatible alleles:
+rs28752924
+Removing the following SNPs for being palindromic with intermediate allele frequencies:
+rs10143492, rs11684730, rs12309594, rs1441102, rs2876520, rs393488, rs4662297, rs7518926, rs7618264
+Analysing 'ukb-b-6991' on 'ukb-b-16118'
+
+GP-ANXD -> CNSP MR Results:
+                                     method nsnp         b         se
+1 Inverse variance weighted (fixed effects)  182 0.1738809 0.02960490
+2                           Weighted median  182 0.1945934 0.04547724
+3                      MR Egger (bootstrap)  182 0.1037241 0.09662374
+          pval       OR  OR_lower OR_upper
+1 4.269878e-09 1.189914 1.1228334 1.261002
+2 1.878034e-05 1.214817 1.1112195 1.328073
+3 1.320000e-01 1.109294 0.9179077 1.340586
+
+GP-ANXD Heterogeneity Q_pval: 0.0703 
+GP-ANXD MR-Egger intercept p: 0.225 
+
+========================================================
+  PHENOTYPE COMPARISON: GP-ANXD vs PGC-MDD -> CNSP
+========================================================
+                    Phenotype    Dataset NSNP IVW_OR        IVW_CI    IVW_P
+    GP-ANXD (GP consultation) ukb-b-6991  182  1.190 (1.123-1.261) 4.27e-09
+ PGC-MDD (clinical diagnosis) ieu-a-1187   32  1.019 (0.996-1.043) 1.11e-01
+ WM_OR     WM_P Egger_OR Egger_intercept_P
+ 1.215 1.88e-05    1.109             0.225
+ 1.023 1.88e-01    0.988             0.484
+
+>>> Analysis 02 COMPLETE <<<
+
+
+########## ANALYSIS 03: MVMR ##########
+
+--- 03.1: Extract instruments ---
+
+Depression (ieu-a-1187):
+Depression SNPs (p<5e-8): 35 
+  Mean F: 37.2 
+
+Anxiety datasets:
+ukb-b-17243 failed: argument is of length zero 
+ukb-b-17243 SNPs: 0 
+ebi-a-GCST90038651 failed: argument is of length zero 
+ebi-a-GCST90038651 SNPs: 0 
+finn-b-KRA_PSY_ANXIETY failed: argument is of length zero 
+finn-b-KRA_PSY_ANXIETY SNPs: 0 
+
+Best anxiety dataset: ukb-b-17243 with 0 SNPs
+Insufficient anxiety SNPs at p<5e-8, trying p<1e-5...
+Found anxiety SNPs at p<1e-5: ukb-b-17243 n = 12 
+
+--- 03.2: Build MVMR dataset ---
+Total unique SNPs (union): 47 
+Extracting data for 47 SNP(s) from 1 GWAS(s)
+Querying id chunk 1 of 1
+Querying variant chunk 1 of 1
+Finding proxies for 4 SNPs in outcome ukb-b-16118
+Extracting data for 4 SNP(s) from 1 GWAS(s)
+Querying id chunk 1 of 1
+Querying variant chunk 1 of 1
+Outcome SNPs matched: 47 
+Extracting data for 35 SNP(s) from 1 GWAS(s)
+Querying id chunk 1 of 1
+Querying variant chunk 1 of 1
+Finding proxies for 5 SNPs in outcome ukb-b-17243
+Extracting data for 5 SNP(s) from 1 GWAS(s)
+Querying id chunk 1 of 1
+Querying variant chunk 1 of 1
+Error in data.frame(SNP = anx_extra$SNP, beta.exposure = anx_extra$beta.outcome,  : 
+  arguments imply differing number of rows: 34, 0, 1
+In addition: Warning messages:
+1: In `[.data.table`(d, !duplicated(proxy_snp.outcome), , by = outcome) :
+  Ignoring by/keyby because 'j' is not supplied
+2: In `[.data.table`(d, !duplicated(proxy_snp.outcome), , by = outcome) :
+  Ignoring by/keyby because 'j' is not supplied
+Execution halted

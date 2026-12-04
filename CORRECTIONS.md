@@ -24,7 +24,7 @@ The manuscript, Table 1, Table S1 and the legends of Figures 2 and S1 now use th
 
 ## 2026-12-04 — Statistical verification and reporting corrections (sixth submission)
 
-Every estimate reported in the manuscript, Tables 1-3 and Tables S1-S6 was checked
+Every estimate reported in the manuscript, Tables 1-3 and Tables S1-S7 was checked
 against the deposited outputs. The full record is `verification/STATISTICAL_VERIFICATION_RECORD.md`;
 the arithmetic is reproducible with `verification/statistical_verification_script.py`, and
 `verification/p_value_reconciliation.csv` maps each archived p value to the value now reported.
@@ -57,3 +57,35 @@ the arithmetic is reproducible with `verification/statistical_verification_scrip
 No new data were collected and no new Mendelian randomisation analysis was run. The primary
 analysis, the instrument sets, the direction of the findings and all files under `code/` and
 `results/` are unchanged.
+
+
+## 2026-12-04 — Additional source files and two clarifications (same sixth submission)
+
+Following a further read-only audit before upload, the following were added to the
+accompanying package and to this public version. All are pre-existing files; none
+was created for this revision.
+
+- `verification/code/make_figures.py` — draws the three Figure 2 regression lines
+  from the harmonised variant-level data.
+- `verification/original_outputs/06_ANXD_to_BMI_MR.csv`,
+  `06_BMI_to_CNSP_MR.csv`, `06_ANXD_to_CRP_MR.csv`, `06_CRP_to_CNSP_MR.csv` —
+  step-specific mediation outputs for the BMI and CRP rows of Table S7.
+- `verification/original_outputs/run_log_02_03_06.txt`,
+  `01_严格阈值对比分析报告.md`, `submitted_version_full_text.txt` — the sources
+  cited for the two Cochran's Q p values, the MR-Egger intercept p value and the
+  original wording of the withdrawn bootstrap interval.
+- `verification/CORRECTIONS.md` — this record, so that the 2026-11-08 power
+  correction can be read from the uploaded package.
+
+Two statements were withdrawn from the explanatory notes. The derivation of the
+combined R-squared (0.001152) cannot be reproduced from the deposited code: an
+earlier note attributed it to `sum(F_stat/(F_stat+n-2))`, but
+`code/01_strict_threshold_comparison.R` line 75 uses `nrow(dat_strict)-2` and
+cannot yield that value. The value is retained only as the fixed archived input
+printed in the run log, and the power estimates are described as conditional and
+approximate. In addition, the power paragraph of `run_log_04_05_v2.txt`
+(3.095 at 80% power, "Null finding is INCONCLUSIVE") is a superseded early
+computation that contradicts the same log's power curve; it is not a source for
+the reported 1.129 and 1.089. See `verification/REVERSE_MR_POWER_NOTES.md`.
+
+`code/` and `results/` in the deposit are unchanged. No new analysis was run.

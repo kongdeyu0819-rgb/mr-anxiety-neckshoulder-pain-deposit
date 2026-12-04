@@ -102,3 +102,20 @@ The files under `verification/original_outputs/` and `verification/code/` are co
 the corresponding files under `results/` and `code/`, grouped so that the verification
 chain can be followed in one directory. See `CORRECTIONS.md` for the 2026-12-04 reporting
 corrections.
+
+
+## v1.0.9 — additional source files (added 2026-12-04)
+
+`verification/` was expanded after a further read-only audit before upload. It
+now also contains `CORRECTIONS.md`, `code/make_figures.py` (the script that draws
+the three Figure 2 regression lines), the BMI and CRP step-specific mediation
+outputs, and the three historical outputs cited as sources in the Statistical
+Verification Record (`run_log_02_03_06.txt`, `01_严格阈值对比分析报告.md` and
+`submitted_version_full_text.txt`). The verification record now lists 52 estimate
+rows including the six Table S7 step-specific estimates.
+
+`REVERSE_MR_POWER_NOTES.md` records two corrections: the derivation of the
+combined R-squared cannot be reproduced from the deposited code and an earlier
+attribution is withdrawn, and the 3.095 power paragraph in the archived run log
+is a superseded early computation, not the source of the reported 1.129/1.089.
+No file under `code/` or `results/` was changed; no new analysis was run.

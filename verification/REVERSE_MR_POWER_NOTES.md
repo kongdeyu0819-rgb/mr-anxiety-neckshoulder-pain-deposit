@@ -19,10 +19,14 @@ Total R-squared: 0.001152
 Mean F: 21.4 Min F: 19.5
 ```
 
-The combined R² was computed in that R analysis by summing the per-variant
-variance explained from the instrument F statistics, using the same approach as
-`code/01_strict_threshold_comparison.R`, which contains the expression
-`total_r2 <- sum(F_stat / (F_stat + n - 2))`. The power script
+We cannot reproduce the derivation of 0.001152 from the deposited code.
+The value is printed as a total in the archived run log, but the per-variant
+contributions were not exported. An earlier version of this note attributed it
+to `sum(F_stat / (F_stat + n - 2))` by analogy with
+`code/01_strict_threshold_comparison.R`; that script (line 75) in fact uses
+`nrow(dat_strict) - 2`, the number of instruments, as its denominator and
+cannot yield 0.001152. **That attribution is withdrawn.** The deposited power
+script
 `code/04_reverse_MR_power_calculation.R` then takes R² = 0.001152 as a fixed
 archived input, together with N = 459,560 and two-sided α = 0.05, and solves the
 Brion IVW power approximation for the minimum detectable odds ratio. It returns
@@ -77,3 +81,26 @@ numeric values 1.129 and 1.089 are unchanged.
 | `results/04_reverse_MR_power_analysis.csv` | minimum detectable ORs |
 | `results/04_reverse_MR_power_curve.csv` | full power curve |
 | `results/04_reverse_MR_actual_results.csv` | 25-variant reverse-MR estimates |
+
+## 6. The power paragraph in the archived run log is superseded
+
+`run_log_04_05_v2.txt` (supplied with this revision) is an early run of the
+reverse-MR analysis. Lines 65-90 of that log print a minimum detectable OR of
+**3.095 at 80% power** and **2.971 at 50% power**, followed by "LIMITED POWER:
+Could only detect OR > 3.1 at 80%" and "Null finding is INCONCLUSIVE". Those
+lines are **not** used as the power result in the manuscript, for two reasons.
+
+First, they are internally inconsistent with the same log's own power curve
+(lines 69-80): it prints 59.2% power at OR = 1.1 and 98.7% at OR = 1.2, which
+is incompatible with an 80%-power threshold of 3.095. Second, the power
+calculation was corrected on 8 November 2026: `code/04_reverse_MR_power_calculation.R`
+now uses the archived fixed parameters (N = 459,560, R² = 0.001152, two-sided
+α = 0.05), reproduces the archived power curve exactly, and returns 1.129 at
+80% power and 1.089 at 50% power. The correction is recorded in `CORRECTIONS.md`,
+which is supplied with this revision and included in the public deposit.
+
+The run log is retained unchanged because its instrument selection, F statistics,
+combined R² and harmonisation record are original outputs. Its power paragraph is
+a superseded historical computation and is explicitly not a source for the
+reported minimum detectable odds ratios. Table S4(b) and Section 3 of the
+response letter state the same.

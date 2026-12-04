@@ -5,7 +5,7 @@
 This record accompanies the point-by-point response. It was produced in response to the
 request to verify **all** reported statistical estimates against the original analytical
 outputs, not only the four examples identified in the editorial letter. Every estimate
-reported in the manuscript, Tables 1-3 and Tables S1-S6 is listed below with the archived
+reported in the manuscript, Tables 1-3 and Tables S1-S7 is listed below with the archived
 file that carries it. No new analysis was run to produce this record; all figures are
 transcribed from deposited outputs or recomputed arithmetically from their printed values.
 
@@ -20,7 +20,9 @@ MR-Egger intercept) were checked against the corresponding line of the archived 
 
 ## 2. Result of the full scan
 
-The scan covered 46 reported estimate rows. Apart from the MR-Egger rows discussed in
+The scan covered 52 reported estimate rows: 41 non-Egger rows with an
+interval in Section 2.1, the five MR-Egger rows in Section 3, and the six
+step-specific estimates of Table S7 in Section 2.2. Apart from the MR-Egger rows discussed in
 Section 3, every reported odds ratio, confidence interval and p value is mutually
 consistent with its archived output within rounding. One row (Table S1, relaxed-threshold
 weighted mode) had no supporting output in any deposited file and has been withdrawn.
@@ -41,7 +43,7 @@ weighted mode) had no supporting output in any deposited file and has been withd
 | Table S1 | Primary Cochran's Q | — | — | 0.22 | — | CI/p unavailable (explained in record) | `verify_estimates.log` |
 | Table S1 | Relaxed IVW | 1.19 | 1.123–1.261 | 4.27e-09 | 4.02e-09 | consistent | `02_GPANXD_to_CNSP_MR_results.csv` |
 | Table S1 | Relaxed weighted median | 1.215 | 1.111–1.328 | 1.88e-05 | 1.88e-05 | consistent | `02_GPANXD_to_CNSP_MR_results.csv` |
-| Table S1 | Relaxed weighted mode | 1.193 | 0.877–1.622 | 0.263 | 0.261 | consistent | `NO ARCHIVED OUTPUT` |
+| Table S1 | Relaxed weighted mode | 1.193 | 0.877–1.622 | 0.263 | 0.261 | withdrawn — no archived source | `NO ARCHIVED OUTPUT` |
 | Table S1 | Relaxed MR-Egger intercept | — | — | 0.225 | — | CI/p unavailable (explained in record) | `run_log_02_03_06.txt` |
 | Table S1 | Relaxed Cochran's Q | — | — | 0.066 | — | CI/p unavailable (explained in record) | `01_严格阈值对比分析报告.md` |
 | Table S2 | GP-ANXD IVW | 1.19 | 1.123–1.261 | 4.27e-09 | 4.02e-09 | consistent | `02_GPANXD_to_CNSP_MR_results.csv` |
@@ -72,6 +74,23 @@ weighted mode) had no supporting output in any deposited file and has been withd
 | Results / S3 | MVMR anxiety direct effect | 1.549 | 0.171–14.035 | 0.7 | 0.697 | consistent | `03_MVMR_results_summary.csv` |
 
 Rows in which a confidence interval or p value is absent are addressed in Section 4.
+
+### 2.2 Table S7 step-specific estimates (no intervals reported)
+
+| Location | Estimate | OR | Reported p | Verdict | Archived source |
+|---|---|---|---|---|---|
+| Table S7 | Insomnia, step 1 | 1.517 | 1.45e-80 | value matches archived output; no CI | `original_outputs/06_ANXD_to_Insomnia_MR.csv` |
+| Table S7 | Insomnia, step 2 | 1.164 | 2.36e-06 | value matches archived output; no CI | `original_outputs/06_Insomnia_to_CNSP_MR.csv` |
+| Table S7 | BMI, step 1 | 1.209 | 0.002 | value matches archived output; no CI | `original_outputs/06_ANXD_to_BMI_MR.csv` |
+| Table S7 | BMI, step 2 | 1.017 | 0.084 | value matches archived output; no CI | `original_outputs/06_BMI_to_CNSP_MR.csv` |
+| Table S7 | CRP, step 1 | 1.066 | 0.304 | value matches archived output; no CI | `original_outputs/06_ANXD_to_CRP_MR.csv` |
+| Table S7 | CRP, step 2 | 0.999 | 0.826 | value matches archived output; no CI | `original_outputs/06_CRP_to_CNSP_MR.csv` |
+
+These six rows report the primary IVW estimator and carry no confidence
+interval, so the interval-based p-value check of Section 1 does not apply.
+The archived `06_ANXD_to_CRP_MR.csv` also contains a secondary step-1
+weighted-median p value of 0.0063; Table S7 states that its interpretation
+column refers to the primary IVW estimator throughout.
 
 ## 3. The MR-Egger p values: different statistical procedures
 
@@ -166,4 +185,15 @@ been added beneath Tables 1, S1 and S6.
 | `REVERSE_MR_POWER_NOTES.md` | how the combined R-squared was obtained and the limits of the power approximation |
 | `MEDIATION_WITHDRAWAL.md` | provenance of the withdrawn bootstrap interval and the quantitative mediation result |
 | `INSTRUMENT_LISTS.md` | instrument sets and counts used in each analysis |
+| `CORRECTIONS.md` | dated record of corrections, including the 2026-11-08 power correction that supersedes the 3.095 paragraph in the run log |
+| `code/make_figures.py` | script that draws the three regression lines in Figure 2 from `original_outputs/real_snp_data.csv` |
+| `original_outputs/run_log_02_03_06.txt` | archived source of Cochran's Q p = 0.0703 and MR-Egger intercept p = 0.225 |
+| `original_outputs/01_严格阈值对比分析报告.md` | archived source of Cochran's Q p = 0.066 |
+| `original_outputs/submitted_version_full_text.txt` | line 62, the original wording of the withdrawn bootstrap interval |
+| `original_outputs/06_ANXD_to_BMI_MR.csv`, `06_BMI_to_CNSP_MR.csv`, `06_ANXD_to_CRP_MR.csv`, `06_CRP_to_CNSP_MR.csv` | step-specific mediation outputs for the BMI and CRP rows of Table S7 |
+
+Paths in this record correspond to the accompanying package as follows:
+`results/...` in the prose refers to `original_outputs/...`, and `code/...`
+refers to `code/...` in the same package. Every file named in this record is
+present in the package and in the public deposit.
 

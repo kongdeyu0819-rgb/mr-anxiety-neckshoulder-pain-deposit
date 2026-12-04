@@ -30,3 +30,16 @@ No other scripts, result tables, metadata or figure files were changed.
   reporting corrections; `.zenodo.json` notes the availability of the verification package.
 - Files under `code/` and `results/` are unchanged. No new analysis was run and no new
   data were collected. Creators remain Anonymous for double-anonymous review.
+
+
+## 2026-12-04 — v1.0.9
+
+- Expanded `verification/` with the additional source files named in the
+  Statistical Verification Record and the response letter, including the
+  Figure 2 plotting script, the BMI/CRP step-specific outputs, the three
+  historical outputs and `CORRECTIONS.md`.
+- The Statistical Verification Record now covers 52 estimate rows (Tables 1-3,
+  S1-S7). `REVERSE_MR_POWER_NOTES.md`, `HARMONISATION.md`, Table S4(b) and the
+  response letter were corrected as described in `CORRECTIONS.md`.
+- Files under `code/` and `results/` are unchanged. No new analysis was run and
+  no new data were collected. Creators remain Anonymous for double-anonymous review.
