@@ -81,3 +81,24 @@ intercept p = 0.979) and Cochran's Q = 45.5 (df = 39, p = 0.220). The CSV result
 tables for the 182-instrument analysis correspond to the relaxed-threshold
 sensitivity analysis (IVW OR = 1.190). See `CORRECTIONS.md` for the 2026-11-18
 correction of the primary-analysis figures.
+
+## Verification materials (added 2026-12-04, v1.0.8)
+
+`verification/` holds the analytical-output package supplied for editorial
+verification with the sixth submission. It contains:
+
+- `STATISTICAL_VERIFICATION_RECORD.md` — line-by-line verification of all 46 reported
+  estimate rows against their archived source;
+- `statistical_verification_script.py` and `p_value_reconciliation.csv` — the arithmetic
+  used for the verification and the archived-to-reported p-value mapping;
+- `INSTRUMENT_LISTS.md`, `HARMONISATION.md`, `REVERSE_MR_POWER_NOTES.md` and
+  `MEDIATION_WITHDRAWAL.md` — instrument counts, allele-harmonisation procedure,
+  reverse-MR power derivation and the withdrawal of the quantitative mediation finding;
+- `original_outputs/` — the original result files, the reverse-MR run log, the
+  verification log and the strict-threshold verification script used in the checks;
+- `code/` — copies of the four analysis scripts referred to in those notes.
+
+The files under `verification/original_outputs/` and `verification/code/` are copies of
+the corresponding files under `results/` and `code/`, grouped so that the verification
+chain can be followed in one directory. See `CORRECTIONS.md` for the 2026-12-04 reporting
+corrections.

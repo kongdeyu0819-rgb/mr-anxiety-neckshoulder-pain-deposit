@@ -1,0 +1,6 @@
+location,archived_file,method_label,nsnp,b,se,p_as_archived,p_two_sided_from_b_se,p_two_sided_from_printed_CI,p_now_reported,OR,CI_low,CI_high,action
+"Table S1, relaxed-threshold MR-Egger",02_GPANXD_to_CNSP_MR_results.csv,MR Egger (bootstrap),182,0.1037241294,0.09662374033,0.132,0.2831,0.2846,0.283,1.109,0.918,1.341,p unified to two-sided Wald on the same b/se as the CI
+"Table S4(a), reverse MR-Egger",04_reverse_MR_actual_results.csv,MR Egger (bootstrap),25,-0.02976898115,0.05719867806,0.292,0.6028,0.6067,0.603,0.971,0.868,1.086,p unified to two-sided Wald on the same b/se as the CI
+"Table S5, FinnGen MR-Egger",05_FinnGen_anxiety_to_CNSP.csv,MR Egger (bootstrap),41,-0.002372979576,0.01522712176,0.44,0.8762,0.8962,0.876,0.998,0.968,1.028,p unified to two-sided Wald on the same b/se as the CI
+"Table S5, EBI MR-Egger",05_EBI_anxiety_to_CNSP.csv,MR Egger (bootstrap),27,0.5357118764,0.9548683864,0.292,0.5748,0.5746,0.575,1.709,0.263,11.103,p unified to two-sided Wald on the same b/se as the CI
+"Table S5, UK Biobank MR-Egger",05_UKB_anxiety_to_CNSP.csv,MR Egger (bootstrap),12,0.4899794743,2.01606228,0.39,0.8080,0.8083,0.808,1.632,0.031,84.899,p unified to two-sided Wald on the same b/se as the CI

@@ -19,3 +19,14 @@ Before publishing, note that Zenodo's GitHub integration may still expose the Gi
 - `README.md` now identifies the 182-instrument result tables as the relaxed-threshold sensitivity analysis.
 
 No other scripts, result tables, metadata or figure files were changed.
+
+## 2026-12-04 — v1.0.8
+
+- Added `verification/`: the Statistical Verification Record, the recomputation script,
+  the p-value reconciliation table, instrument lists, harmonisation and reverse-MR power
+  notes, the mediation withdrawal note, the reverse-MR run log, and grouped copies of the
+  result files and scripts used in the line-by-line verification (30 files).
+- `CORRECTIONS.md` and `README.md` now record the 2026-12-04 statistical verification and
+  reporting corrections; `.zenodo.json` notes the availability of the verification package.
+- Files under `code/` and `results/` are unchanged. No new analysis was run and no new
+  data were collected. Creators remain Anonymous for double-anonymous review.

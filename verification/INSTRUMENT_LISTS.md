@@ -1,0 +1,36 @@
+# Instrument lists and counts
+
+**Manuscript 3082992 | Sixth submission | 4 December 2026**
+
+This note identifies the instrument set used in each analysis, its size and the
+archived file that carries it. Counts are transcribed from the deposited outputs;
+none has been reconstructed.
+
+| Analysis | Instruments | Count | Archived source |
+|---|---|---|---|
+| Primary forward MR (GP-ANXD → CNSP), p < 5 × 10⁻⁸ | Non-ambiguous, harmonised, genome-wide significant GP-ANXD variants | **40** | `results/verify_estimates.log`; variant-level data in `results/real_snp_data.csv` |
+| Relaxed-threshold sensitivity analysis, p < 1 × 10⁻⁵ | GP-ANXD variants | **182** | `results/02_GPANXD_to_CNSP_MR_results.csv` |
+| Outcome-side cross-design analysis (FinnGen R12 cervicalgia and shoulder lesions) | The same 40 non-ambiguous GP-ANXD variants | **40** | `results/07_cross_design_FinnGen_outcome_results.csv` |
+| Exposure-side replication: FinnGen anxiety disorders | finn-b-KRA_PSY_ANXIETY | **41** | `results/05_FinnGen_anxiety_to_CNSP.csv` |
+| Exposure-side replication: EBI anxiety | ebi-a-GCST90038651 | **27** | `results/05_EBI_anxiety_to_CNSP.csv` |
+| Exposure-side replication: UKB anxiety/panic | ukb-b-17243 | **12** | `results/05_UKB_anxiety_to_CNSP.csv` |
+| Reverse MR (CNSP → GP-ANXD) | CNSP variants at p < 1 × 10⁻⁵: 26 selected, one (rs4973076) removed as an ambiguous palindromic variant during harmonisation, leaving **25** in every reported estimate | **26 / 25** | `results/04_reverse_MR_actual_results.csv`; `run_log_04_05_v2.txt` (supplied with this revision) |
+| Reverse-MR power calculation | Pre-harmonisation set used for the archived combined R² | **26** | `code/04_reverse_MR_power_calculation.R`; `results/04_reverse_MR_power_analysis.csv` |
+| Mediation, step 1 (GP-ANXD → insomnia) | GP-ANXD variants at p < 1 × 10⁻⁵ | **182** | `results/06_ANXD_to_Insomnia_MR.csv` |
+| Mediation, step 2 (insomnia → CNSP) | Insomnia variants | **39** | `results/06_Insomnia_to_CNSP_MR.csv` |
+| Multivariable MR | Shared GP-ANXD / PGC-MDD instruments | **34** | `results/03_MVMR_results_summary.csv` |
+| Phenotype comparison (PGC-MDD → CNSP) | PGC-MDD instruments | **32** | `results/02_MDD_to_CNSP_MR_results.csv` |
+
+Two clarifications follow from this list. The FinnGen anxiety-exposure analysis used
+**41** instruments whereas the primary analysis used **40**; the fifth submission
+described them as the same number, and that statement has been corrected in the
+Results and Discussion. The exposure-side and outcome-side cross-design analyses
+are not symmetric: the former replaces the exposure, the latter keeps the
+UK Biobank-derived exposure instruments and replaces only the outcome. The
+fifth submission said that "neither side of the analysis touches UK Biobank
+participants", which has also been corrected.
+
+The mediation steps used 182 and 39 instruments respectively and are therefore
+not compatible with the 40-instrument primary analysis; this is one of the
+reasons the quantitative mediation result has been withdrawn (see
+`MEDIATION_WITHDRAWAL.md`).
