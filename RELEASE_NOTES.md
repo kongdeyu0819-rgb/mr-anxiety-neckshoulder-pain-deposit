@@ -59,3 +59,19 @@ No other scripts, result tables, metadata or figure files were changed.
   intermediate evidence-only release and is superseded. Files under `code/`
   and `results/` are unchanged. No new analysis was run and no new data were
   collected. Creators remain Anonymous for double-anonymous review.
+
+
+## 2026-12-04 — v1.0.11 (cited version)
+
+- The relaxed-threshold Cochran's Q p reported in the Results text and Table S1
+  was aligned to 0.0703 from `run_log_02_03_06.txt`, the same archived run as
+  the relaxed IVW, weighted median and MR-Egger intercept, so those four
+  diagnostics are same-source. The alternative archived value 0.066
+  (`01_严格阈值对比分析报告.md`, Q = 210.42) is retained unchanged and disclosed.
+- `CORRECTIONS.md` and `verification/STATISTICAL_VERIFICATION_RECORD.md` were
+  updated accordingly; the verification script was kept byte-consistent with
+  the record it produces.
+- This is the version cited in the separate title page. v1.0.10 remains the
+  final reporting-correction version and is superseded only by this source
+  attribution. Files under `code/` and `results/` are unchanged; no new
+  analysis was run and no new data were collected. Creators remain Anonymous.

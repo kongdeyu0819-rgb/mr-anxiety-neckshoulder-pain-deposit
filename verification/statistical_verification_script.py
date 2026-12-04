@@ -77,7 +77,7 @@ REPORTED = [
     ("Table S1", "Relaxed weighted median", 1.215, 1.111, 1.328, 1.88e-5, "02_GPANXD_to_CNSP_MR_results.csv", ""),
     ("Table S1", "Relaxed weighted mode", 1.193, 0.877, 1.622, 0.263, "NO ARCHIVED OUTPUT", "row has no supporting output; withdrawn"),
     ("Table S1", "Relaxed MR-Egger intercept", None, None, None, 0.225, "run_log_02_03_06.txt", "also 01_严格阈值对比分析报告.md; verify_estimates.log gives 0.78"),
-    ("Table S1", "Relaxed Cochran's Q", None, None, None, 0.066, "01_严格阈值对比分析报告.md", "Q=210.42; run_log_02_03_06.txt gives 0.0703; verify_estimates.log gives Q=210.4"),
+    ("Table S1", "Relaxed Cochran's Q", None, None, None, 0.0703, "run_log_02_03_06.txt", "same run as IVW/WM/intercept; 01_严格阈值对比分析报告.md gives 0.066; verify_estimates.log gives Q=210.4"),
     # Table S2
     ("Table S2", "GP-ANXD IVW", 1.190, 1.123, 1.261, 4.27e-9, "02_GPANXD_to_CNSP_MR_results.csv", ""),
     ("Table S2", "GP-ANXD weighted median", 1.215, None, None, 1.88e-5, "02_phenotype_comparison_summary.csv", "CI not printed in this summary"),
@@ -259,13 +259,14 @@ L.append("  Q = 210.4). The manuscript uses the TwoSampleMR output `02_GPANXD_to
 L.append("  as its source for Table S1; `verify_estimates.log` is a verification-script output for")
 L.append("  the 40-instrument primary set and is not used as the source of the relaxed-threshold")
 L.append("  rows. This is now stated explicitly in the table note.")
-L.append("- **Relaxed-threshold heterogeneity and intercept.** The reported Cochran's Q p = 0.066")
-L.append("  is taken from `01_严格阈值对比分析报告.md` (Q = 210.42) while `run_log_02_03_06.txt`")
-L.append("  prints 0.0703 for the same Q; `verify_estimates.log` prints Q = 210.4 but gives an")
-L.append("  MR-Egger intercept p of 0.78, whereas `run_log_02_03_06.txt` gives 0.225, the value")
-L.append("  used in the manuscript. These are alternative computations of the same diagnostic and")
-L.append("  are disclosed here so that the source of each printed value is unambiguous. We have not")
-L.append("  changed the reported values, because both are traceable to an archived output.")
+L.append("- **Relaxed-threshold heterogeneity and intercept.** The reported Cochran's Q p = 0.0703")
+L.append("  is taken from `run_log_02_03_06.txt`, the same archived run that supplies the")
+L.append("  relaxed-threshold IVW, weighted median and MR-Egger intercept (0.225), so those four")
+L.append("  diagnostics are same-source. An alternative output, `01_严格阈值对比分析报告.md`")
+L.append("  (Q = 210.42), prints 0.066 for the same Q; `verify_estimates.log` prints Q = 210.4 and")
+L.append("  an MR-Egger intercept p of 0.78. These are alternative computations of the same")
+L.append("  diagnostics and are disclosed here so that the source of each printed value is")
+L.append("  unambiguous. The reported Q p of 0.0703 is same-source; no archived output was altered.")
 L.append("- **Primary 40-instrument set.** The complete set of primary estimates is carried by")
 L.append("  `verify_estimates.log` together with the variant-level data in `real_snp_data.csv`.")
 L.append("  There is no saved R/TwoSampleMR session for this set; the verification script recomputed")

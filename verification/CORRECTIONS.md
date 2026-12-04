@@ -109,3 +109,20 @@ corrected before the final release:
 
 No numerical result, instrument set, figure, or any file under `code/` or
 `results/` changed. No new data were collected and no new MR analysis was run.
+
+
+## 2026-12-04 — Same-source relaxed-threshold diagnostic (v1.0.11)
+
+The relaxed-threshold Cochran's Q p reported in the Results text and Table S1
+was changed from 0.066 to 0.0703. The value 0.0703 is printed in
+`verification/original_outputs/run_log_02_03_06.txt`, the same archived run that
+supplies the relaxed-threshold IVW (OR 1.190), weighted median (OR 1.215) and
+MR-Egger intercept (p 0.225). The four relaxed-threshold diagnostics in the
+Results text and Table S1 are therefore taken from one run. The alternative
+value 0.066 remains in `verification/original_outputs/01_严格阈值对比分析报告.md`
+(Q = 210.42) and is retained unchanged as an original output; it is disclosed in
+the Statistical Verification Record and is not the reported value. No numerical
+estimate, instrument set, figure, code file or result table changed, and no new
+Mendelian randomisation analysis was run; only the source attribution of one
+already-reported heterogeneity diagnostic was aligned to the same run as the
+other rows.

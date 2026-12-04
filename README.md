@@ -142,3 +142,20 @@ letter, the cover letter and the Statistical Verification Record:
 `REVERSE_MR_POWER_NOTES.md` now states the repository-to-package path mapping.
 No numerical result, instrument set, figure, or file under `code/` or
 `results/` was changed; no new analysis was run and no new data were collected.
+
+
+## v1.0.11 — same-source relaxed-threshold diagnostic (added 2026-12-04)
+
+The Cochran's Q p reported in the Results text and Table S1 for the
+182-instrument relaxed-threshold sensitivity analysis was changed from 0.066
+to 0.0703. Both values are archived outputs for the same statistic; 0.0703 is
+printed in `verification/original_outputs/run_log_02_03_06.txt`, the same
+archived run that supplies the relaxed-threshold IVW, weighted median and
+MR-Egger intercept. The four relaxed-threshold diagnostics reported in the
+Results text and Table S1 are therefore taken from one run. The alternative
+value 0.066 in `verification/original_outputs/01_严格阈值对比分析报告.md`
+(Q = 210.42) is retained unchanged as an original output and is disclosed in
+the Statistical Verification Record; it is not the reported value. No
+numerical estimate, instrument set, figure, code file or result table changed,
+and no new analysis was run; only the source attribution of one already-reported
+heterogeneity diagnostic was aligned to the same run as the other rows.

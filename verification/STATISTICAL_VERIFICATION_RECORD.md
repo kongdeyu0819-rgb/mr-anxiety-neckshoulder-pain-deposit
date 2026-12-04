@@ -48,7 +48,7 @@ weighted mode) had no supporting output in any deposited file and has been withd
 | Table S1 | Relaxed weighted median | 1.215 | 1.111–1.328 | 1.88e-05 | 1.88e-05 | consistent | `02_GPANXD_to_CNSP_MR_results.csv` |
 | Table S1 | Relaxed weighted mode | 1.193 | 0.877–1.622 | 0.263 | 0.261 | withdrawn — no archived source | `NO ARCHIVED OUTPUT` |
 | Table S1 | Relaxed MR-Egger intercept | — | — | 0.225 | — | CI/p unavailable (explained in record) | `run_log_02_03_06.txt` |
-| Table S1 | Relaxed Cochran's Q | — | — | 0.066 | — | CI/p unavailable (explained in record) | `01_严格阈值对比分析报告.md` |
+| Table S1 | Relaxed Cochran's Q | — | — | 0.0703 | — | CI/p unavailable (explained in record) | `run_log_02_03_06.txt` |
 | Table S2 | GP-ANXD IVW | 1.19 | 1.123–1.261 | 4.27e-09 | 4.02e-09 | consistent | `02_GPANXD_to_CNSP_MR_results.csv` |
 | Table S2 | GP-ANXD weighted median | 1.215 | — | 1.88e-05 | — | CI/p unavailable (explained in record) | `02_phenotype_comparison_summary.csv` |
 | Table S2 | PGC-MDD IVW | 1.019 | 0.996–1.043 | 0.111 | 0.11 | consistent | `02_MDD_to_CNSP_MR_results.csv` |
@@ -165,13 +165,14 @@ been added beneath Tables 1, S1 and S6.
   as its source for Table S1; `verify_estimates.log` is a verification-script output for
   the 40-instrument primary set and is not used as the source of the relaxed-threshold
   rows. This is now stated explicitly in the table note.
-- **Relaxed-threshold heterogeneity and intercept.** The reported Cochran's Q p = 0.066
-  is taken from `01_严格阈值对比分析报告.md` (Q = 210.42) while `run_log_02_03_06.txt`
-  prints 0.0703 for the same Q; `verify_estimates.log` prints Q = 210.4 but gives an
-  MR-Egger intercept p of 0.78, whereas `run_log_02_03_06.txt` gives 0.225, the value
-  used in the manuscript. These are alternative computations of the same diagnostic and
-  are disclosed here so that the source of each printed value is unambiguous. We have not
-  changed the reported values, because both are traceable to an archived output.
+- **Relaxed-threshold heterogeneity and intercept.** The reported Cochran's Q p = 0.0703
+  is taken from `run_log_02_03_06.txt`, the same archived run that supplies the
+  relaxed-threshold IVW, weighted median and MR-Egger intercept (0.225), so those four
+  diagnostics are same-source. An alternative output, `01_严格阈值对比分析报告.md`
+  (Q = 210.42), prints 0.066 for the same Q; `verify_estimates.log` prints Q = 210.4 and
+  an MR-Egger intercept p of 0.78. These are alternative computations of the same
+  diagnostics and are disclosed here so that the source of each printed value is
+  unambiguous. The reported Q p of 0.0703 is same-source; no archived output was altered.
 - **Primary 40-instrument set.** The complete set of primary estimates is carried by
   `verify_estimates.log` together with the variant-level data in `real_snp_data.csv`.
   There is no saved R/TwoSampleMR session for this set; the verification script recomputed
@@ -191,7 +192,7 @@ been added beneath Tables 1, S1 and S6.
 | `CORRECTIONS.md` | dated record of corrections, including the 2026-11-08 power correction that supersedes the 3.095 paragraph in the run log |
 | `code/make_figures.py` | script that draws the three regression lines in Figure 2 from `original_outputs/real_snp_data.csv` |
 | `original_outputs/run_log_02_03_06.txt` | archived source of Cochran's Q p = 0.0703 and MR-Egger intercept p = 0.225 |
-| `original_outputs/01_严格阈值对比分析报告.md` | archived source of Cochran's Q p = 0.066 |
+| `original_outputs/01_严格阈值对比分析报告.md` | archived original output carrying an alternative Cochran's Q p = 0.066 (not the reported value) |
 | `original_outputs/submitted_version_full_text.txt` | line 62, the original wording of the withdrawn bootstrap interval |
 | `original_outputs/06_ANXD_to_BMI_MR.csv`, `06_BMI_to_CNSP_MR.csv`, `06_ANXD_to_CRP_MR.csv`, `06_CRP_to_CNSP_MR.csv` | step-specific mediation outputs for the BMI and CRP rows of Table S7 |
 
