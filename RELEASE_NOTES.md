@@ -96,3 +96,23 @@ No other scripts, result tables, metadata or figure files were changed.
   same-source relaxed-threshold version and is superseded only by this
   reproduction. No primary estimate, instrument set, figure, code or result
   table changed; creators remain Anonymous.
+
+
+## 2026-12-07 — v1.0.13 (cited version)
+
+- The insomnia mediation proportion was recalculated with the primary-analysis
+  total effect OR 1.249 (95% CI 1.126–1.385) as denominator: point estimate
+  28.5%, parametric-bootstrap 95% CI 14.7–58.5% (16.5–40.9% with the denominator
+  fixed), 200,000 draws, seed 20261207.
+- New files: `verification/code/71_mediation_bootstrap.py`,
+  `verification/original_outputs/mediation_bootstrap_result.txt`, and
+  `verification/MEDIATION_REPRODUCTION.md`. The script regenerates the reported
+  values from deposited inputs only.
+- The abstract, Methods, Results, Discussion, Table S7, the response letter and
+  the statistical verification record were updated to the recalculated result.
+  The fabricated bootstrap interval and the legacy 1.18-based estimate remain
+  withdrawn.
+- This is the version cited in the separate title page. v1.0.12 remains the
+  reverse-MR R² reproduction version and is superseded only by this mediation
+  recalculation. No primary estimate, instrument set, figure or result table
+  changed; creators remain Anonymous.

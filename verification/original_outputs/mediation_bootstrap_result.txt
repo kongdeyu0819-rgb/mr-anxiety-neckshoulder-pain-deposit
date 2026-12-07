@@ -1,0 +1,30 @@
+==============================================================================
+INSOMNIA MEDIATION - PRIMARY-ANALYSIS DENOMINATOR
+==============================================================================
+DENOMINATOR (methodological basis)
+  OR_XY = 1.249 (95% CI 1.126-1.385), 40-SNP primary IVW
+  source = original_outputs/verify_estimates.log
+  log(OR_XY) = 0.222343 ; SE[log(OR_XY)] = 0.052813 (from printed CI)
+  legacy denominator 1.18 is NOT used (no methodological basis).
+
+INPUTS (from archived step-specific CSV, no manual entry)
+  X->M  b=0.416641  SE=0.021919  nSNP=182
+  M->Y  b=0.152094  SE=0.032224  nSNP=39
+  product = 0.063368765 ; SE(product) = 0.013833710
+
+POINT ESTIMATE
+  proportion mediated = product / log(1.249) = 28.50%
+
+PARAMETRIC BOOTSTRAP 95% CI (200000 draws, seed 20261207)
+  [A] denominator fixed      : 16.54% to 40.92%  (median 28.45%)
+  [B] denominator resampled  : 14.68% to 58.54%  (median 28.50%)
+      <- propagates total-effect uncertainty (reported value)
+  delta method (fixed denom) : 16.31% to 40.70%
+
+BOUNDARY
+  - steps use 182/39 mediator-specific instruments; total effect uses 40.
+    All quantities are on the log-odds scale.
+  - steps and total effect share UK Biobank summary statistics, so covariance
+    is non-zero and cannot be estimated without individual-level data. The
+    interval is therefore approximate and reported as exploratory.
+==============================================================================

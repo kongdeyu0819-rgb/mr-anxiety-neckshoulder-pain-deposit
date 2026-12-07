@@ -186,3 +186,31 @@ session from the original run existed or was restored. No primary-analysis
 estimate, instrument set, figure, code file or result table changed; the four
 relaxed-threshold diagnostics remain same-source at Q p = 0.0703. Creators remain
 Anonymous.
+
+
+## v1.0.13 — insomnia mediation proportion recalculated with the primary denominator (added 2026-12-07)
+
+In response to the editorial request for a methodologically justified denominator
+and reproducible supporting output, the insomnia mediation proportion was
+recalculated. The legacy denominator log(1.18) was replaced by the primary-analysis
+total effect OR 1.249 (95% CI 1.126–1.385; 40 genome-wide significant instruments,
+`verify_estimates.log`). Using the archived step coefficients
+(`06_ANXD_to_Insomnia_MR.csv`, b = 0.416641; `06_Insomnia_to_CNSP_MR.csv`,
+b = 0.152094), the point estimate is 28.5%. A parametric bootstrap (200,000 draws,
+seed 20261207) resamples both step coefficients and the total-effect log odds
+ratio: the 95% interval is 14.7–58.5% with total-effect uncertainty propagated
+and 16.5–40.9% with the denominator fixed. The reproduction script
+`verification/code/71_mediation_bootstrap.py`, its fixed-seed output
+`verification/original_outputs/mediation_bootstrap_result.txt` and the note
+`verification/MEDIATION_REPRODUCTION.md` are supplied; the script uses only
+deposited files and needs no network access or individual-level data.
+
+The fabricated interval 15.2–61.4% and the legacy 1.18-based estimate 38.3%
+remain withdrawn and documented in `MEDIATION_WITHDRAWAL.md`; neither is
+re-reported as a result. Because the steps use mediator-specific instruments and
+share UK Biobank summary statistics with the total effect, covariance is
+non-zero and cannot be estimated from summary data; the interval is reported as
+an exploratory approximation. No primary-analysis estimate, instrument set,
+figure, code file or result table changed; the reverse-MR R² reproduction from
+v1.0.12 and the relaxed-threshold Q p = 0.0703 are unchanged. Creators remain
+Anonymous.

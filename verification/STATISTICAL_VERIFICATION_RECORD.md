@@ -8,9 +8,12 @@ outputs, not only the four examples identified in the editorial letter. The 52 r
 list the reported MR estimates in the manuscript, Tables 1-3 and Tables S1-S7, each with
 the archived file that carries it. Heterogeneity statistics, MR-Egger intercepts and the
 reverse-MR power inputs are documented in the table notes and in the archived outputs
-named in Section 6 rather than enumerated as rows. No new analysis was run to produce
-this record; all figures are
-transcribed from deposited outputs or recomputed arithmetically from their printed values.
+named in Section 6 rather than enumerated as rows. The estimation rows in this record were transcribed from deposited outputs or
+recomputed arithmetically from their printed values; no new MR analysis was run
+for them. The one later addition, the insomnia mediation proportion (28.5%,
+95% CI 14.7–58.5%), is a documented recalculation of 7 December 2026 using the
+archived step coefficients and the primary total effect; see
+`MEDIATION_REPRODUCTION.md`.
 
 ## 1. Verification procedure
 
@@ -187,7 +190,10 @@ been added beneath Tables 1, S1 and S6.
 | `statistical_verification_script.py` | the script that produced this record |
 | `HARMONISATION.md` | allele orientation and harmonisation procedure, including the MR-Egger orientation question |
 | `REVERSE_MR_POWER_NOTES.md` | how the combined R-squared was obtained and the limits of the power approximation |
-| `MEDIATION_WITHDRAWAL.md` | provenance of the withdrawn bootstrap interval and the quantitative mediation result |
+| `MEDIATION_WITHDRAWAL.md` | provenance of the withdrawn bootstrap interval (15.2–61.4%) and the legacy 1.18-based estimate (38.3%) |
+| `MEDIATION_REPRODUCTION.md` | recalculation of the reported insomnia proportion (28.5%) with the primary-analysis denominator and its bootstrap interval |
+| `code/71_mediation_bootstrap.py` | fixed-seed script that regenerates the mediated proportion and interval from archived files |
+| `original_outputs/mediation_bootstrap_result.txt` | fixed-seed output of that reproduction script |
 | `INSTRUMENT_LISTS.md` | instrument sets and counts used in each analysis |
 | `CORRECTIONS.md` | dated record of corrections, including the 2026-11-08 power correction that supersedes the 3.095 paragraph in the run log |
 | `code/make_figures.py` | script that draws the three regression lines in Figure 2 from `original_outputs/real_snp_data.csv` |

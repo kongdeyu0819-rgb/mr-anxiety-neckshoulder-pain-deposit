@@ -22,6 +22,10 @@ During the current revision the primary-analysis figures in the manuscript were 
 
 The manuscript, Table 1, Table S1 and the legends of Figures 2 and S1 now use this 40-instrument set. Earlier figures based on a 41-instrument set (IVW OR = 1.232) are withdrawn; no archived analysis output supports that set. `results/verify_estimates.log` is included in this deposit as the source of the corrected values. The relaxed-threshold sensitivity analysis (182 instruments, IVW OR = 1.190) is unchanged. The reverse-MR minimum detectable odds ratios (1.129 at 80% power and 1.089 at 50% power) are a separate quantity and are not affected by this correction.
 
+## 2026-12-07 — Mediation proportion recalculated with the primary-analysis denominator
+
+The insomnia mediation proportion was recalculated in response to the editorial request for a methodologically justified denominator and a reproducible interval. The legacy denominator log(1.18) was replaced by the primary-analysis total effect OR 1.249 (95% CI 1.126–1.385; 40 genome-wide significant instruments, `verify_estimates.log`). Using the archived step coefficients (`06_ANXD_to_Insomnia_MR.csv`, `06_Insomnia_to_CNSP_MR.csv`) the point estimate is 28.5%; a parametric bootstrap (200,000 draws, seed 20261207) that resamples both steps and the total effect gives a 95% interval of 14.7–58.5% (16.5–40.9% with the denominator fixed). The script `code/71_mediation_bootstrap.py`, its output `original_outputs/mediation_bootstrap_result.txt` and `MEDIATION_REPRODUCTION.md` are supplied. The fabricated interval 15.2–61.4% and the legacy 1.18-based estimate 38.3% remain withdrawn. No primary-analysis estimate, instrument set, figure or code was changed.
+
 ## 2026-12-04 — Statistical verification and reporting corrections (sixth submission)
 
 Every estimate reported in the manuscript, Tables 1-3 and Tables S1-S7 was checked
