@@ -75,3 +75,24 @@ No other scripts, result tables, metadata or figure files were changed.
   final reporting-correction version and is superseded only by this source
   attribution. Files under `code/` and `results/` are unchanged; no new
   analysis was run and no new data were collected. Creators remain Anonymous.
+
+
+## 2026-12-07 — v1.0.12 (cited version)
+
+- The archived reverse-MR combined R² was reproduced by re-running
+  `run_04_reverse_MR_power.R` with a fresh OpenGWAS token: 26 instruments,
+  R² = 0.001152382 (rounding to the archived 0.001152), F 21.4/19.5, and all
+  archived power quantities unchanged.
+- The previously missing per-variant file
+  `verification/original_outputs/04_CNSP_instruments_R2_Fstat.csv` is now
+  supplied; rs4973076 contributes 3.9756 × 10⁻⁵ (3.45%), and the 25-variant
+  total is 0.001112626. The "effectively unchanged" assertion stays withdrawn.
+- `CORRECTIONS.md`, `REVERSE_MR_POWER_NOTES.md` (new §7), Table S4(b), the
+  response letter, the cover letter and the main manuscript were updated; the
+  scope statements now say no new hypothesis was tested and the only added
+  computation is the reproduction. The v1.0.8 "cannot be reproduced" note is
+  superseded. No saved R session existed.
+- This is the version cited in the separate title page. v1.0.11 remains the
+  same-source relaxed-threshold version and is superseded only by this
+  reproduction. No primary estimate, instrument set, figure, code or result
+  table changed; creators remain Anonymous.

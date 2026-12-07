@@ -42,9 +42,13 @@ the arithmetic is reproducible with `verification/statistical_verification_scrip
    archived verification routine returns only a point estimate; they have not been imputed.
    The reason is documented in Section 4 of the Verification Record.
 4. The statement that the reverse-MR combined R2 was "effectively unchanged" after removing
-   one instrument was withdrawn: the per-variant contributions were not archived and cannot
-   be reconstructed. The Brion approximation is described as approximate for a binary
-   outcome. See `verification/REVERSE_MR_POWER_NOTES.md`.
+   one instrument was withdrawn. On 7 December 2026 the original script was re-run with a
+   fresh OpenGWAS token: the 26-variant combined R2 = 0.001152382 reproduces the archived
+   0.001152, and the excluded variant rs4973076 contributes 3.9756e-5 (3.45%); removing it
+   leaves 0.001112626. The per-variant file
+   `verification/original_outputs/04_CNSP_instruments_R2_Fstat.csv` is now supplied. The
+   Brion approximation remains described as approximate for a binary outcome. See
+   `verification/REVERSE_MR_POWER_NOTES.md`.
 5. The **quantitative insomnia mediation result** (38.3%; intervals 15.2-61.4% and
    21.9-54.7%) was withdrawn in full. The bootstrap interval had never been computed, the
    delta-method denominator log(1.18) was a legacy hard-coded parameter, the two mediation
@@ -54,7 +58,7 @@ the arithmetic is reproducible with `verification/statistical_verification_scrip
    replication statement were corrected; see `verification/INSTRUMENT_LISTS.md` and
    `verification/HARMONISATION.md`.
 
-No new data were collected and no new Mendelian randomisation analysis was run. The primary
+Apart from the reproduction of an archived diagnostic recorded in the 7 December 2026 section below, no new data were collected and no new Mendelian randomisation analysis was run for this submission. The primary
 analysis, the instrument sets, the direction of the findings and all files under `code/` and
 `results/` are unchanged.
 
@@ -77,18 +81,21 @@ was created for this revision.
 - `verification/CORRECTIONS.md` — this record, so that the 2026-11-08 power
   correction can be read from the uploaded package.
 
-Two statements were withdrawn from the explanatory notes. The derivation of the
-combined R-squared (0.001152) cannot be reproduced from the deposited code: an
-earlier note attributed it to `sum(F_stat/(F_stat+n-2))`, but
+One statement was withdrawn from the explanatory notes. An earlier note attributed
+the combined R-squared (0.001152) to `sum(F_stat/(F_stat+n-2))`, but
 `code/01_strict_threshold_comparison.R` line 75 uses `nrow(dat_strict)-2` and
-cannot yield that value. The value is retained only as the fixed archived input
-printed in the run log, and the power estimates are described as conditional and
-approximate. In addition, the power paragraph of `run_log_04_05_v2.txt`
+cannot yield that value; that attribution was withdrawn. On 7 December 2026 the
+original script was re-run with a fresh token and reproduced R2 = 0.001152382 from
+26 CNSP instruments; the per-variant file
+`verification/original_outputs/04_CNSP_instruments_R2_Fstat.csv` was regenerated
+and is now supplied. The power estimates remain conditional on the archived
+26-variant R2 and are described as approximate. In addition, the power paragraph of
+`run_log_04_05_v2.txt`
 (3.095 at 80% power, "Null finding is INCONCLUSIVE") is a superseded early
 computation that contradicts the same log's power curve; it is not a source for
 the reported 1.129 and 1.089. See `verification/REVERSE_MR_POWER_NOTES.md`.
 
-`code/` and `results/` in the deposit are unchanged. No new analysis was run.
+`code/` and `results/` in the deposit are unchanged. Apart from the 7 December 2026 reproduction recorded below, no new analysis was run.
 
 
 ## 2026-12-04 — Final reporting corrections (final public version)
@@ -108,7 +115,7 @@ corrected before the final release:
    notes and in the archived outputs named in Section 6.
 
 No numerical result, instrument set, figure, or any file under `code/` or
-`results/` changed. No new data were collected and no new MR analysis was run.
+`results/` changed. Apart from the 7 December 2026 reproduction recorded below, no new data were collected and no new MR analysis was run.
 
 
 ## 2026-12-04 — Same-source relaxed-threshold diagnostic (v1.0.11)
@@ -123,6 +130,25 @@ value 0.066 remains in `verification/original_outputs/01_严格阈值对比分�
 (Q = 210.42) and is retained unchanged as an original output; it is disclosed in
 the Statistical Verification Record and is not the reported value. No numerical
 estimate, instrument set, figure, code file or result table changed, and no new
-Mendelian randomisation analysis was run; only the source attribution of one
+Mendelian randomisation analysis was run beyond the 7 December 2026 reproduction recorded below; only the source attribution of one
 already-reported heterogeneity diagnostic was aligned to the same run as the
 other rows.
+
+
+## 2026-12-07 — Reproduction of the archived reverse-MR R² (v1.0.12)
+
+On 7 December 2026 the archived script `run_04_reverse_MR_power.R` was re-run
+with a fresh OpenGWAS token (the token embedded in the archived script had
+expired). Using the same extraction (`ukb-b-16118`, p < 1 × 10⁻⁵, clumped) and
+the same variance formula, the re-run returned 26 CNSP instruments and a
+combined R² of 0.001152382, matching the archived 0.001152; mean/minimum F were
+21.4/19.5 and the Brion minimum detectable odds ratios were unchanged (1.129
+at 80% power, 1.089 at 50%). The per-variant output missing from the original
+run, `verification/original_outputs/04_CNSP_instruments_R2_Fstat.csv`, was
+regenerated and is now supplied; it gives rs4973076 R² = 3.9756 × 10⁻⁵ (3.45%
+of the total) and a 25-variant total of 0.001112626. The statement in the fifth
+version that R² was "effectively unchanged" remains withdrawn. This is a
+reproduction of an archived diagnostic, not a new Mendelian randomisation
+hypothesis or a change to the primary analysis: no estimate, instrument set,
+figure or file under `code/` or `results/` was altered, and no saved R session
+from the original run existed or was restored. Creators remain Anonymous.

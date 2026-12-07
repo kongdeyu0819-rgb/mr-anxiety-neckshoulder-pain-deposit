@@ -19,14 +19,19 @@ Total R-squared: 0.001152
 Mean F: 21.4 Min F: 19.5
 ```
 
-We cannot reproduce the derivation of 0.001152 from the deposited code.
-The value is printed as a total in the archived run log, but the per-variant
-contributions were not exported. An earlier version of this note attributed it
-to `sum(F_stat / (F_stat + n - 2))` by analogy with
-`code/01_strict_threshold_comparison.R`; that script (line 75) in fact uses
-`nrow(dat_strict) - 2`, the number of instruments, as its denominator and
-cannot yield 0.001152. **That attribution is withdrawn.** The deposited power
-script
+The derivation was reproduced on 7 December 2026 by re-running the original
+analysis script `run_04_reverse_MR_power.R` with a fresh OpenGWAS token. It
+returns 26 CNSP instruments, a combined R² of 0.001152382 (rounding to the
+archived 0.001152) and mean/minimum F of 21.4/19.5, matching the archived run
+log. The previously missing per-variant file
+`original_outputs/04_CNSP_instruments_R2_Fstat.csv` is now supplied with this
+package; it lists the beta, standard error, allele frequency and R² of each of
+the 26 instruments, so the total R² is now independently verifiable. An earlier
+version of this note attributed the value to `sum(F_stat / (F_stat + n - 2))`
+by analogy with `code/01_strict_threshold_comparison.R`; that script (line 75)
+in fact uses `nrow(dat_strict) - 2`, the number of instruments, as its
+denominator and cannot yield 0.001152. **That attribution is withdrawn.** The
+deposited power script
 `code/04_reverse_MR_power_calculation.R` then takes R² = 0.001152 as a fixed
 archived input, together with N = 459,560 and two-sided α = 0.05, and solves the
 Brion IVW power approximation for the minimum detectable odds ratio. It returns
@@ -41,14 +46,16 @@ reported reverse-MR estimate. The run log records the removal but prints
 `Harmonized: 26` immediately afterwards, while the result table has 25
 variants; the log is internally inconsistent on this point.
 
-The per-variant contributions to R² were not exported. The variant-level file
-`results/real_snp_data.csv` contains the GP-ANXD forward instrument set and does
-not contain rs4973076, so the contribution of the excluded variant cannot be
-reconstructed from the deposited data. **We therefore withdraw the assertion in
-the fifth submission that removing one variant leaves the combined R²
-"effectively unchanged".** It was an unquantified assertion, and the present
-revision does not replace it with a reconstructed number. The power estimates
-are conditional on the archived 26-variant R² and are reported as approximate.
+The newly supplied per-variant file
+`original_outputs/04_CNSP_instruments_R2_Fstat.csv` gives rs4973076 an R² of
+3.9756 × 10⁻⁵, which is 3.45% of the 26-variant total (0.001152382); removing
+it leaves 0.001112626. **The assertion in the fifth submission that removing
+one variant leaves the combined R² "effectively unchanged" is therefore
+withdrawn**: the contribution is small but not zero, and the earlier statement
+was unquantified. The power estimates remain conditional on the archived
+26-variant R² and are reported as approximate. A saved R/TwoSampleMR session
+from the original run does not exist; the reproduction used the archived
+script and a fresh data query, not a restored session.
 
 ## 3. Applicability to a binary outcome
 
@@ -108,3 +115,28 @@ combined R² and harmonisation record are original outputs. Its power paragraph 
 a superseded historical computation and is explicitly not a source for the
 reported minimum detectable odds ratios. Table S4(b) and Section 3 of the
 response letter state the same.
+
+## 7. Independent reproduction of the combined R² (7 December 2026)
+
+The original analysis script `run_04_reverse_MR_power.R` was re-run with a fresh
+OpenGWAS token (the token embedded in the archived script had expired). Using
+the same extraction (`ukb-b-16118`, p < 1 × 10⁻⁵, clumped) and the same formula
+(R² = Σ 2β²·eaf·(1−eaf)), the re-run returned:
+
+| Quantity | Archived | Re-run |
+|---|---|---|
+| CNSP instruments | 26 | 26 |
+| Combined R² | 0.001152 | 0.001152382 |
+| Mean / minimum F | 21.4 / 19.5 | 21.4 / 19.5 |
+| Reverse IVW OR (p) | 1.025 (0.238) | 1.0252 (0.238) |
+| Minimum detectable OR, 80% / 50% | 1.129 / 1.089 | 1.129 / 1.089 |
+| Power at OR 1.1 / 1.2 | 59.2% / 98.7% | 59.2% / 98.7% |
+| Harmonisation removal | rs4973076 | rs4973076 |
+
+The missing per-variant output, `original_outputs/04_CNSP_instruments_R2_Fstat.csv`
+(26 rows: SNP, beta, se, p, eaf, R², F), is now supplied. In that file
+rs4973076 has R² = 3.9756 × 10⁻⁵ (3.45% of the total); the 25-variant total is
+0.001112626. The re-run reproduces every archived quantity; it does not restore
+a saved R session, which was never created. No primary-analysis estimate,
+instrument set, figure or code file was changed, and no new MR hypothesis was
+tested.

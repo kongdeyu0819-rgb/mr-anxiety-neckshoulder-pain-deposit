@@ -159,3 +159,30 @@ the Statistical Verification Record; it is not the reported value. No
 numerical estimate, instrument set, figure, code file or result table changed,
 and no new analysis was run; only the source attribution of one already-reported
 heterogeneity diagnostic was aligned to the same run as the other rows.
+
+
+## v1.0.12 — reproduction of the archived reverse-MR R² (added 2026-12-07)
+
+The combined R² of the 26 CNSP instruments used in the reverse-MR power
+calculation was reproduced by re-running the archived script
+`run_04_reverse_MR_power.R` with a fresh OpenGWAS token (the token embedded in
+the archived script had expired). The re-run returned 26 instruments and a
+combined R² of 0.001152382, rounding to the archived 0.001152, with mean/minimum
+F of 21.4/19.5; all archived power quantities (1.129 at 80% power, 1.089 at 50%,
+59.2% at OR 1.1, 98.7% at OR 1.2) were reproduced. The per-variant output that
+was missing from the original run,
+`verification/original_outputs/04_CNSP_instruments_R2_Fstat.csv` (26 rows: SNP,
+beta, se, p, eaf, R², F), is now supplied. It gives the harmonisation-failed
+variant rs4973076 an R² of 3.9756 × 10⁻⁵ (3.45% of the total); the 25-variant
+total is 0.001112626. The statement in the fifth version that R² was
+"effectively unchanged" remains withdrawn: the contribution is small but not
+zero. The scope statements in the response and cover letters were tightened to
+say that no new Mendelian randomisation hypothesis was tested and that the only
+additional computation is this reproduction of an archived diagnostic.
+
+The v1.0.8 note stating that the derivation "cannot be reproduced from the
+deposited code" is therefore superseded by this reproduction. No saved R/TwoSampleMR
+session from the original run existed or was restored. No primary-analysis
+estimate, instrument set, figure, code file or result table changed; the four
+relaxed-threshold diagnostics remain same-source at Q p = 0.0703. Creators remain
+Anonymous.
