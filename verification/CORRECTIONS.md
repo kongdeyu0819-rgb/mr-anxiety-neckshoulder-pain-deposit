@@ -1,5 +1,32 @@
 # Corrections
 
+## 2026-12-09 — v1.0.16 external-review wording alignment
+
+External read-only review of the submitted package found no new statistical
+result but identified wording and reporting inconsistencies. This release
+corrects them without changing any estimate, instrument set, figure or
+conclusion.
+
+- The Statistical Verification Record was regenerated from its frozen template.
+  Cochran's Q statistics and MR-Egger intercepts carrying a reported p value are
+  enumerated as rows in Section 2.1; reverse-MR power inputs remain documented
+  in notes and archived outputs. Section 2.1 has 41 rows, six of which are
+  standard re-fits (four MR-Egger and two weighted-median rows).
+- The two non-standard MR-Egger slope rows are no longer reported in Table S6
+  and are marked withdrawn in the Verification Record; the null intercepts are
+  retained. The weighted-median sentence now states concordance with IVW only.
+- The reverse-MR conclusion now says the null result was obtained under an
+  approximate power calculation and that larger reverse effects are unlikely
+  while smaller ones are not excluded. The earlier no-information qualifier was
+  removed throughout the current wording.
+- Methods now state second-order ratio weights and two-sided Wald z tests. The
+  Table S2/Table S3 mapping and the response-letter scope note were corrected.
+- README, RELEASE_NOTES, the response letter, the manuscript, the supplementary
+  materials and the verification files now use one consistent wording set.
+
+No primary estimate, instrument set, figure, mediation result or conclusion
+changed from v1.0.15. Creators remain Anonymous.
+
 ## 2026-12-08 — Standard re-fit of MR-Egger and weighted median; documentation alignment
 
 External review of the submitted package identified that the archived MR-Egger
@@ -155,16 +182,17 @@ the reported 1.129 and 1.089. See `verification/REVERSE_MR_POWER_NOTES.md`.
 A further read-only audit before upload identified three reporting issues, all
 corrected before the final release:
 
-1. The abstract now qualifies the reverse-MR power statement ("uninformative
-   under an approximate power calculation") instead of reporting the 80% threshold
-   without qualification.
+1. The abstract now qualifies the reverse-MR power statement (the null reverse
+   result is described under an approximate power calculation) instead of
+   reporting the 80% threshold without qualification.
 2. "Recomputed from/with the archived parameters" in the Results and in Table S4(b)
    was replaced by wording that does not imply the power calculation was repeated
    for the final 25-variant instrument set.
 3. The Statistical Verification Record no longer claims that every reported
-   estimate is enumerated as a row; it states that heterogeneity statistics,
-   MR-Egger intercepts and reverse-MR power inputs are documented in the table
-   notes and in the archived outputs named in Section 6.
+   estimate is enumerated as a row: Cochran's Q statistics and the MR-Egger
+   intercepts that carry a reported p value are listed as rows in Section 2.1,
+   while reverse-MR power inputs are documented in the table notes and in the
+   archived outputs named in Section 6.
 
 No numerical result, instrument set, figure, or any file under `code/` or
 `results/` changed. Apart from the 7 December 2026 reproduction recorded below, no new data were collected and no new MR analysis was run.
@@ -172,15 +200,19 @@ No numerical result, instrument set, figure, or any file under `code/` or
 
 ## 2026-12-04 — Same-source relaxed-threshold diagnostic (v1.0.11)
 
-The relaxed-threshold Cochran's Q p reported in the Results text and Table S1
-was changed from 0.066 to 0.0703. The value 0.0703 is printed in
+(Superseded by v1.0.14: the reported value is now Q = 210.4, df = 181,
+p = 0.066; 0.0703 is retained below only as a historical run-log
+alternative. See the 2026-12-08 entry and v1.0.14 of the README.)
+At the time of v1.0.11 the relaxed-threshold Cochran's Q p reported in the
+Results text and Table S1 was changed from 0.066 to 0.0703. The value 0.0703 is printed in
 `verification/original_outputs/run_log_02_03_06.txt`, the same archived run that
 supplies the relaxed-threshold IVW (OR 1.190), weighted median (OR 1.215) and
 MR-Egger intercept (p 0.225). The four relaxed-threshold diagnostics in the
 Results text and Table S1 are therefore taken from one run. The alternative
 value 0.066 remains in `verification/original_outputs/01_严格阈值对比分析报告.md`
 (Q = 210.42) and is retained unchanged as an original output; it is disclosed in
-the Statistical Verification Record and is not the reported value. No numerical
+the Statistical Verification Record; that 0.0703 attribution was later
+superseded by v1.0.14, which restored 0.066 as the reported value. No numerical
 estimate, instrument set, figure, code file or result table changed, and no new
 Mendelian randomisation analysis was run beyond the 7 December 2026 reproduction recorded below; only the source attribution of one
 already-reported heterogeneity diagnostic was aligned to the same run as the

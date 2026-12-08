@@ -164,3 +164,22 @@ No other scripts, result tables, metadata or figure files were changed.
   The Statistical Verification Record states 52 rows including four re-fitted
   MR-Egger rows in Section 2.1.
 - Creators remain Anonymous.
+
+## 2026-12-09 — v1.0.16 (cited version)
+
+- Documentation-only alignment after external review. No statistical value,
+  instrument set, figure, mediation result or conclusion changed from v1.0.15.
+- The Statistical Verification Record is regenerated from its frozen template;
+  Section 2.1 has 41 rows, six of which are standard re-fits (four MR-Egger and
+  two weighted-median rows). Q statistics and MR-Egger intercepts carrying a
+  reported p value are enumerated as rows; reverse-MR power inputs remain in
+  notes and archived outputs.
+- Table S6 no longer reports the two non-standard MR-Egger slope rows; they are
+  marked withdrawn in the Verification Record. The null MR-Egger intercepts are
+  retained. The weighted-median wording states concordance with IVW only.
+- The reverse-MR conclusion now says the null result was obtained under an
+  approximate power calculation, weighing against larger reverse effects but
+  not excluding smaller ones.
+- Methods wording now states second-order ratio weights and two-sided Wald z
+  tests; Table S2/Table S3 mapping and response-letter scope note were aligned.
+- Creators remain Anonymous.

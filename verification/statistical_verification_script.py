@@ -128,7 +128,10 @@ for loc, method, orv, lo, hi, p, src, note in REPORTED:
         rec["verdict"] = "consistent" if ok else "INCONSISTENT"
     elif p is None or (lo is None and p is not None):
         rec["p_implied"] = None
-        rec["verdict"] = "CI/p unavailable (explained in record)"
+        if p is None:
+            rec["verdict"] = "CI and p unavailable (no archived SE/p)"
+        else:
+            rec["verdict"] = "CI unavailable (p reported)"
     else:
         rec["p_implied"] = None
         rec["verdict"] = "statistic-only row (Q or intercept; verified against log)"
@@ -184,7 +187,7 @@ for k, v in Counter(r["verdict"] for r in verified).items():
 log.append("")
 log.append("Rows with no CI/p (explained):")
 for r in verified:
-    if r["verdict"].startswith("CI/p unavailable"):
+    if r["verdict"].startswith("CI"):
         log.append(f"  {r['loc']} | {r['method']} | {r['src']}")
 with open(os.path.join(WORK, "04_verification_numbers.txt"), "w", encoding="utf-8") as f:
     f.write("\n".join(log) + "\n")

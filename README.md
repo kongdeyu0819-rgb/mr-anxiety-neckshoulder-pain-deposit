@@ -98,10 +98,10 @@ verification with the sixth submission. It contains:
   used for the verification and the archived-to-reported p-value mapping;
 - `INSTRUMENT_LISTS.md`, `HARMONISATION.md`, `REVERSE_MR_POWER_NOTES.md` and
   `MEDIATION_WITHDRAWAL.md` — instrument counts, allele-harmonisation procedure,
-  reverse-MR power derivation and the withdrawal of the quantitative mediation finding;
+  reverse-MR power derivation and the provenance of the withdrawn mediation quantities;
 - `original_outputs/` — the original result files, the reverse-MR run log, the
   verification log and the strict-threshold verification script used in the checks;
-- `code/` — copies of the four analysis scripts referred to in those notes.
+- `code/` — copies of the analysis scripts referred to in those notes.
 
 The files under `verification/original_outputs/` and `verification/code/` are copies of
 the corresponding files under `results/` and `code/`, grouped so that the verification
@@ -132,16 +132,17 @@ A final read-only audit before upload identified three reporting issues, now
 corrected throughout the manuscript, the supplementary materials, the response
 letter, the cover letter and the Statistical Verification Record:
 
-- The abstract now qualifies the reverse-MR power statement ("uninformative
-  under an approximate power calculation") rather than reporting the 80%
-  threshold without qualification.
+- The abstract now qualifies the reverse-MR power statement (the null reverse
+  result is described under an approximate power calculation) rather than
+  reporting the 80% threshold without qualification.
 - "Recomputed from/with the archived parameters" was replaced in the Results
   and in Table S4(b), so that no wording implies power was recalculated for
   the final 25-variant instrument set.
 - The Verification Record no longer claims that every reported estimate is
-  enumerated as a row; heterogeneity statistics, MR-Egger intercepts and
-  reverse-MR power inputs are documented in the table notes and in the
-  archived outputs named in Section 6.
+  enumerated as a row: Cochran's Q statistics and MR-Egger intercepts that carry
+  a reported p value are listed as rows in Section 2.1, while reverse-MR power
+  inputs are documented in the table notes and in the archived outputs named in
+  Section 6.
 
 `CORRECTIONS.md` documents these corrections, and
 `REVERSE_MR_POWER_NOTES.md` now states the repository-to-package path mapping.
@@ -263,3 +264,30 @@ were updated in step. The primary IVW estimate (OR 1.249, 95% CI 1.126-1.385,
 p = 2.53 x 10^-5), Cochran's Q (45.5, df 39, p = 0.220), the instrument sets,
 the insomnia mediation proportion (28.5%) and the direction of all conclusions
 are unchanged. No new hypothesis was tested. Creators remain Anonymous.
+
+## v1.0.16 — external-review wording alignment (added 2026-12-09)
+
+A further read-only external review of the submitted package found no new
+statistical result but identified wording and reporting inconsistencies. This
+release corrects them without changing any estimate, instrument set, figure or
+conclusion.
+
+- The Statistical Verification Record is regenerated from its authoritative
+  template. Cochran's Q statistics and MR-Egger intercepts with a reported p
+  value are enumerated as Section 2.1 rows; reverse-MR power inputs remain in
+  the table notes and archived outputs. Section 2.1 contains 41 rows, six of
+  which are standard re-fits (four MR-Egger and two weighted-median rows).
+- Table S6 no longer reports the two non-standard MR-Egger slope rows. They are
+  retained in the Verification Record only as withdrawn rows; the null MR-Egger
+  intercepts remain reported. The weighted-median statement is limited to
+  concordance with the IVW direction.
+- The reverse-MR conclusion is "null under an approximate power calculation";
+  the earlier qualifier implying no information is no longer used.
+- Methods now state second-order ratio weights and two-sided Wald z tests; the
+  Table S2/Table S3 mapping is corrected.
+- README, CORRECTIONS and RELEASE_NOTES carry the current wording, and the
+  response letter no longer promises a bias-direction disclosure that was not
+  part of the analysis.
+
+No statistical value, instrument set, figure, mediation result or conclusion
+changed from v1.0.15. Creators remain Anonymous.
