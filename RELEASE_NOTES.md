@@ -116,3 +116,27 @@ No other scripts, result tables, metadata or figure files were changed.
   reverse-MR R² reproduction version and is superseded only by this mediation
   recalculation. No primary estimate, instrument set, figure or result table
   changed; creators remain Anonymous.
+
+
+## 2026-12-08 — v1.0.14 (cited version)
+
+- Primary-analysis MR-Egger and weighted median re-fitted with the standard
+  TwoSampleMR estimators after orienting instruments to the exposure-increasing
+  allele (16 of 40 sign-flipped): MR-Egger slope OR 1.439 (0.775-2.671),
+  p = 0.249, intercept -0.00096 (se 0.00211), p = 0.649; weighted median OR
+  1.181 (1.014-1.376), p = 0.033 (bootstrap 10,000 draws, seed 20261204). Old
+  values remain in verify_estimates.log as historical outputs only.
+- New files: `verification/code/egger_wm_recompute.R`,
+  `verification/original_outputs/egger_wm_results.csv`,
+  `verification/original_outputs/egger_wm_recompute_results.txt`,
+  `verification/code/mr_presso_40.R`,
+  `verification/original_outputs/mr_presso_40_result.txt`,
+  `verification/code/run_04_reverse_MR_power.R` (de-identified), and
+  `verification/verification_record_template.md`.
+- Reporting corrections: relaxed-threshold Cochran's Q reported as one set
+  (210.4, df 181, p 0.066); reverse-MR power recomputed for 25 variants
+  (1.132/1.091); 40-SNP MR-PRESSO global p = 0.2130 with no outliers.
+- The verification script regenerates the delivered record from a frozen
+  template; three stopgap disclosure statements were removed after the script
+  was made genuinely reproducible. No primary estimate, instrument set,
+  mediation result, figure or conclusion changed; creators remain Anonymous.

@@ -1,0 +1,24 @@
+=== egger_wm_recompute results ===
+R: R version 4.6.0 (2026-04-24 ucrt) | TwoSampleMR: 0.7.8
+instruments: 40 | seed: 20261204 | WM nboot: 10000 | action: 2
+
+--- MR-Egger slope (TwoSampleMR, oriented to bx>0) ---
+b=0.363748729 se=0.315619097 OR=1.438713 CI95=0.775021-2.670758 p_z=2.491186e-01 p_t(df=38)=2.563174e-01
+sigma=1.090752771  Q_Egger=45.210181 df=38 p=0.196191
+
+--- MR-Egger intercept (TwoSampleMR) ---
+b_i=-0.000961947 se_i=0.002110710 p_z=6.485730e-01 p_t(df=38)=6.511668e-01
+
+--- Weighted median (TwoSampleMR, built-in bootstrap SE) ---
+b=0.166344174 se=0.078015721 OR=1.180979 CI95=1.013524-1.376102 p_z=3.299141e-02
+
+--- Cochran's Q from the IVW model (reported diagnostic) ---
+Q=45.457295 df=39 p=0.220982 sigma=1.079616446
+
+--- base-R WLS cross-check (oriented; should match TwoSampleMR Egger) ---
+slope b=0.363748729 se=0.315619097 p_z=2.491186e-01 OR=1.438713
+intercept b=-0.000961947 se=0.002110710 p_z=6.485730e-01 sigma=1.090752771
+
+--- base-R WLS cross-check (signed, NOT re-oriented; contrast) ---
+slope b=0.224160642 se=0.058838175 p_z=1.390892e-04 OR=1.251272 CI95=1.114982-1.404222
+intercept p_z=8.724969e-01

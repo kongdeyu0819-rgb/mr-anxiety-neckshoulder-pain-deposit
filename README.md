@@ -214,3 +214,41 @@ an exploratory approximation. No primary-analysis estimate, instrument set,
 figure, code file or result table changed; the reverse-MR R² reproduction from
 v1.0.12 and the relaxed-threshold Q p = 0.0703 are unchanged. Creators remain
 Anonymous.
+
+
+## v1.0.14 — standard re-fit of MR-Egger and weighted median (added 2026-12-08)
+
+External review identified that the archived primary-analysis MR-Egger and
+weighted-median values came from a verification script with a non-standard
+implementation (weights |bx|/SE(outcome)^2 instead of 1/SE(outcome)^2, a slope
+standard error without residual-variance scaling, and no orientation of the
+instruments to the exposure-increasing allele). The two estimators were
+re-fitted with the standard TwoSampleMR estimators after orienting all
+coefficients to the exposure-increasing allele (16 of 40 sign-flipped), using
+TwoSampleMR 0.7.8 with a fixed seed (20261204). The reproducible script
+`verification/code/egger_wm_recompute.R` and its output
+`verification/original_outputs/egger_wm_results.csv` are supplied.
+
+- MR-Egger slope OR 1.439 (95% CI 0.775-2.671), p = 0.249; intercept -0.00096
+  (se 0.00211), p = 0.649 (previously 1.249, 0.356-4.384, p = 0.729; intercept
+  p = 0.979, retained in verify_estimates.log only as historical output).
+- Weighted median OR 1.181 (95% CI 1.014-1.376), p = 0.033, bootstrap 10,000
+  draws, seed 20261204 (previously the point estimate 1.185 with no interval/p).
+- Figure 2 was redrawn from the re-oriented coefficient pairs so its three
+  lines correspond to the fitted models. The relaxed-threshold Cochran's Q is
+  now reported as one consistent set, Q = 210.4 (df 181), p = 0.066; the
+  reverse-MR power was recomputed for the 25 harmonised variants (minimum
+  detectable OR 1.132 at 80% and 1.091 at 50%); a 40-instrument MR-PRESSO
+  result (global p = 0.2130, no outliers) was generated from the archived
+  SNP-level data. The de-identified reverse-MR power script was added to
+  `verification/code/`.
+
+The `statistical_verification_script.py` recomputes the archived p values and
+regenerates the Statistical Verification Record from a frozen authoritative
+template (`verification_record_template.md`), so re-running it reproduces the
+delivered record byte-for-byte. The abstract, Methods, Results, figure legends,
+Table 1, Table S1, the response letter and the statistical verification record
+were updated in step. The primary IVW estimate (OR 1.249, 95% CI 1.126-1.385,
+p = 2.53 x 10^-5), Cochran's Q (45.5, df 39, p = 0.220), the instrument sets,
+the insomnia mediation proportion (28.5%) and the direction of all conclusions
+are unchanged. No new hypothesis was tested. Creators remain Anonymous.

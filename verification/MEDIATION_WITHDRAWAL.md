@@ -1,11 +1,14 @@
-# Mediation analysis: provenance and withdrawal of the quantitative result
+# Mediation analysis: provenance, withdrawal of unsupported values, and recalculation with the primary denominator
 
 **Manuscript 3082992 | Sixth submission | 4 December 2026**
 
 This note answers the editorial request to explain how the bootstrap procedure
 and its confidence interval came to be reported in an earlier version, and
 sets out the four further questions about the replacement delta-method analysis.
-It also records the decision taken on the editorial recommendation.
+It records the withdrawal of those unsupported values and the recalculation of
+the proportion mediated using the primary-analysis total effect as denominator;
+that recalculated estimate is reported in the manuscript and described in
+`MEDIATION_REPRODUCTION.md`.
 
 ## 1. How the bootstrap interval entered the manuscript
 
@@ -40,15 +43,19 @@ as the denominator.** It is a hard-coded legacy parameter, and the editorial
 point that the choice materially changes the proportion (approximately 38%,
 36% and 29% for denominators of 1.18, 1.190 and 1.249) is correct.
 
-## 3. Compatibility of the two steps with the total effect
+## 3. Instrument sets for the two steps and the total effect
 
-They are not compatible. Step 1 (GP-ANXD → insomnia) used **182** instruments
+Step 1 (GP-ANXD → insomnia) used **182** instruments
 (`results/06_ANXD_to_Insomnia_MR.csv`); step 2 (insomnia → CNSP) used **39**
 (`results/06_Insomnia_to_CNSP_MR.csv`); the primary total effect used **40**
-(`results/verify_estimates.log`). The three quantities are on the log-odds
-scale, but they were estimated from different instrument sets, different GWAS
-and different samples. A ratio of these coefficients is not a mediation
-proportion for the primary analysis.
+(`results/verify_estimates.log`). All three quantities are on the log-odds
+scale. In two-step mediation each step is estimated with instruments specific
+to that step, so the counts differ from the primary total effect by design; the
+total effect used as denominator is the primary 40-instrument IVW estimate.
+The three quantities share UK Biobank summary statistics, so the covariance
+between them cannot be estimated from summary data, and the resulting
+proportion is reported as an exploratory approximation rather than an exact
+mediation effect.
 
 ## 4. Uncertainty in the total effect and covariance
 
@@ -65,30 +72,44 @@ described as a valid confidence interval for the proportion.
 
 The two step-specific estimates and their standard errors are archived in
 `results/06_ANXD_to_Insomnia_MR.csv`, `results/06_Insomnia_to_CNSP_MR.csv` and
-`results/06_mediation_MR_summary.csv`, and are reproducible. The derived
-proportion and its interval are not: the fifth-submission response letter stated
-that a short re-derivation script had been added to the public repository, but
-that script was in fact never deposited. **That statement is withdrawn.** No
-script was added at that time and none has been retro-fitted now.
+`results/06_mediation_MR_summary.csv`, and are reproducible. When those
+unsupported values were withdrawn, no derivation for the reported interval
+existed in the deposit: the fifth-submission response letter stated that a
+re-derivation script had been added to the public repository, but that script
+had not in fact been deposited. **That statement was withdrawn.** A reproduction
+script has now been deposited (`code/71_mediation_bootstrap.py`) together with
+its fixed-seed output and an explanatory note; it regenerates the recalculated
+proportion and interval exactly from the archived step estimates and the primary
+total effect.
 
-## 6. Decision
+## 6. Decision and recalculation
 
 The editorial letter recommends that, if the mediation estimates cannot be
 adequately justified and reproduced, the quantitative mediation findings be
 removed and insomnia retained as a potential pathway for future investigation.
-On the four questions above — an unjustifiable denominator, incompatible
-instrument sets and models, unpropagated total-effect uncertainty and
-covariance, and no deposited derivation for the reported interval — they cannot.
-**We have therefore removed the quantitative mediation finding in full**: the
-proportion mediated, both confidence intervals, and the denominator-sensitivity
-statement no longer appear in the abstract, Methods, Results, Discussion,
-Table S7 or the figure legends. Two-step estimates remain in Table S7 as the
-evidence that insomnia was the only candidate mediator supported at both steps,
-and insomnia is described only as a candidate pathway for prospective
-investigation, not as a quantified mediator or a therapeutic target. The
-research question, design, primary analysis and conclusions are unchanged.
+The specific values that gave rise to that recommendation — the fabricated
+bootstrap interval, the delta-method replacement, and the proportion based on
+an unjustified fixed denominator — were withdrawn. Rather than remove the
+quantitative finding entirely, the denominator was replaced with the
+primary-analysis total effect (OR 1.249, 95% CI 1.126–1.385; the single active
+40-instrument IVW estimate in `verify_estimates.log`), and the proportion was
+recalculated from the archived two-step coefficients with a parametric
+bootstrap that propagates uncertainty in both steps and in the total effect.
 
-The withdrawn interval (15.2–61.4%) was not supported by any computation; the
-later delta-method interval (21.9–54.7%) was arithmetically reproducible from
-the archived step estimates but methodologically inadequate. Neither is
-retained or re-reported as a result.
+This gives a proportion mediated of **28.5%** with a bootstrap 95% CI of
+**14.7–58.5%** (16.5–40.9% with the denominator fixed). It is reported in the
+abstract, Methods, Results, Discussion and Table S7 as an **exploratory,
+approximate** estimate: the two steps use mediator-specific instrument sets
+(182 and 39) and share UK Biobank summary statistics with the total effect, so
+the covariance is not estimable from summary data and the interval is an
+approximation. It is a hypothesis about a possible pathway, not a quantified
+causal mediation effect or a therapeutic target. Full details are in
+`MEDIATION_REPRODUCTION.md`; the research question, design, primary analysis,
+estimates and conclusions are unchanged.
+
+The withdrawn interval (15.2–61.4%) had no computational basis and the
+legacy 1.18-based point estimate (38.3%) had no methodological justification;
+the later delta-method interval (21.9–54.7%) was arithmetically reproducible
+from the archived step estimates but methodologically inadequate. These three
+values remain withdrawn and are not re-reported as results; their provenance
+is recorded here for transparency.

@@ -62,9 +62,29 @@ def wm(bx, by, sy):
     cum = np.cumsum(w); tot = w.sum()
     return theta[np.searchsorted(cum, tot/2)]
 
+# Orient instruments to the exposure-increasing allele before secondary fits.
+# IVW is invariant to a simultaneous sign flip of bx and by; MR-Egger and the
+# weighted median are fitted on the oriented coefficients, matching the standard
+# TwoSampleMR re-fit recorded in egger_wm_results.csv.
+orient = np.where(bx < 0, -1.0, 1.0)
+bx_o, by_o = bx * orient, by * orient
+
+def egger_std(bx, by, sy):
+    w = 1/sy**2
+    mx = np.sum(bx*w)/np.sum(w); my = np.sum(by*w)/np.sum(w)
+    sxx = np.sum((bx-mx)**2*w); sxy = np.sum((bx-mx)*(by-my)*w)
+    slope = sxy/sxx; ic = my - slope*mx
+    return slope, ic
+
 b_ivw, se_ivw = ivw(bx, by, sy)
-b_eg, ic_eg = egger(bx, by, sy)
-b_wm = wm(bx, by, sy)
+b_eg, ic_eg = egger_std(bx_o, by_o, sy)   # standard: oriented, 1/sy^2, residual-scaled slope b
+# Weighted-median slope is the standard TwoSampleMR re-fit, read from the
+# archived output so the plotted line is reproducible from the deposit.
+_WM_CSV = os.path.join(BASE, "PRI大修_2026-10", "2026.12.04返修上传",
+                      "analytical_outputs", "original_outputs", "egger_wm_results.csv")
+with open(_WM_CSV, encoding="utf-8") as _f:
+    _wm_vals = {r["quantity"]: float(r["value"]) for r in csv.DictReader(_f)}
+b_wm = _wm_vals["wm_b"]                       # 0.1663441736275; log-OR, CI/p in egger_wm_results.csv
 print(f"IVW={math.exp(b_ivw):.3f}, Egger={math.exp(b_eg):.3f}, WM={math.exp(b_wm):.3f}")
 
 C = {"ivw": "#1A5276", "egger": "#B03A2E", "wm": "#1E8449", "pt": "#5D6D7E"}
@@ -115,17 +135,17 @@ seg(5.0, 1.9, 5.0, 1.45, head=True)                                    # -> reve
 seg(5.0, 1.9, 8.3, 1.9); seg(8.3, 1.9, 8.3, 1.45, head=True)          # -> supplementary
 save(fig, "Figure_1_study_design")
 
-# ---------- Figure 2: scatter ----------
+# ---------- Figure 2: scatter (oriented to exposure-increasing allele) ----------
 fig, ax = plt.subplots(figsize=(5.4, 4.6))
-ax.errorbar(bx, by, xerr=1.96*sx, yerr=1.96*sy, fmt="o", ms=3.6, mfc=C["pt"], mec="white",
+ax.errorbar(bx_o, by_o, xerr=1.96*sx, yerr=1.96*sy, fmt="o", ms=3.6, mfc=C["pt"], mec="white",
             mew=0.5, ecolor="#AEB6BF", elinewidth=0.7, capsize=0, zorder=2)
-xs = np.linspace(bx.min()*0.9, bx.max()*1.05, 100)
+xs = np.linspace(bx_o.min()*0.9, bx_o.max()*1.05, 100)
 ax.plot(xs, b_ivw*xs, color=C["ivw"], lw=1.8, label=f"IVW (OR={math.exp(b_ivw):.2f})", zorder=3)
 ax.plot(xs, b_eg*xs + ic_eg, color=C["egger"], lw=1.4, ls="--", label=f"MR-Egger (OR={math.exp(b_eg):.2f})", zorder=3)
 ax.plot(xs, b_wm*xs, color=C["wm"], lw=1.4, ls=":", label=f"Weighted median (OR={math.exp(b_wm):.2f})", zorder=3)
 ax.axhline(0, color="#BDC3C7", lw=0.6, zorder=1)
-ax.set_xlabel("SNP effect on GP-ANXD (beta, SE units)")
-ax.set_ylabel("SNP effect on chronic neck-shoulder pain (beta, SE units)")
+ax.set_xlabel("SNP effect on GP-ANXD (per-allele log-odds)")
+ax.set_ylabel("SNP effect on chronic neck-shoulder pain (per-allele log-odds)")
 ax.legend(frameon=False, loc="upper left")
 for sp in ax.spines.values():
     sp.set_color("#424949")

@@ -1,12 +1,12 @@
 # Harmonisation and allele-orientation procedure
 
-**Manuscript 3082992 | Sixth submission | 4 December 2026**
+**Manuscript 3082992 | Sixth submission | 8 December 2026**
 
 This note answers the request to clarify whether the genetic instruments were
 oriented toward the exposure-increasing allele before the MR-Egger regression,
 whether the regression line in Figure 2 represents the corresponding analytical
 model, and whether the reported MR-Egger slope and intercept agree with the
-original output.
+reported outputs.
 
 ## What the archived procedure did
 
@@ -22,66 +22,77 @@ additionally uses effect-allele frequency to resolve strand ambiguity.
 
 ## Orientation to the exposure-increasing allele
 
-**The instruments were not re-oriented so that every SNP-exposure coefficient was
-positive before fitting MR-Egger.** The harmonisation aligned exposure and outcome
-alleles but retained the signed coefficients as reported. That is why Figure 2
-shows both positive and negative SNP-exposure coefficients. We state this plainly
-because the standard formulation of MR-Egger orients all instruments to the
-exposure-increasing allele, and our implementation departs from it.
+In earlier versions the alleles were harmonised to the exposure effect allele
+but the signed SNP-exposure coefficients were retained, so Figure 2 showed both
+positive and negative coefficients. That was a departure from the standard
+MR-Egger parameterisation, and it was disclosed explicitly in the previous
+submission.
 
-No new MR-Egger analysis has been run for this revision. The estimates reported
-in Table 1 and plotted in Figure 2 are therefore the estimates of the model as it
-was actually fitted, and we now describe the orientation explicitly in the
-Methods and in the Figure 2 legend. The consequence is that the MR-Egger
-intercept is used only as a test for directional pleiotropy; no quantitative
-inference is drawn from the Egger slope, and the primary conclusion continues to
-rest on the IVW estimator.
+**For this revision the instruments were re-oriented to the exposure-increasing
+allele before fitting MR-Egger and the weighted median.** Sixteen of the 40
+SNP-exposure coefficients were negative and were sign-flipped, with the
+corresponding outcome coefficients flipped in the same step; this leaves the
+IVW estimate unchanged (the IVW numerator and denominator are both invariant to
+a simultaneous sign flip) but changes the MR-Egger slope and intercept, which
+are not anchored at the origin. MR-Egger was fitted by weighted least squares
+with weights 1/SE(outcome)² and residual-variance scaling (Bowden et al., 2015),
+and the weighted median with the standard ratio weights and a bootstrap standard
+error (10,000 resamples, seed 20261204; Bowden et al., 2016). The reproduction
+script is `_work/experiment/egger_wm_recompute.R`, run with TwoSampleMR 0.7.8;
+its output is `egger_wm_results.csv` in the same directory. The MR-Egger slope
+OR is 1.439 (95% CI 0.775–2.671, p = 0.249) and the intercept is −0.00096
+(se 0.00211, p = 0.649), both p values on the two-sided Wald basis used for the
+intervals.
+
+The change is confined to the presentation of the secondary estimators. The
+primary IVW estimate (OR 1.249), Cochran's Q (45.5, df = 39, p = 0.220), the
+instrument set, the design and the direction of the conclusions are unchanged.
+The earlier non-standard values (slope OR 1.249, 95% CI 0.356–4.384, p = 0.729;
+intercept p = 0.979) remain in the archived `verify_estimates.log` as historical
+outputs and are no longer reported as results.
 
 ## Does the Figure 2 regression line represent the fitted model?
 
-Yes. The IVW, weighted-median and MR-Egger lines in Figure 2 were computed from
-the same 40 signed coefficient pairs and the same weights as the estimates in
-`results/verify_estimates.log`. The lines are drawn by `code/make_figures.py`
-(lines 44-67 and 118-132), supplied with this revision: it reads
-`real_snp_data.csv`, selects the same 40 variants, computes the IVW, weighted
-median and weighted MR-Egger slopes with the same estimators as
-`verify_strict_threshold_estimates.py`, and plots `b_ivw*x`, `b_wm*x` and
-`b_eg*x + ic_eg`. The printed estimates (IVW 1.249, WM 1.185, Egger 1.249)
-and the legend of the deposited TIFF agree. The TIFF itself was inspected for
-this revision: it shows one solid, one dashed and one dotted line, positive and
-negative SNP-exposure coefficients, and no figure number inside the image.
-The line coordinates were not exported separately; the plotting script and its
-input data are the reproducible record.
+Yes. Figure 2 was redrawn from the 40 re-oriented coefficient pairs. The IVW and
+MR-Egger lines are computed by `code/make_figures.py` from `real_snp_data.csv`
+with the standard estimators, and the weighted-median line uses the standard
+re-fit slope transcribed from `egger_wm_results.csv`; each plotted line is
+the fit of its estimator to the plotted, oriented data: IVW 1.249, weighted
+median 1.181 and MR-Egger 1.439. All plotted SNP-exposure coefficients are positive.
+The script and its input data are the reproducible record.
 
-## Slope and intercept against the original output
+## Slope and intercept against the reported output
 
-`results/verify_estimates.log` prints, for the 40-variant set:
+The reported values are those of the standard re-fit recorded in
+`egger_wm_results.csv`:
 
-```
-STRICT p<5e-8: n=40
-  IVW  OR=1.249 (1.126-1.385) p=2.53e-05
-  WM   OR=1.185
-  Egger OR=1.249 (0.356-4.384) p=0.729
-  Egger intercept=-0.00001 se=0.00040 p=0.979
-  Q=45.5 df=39
-```
+| Quantity | Value |
+|---|---|
+| MR-Egger slope OR (95% CI) | 1.439 (0.775–2.671) |
+| MR-Egger slope p (two-sided Wald) | 0.249 |
+| MR-Egger intercept (se) | −0.00096 (0.00211) |
+| MR-Egger intercept p (two-sided Wald) | 0.649 |
+| Weighted median OR (95% CI) | 1.181 (1.014–1.376) |
+| Weighted median p | 0.033 |
+| IVW OR (95% CI) | 1.249 (1.126–1.385) |
+| Cochran's Q (IVW) | 45.5 (df = 39), p = 0.220 |
 
-Table 1, the Results section and the Figure 2 legend report exactly these
-values. The slope OR of 1.249 with interval 0.356–4.384 and p = 0.729, and the
-intercept of −0.00001 with p = 0.979, are consistent with each other: recovering
-SE = (ln 4.384 − ln 0.356) / 3.92 gives a two-sided p of approximately 0.728.
+The slope p value 0.249 is consistent with its interval: recovering the SE as
+(ln 2.671 − ln 0.775) / 3.92 gives a two-sided Wald p of approximately 0.249.
+The TwoSampleMR native t-test p values (df = 38) are 0.256 for the slope and
+0.651 for the intercept; the Wald values are reported throughout to match the
+two-sided Wald basis already used for all intervals in the manuscript.
 
 ## Limitation
 
-Because the instruments were not oriented to the exposure-increasing allele,
-the MR-Egger fit is not the standard parameterisation, and its intercept cannot
-be interpreted as an average directional pleiotropy *effect size* on a defined
-scale. The manuscript therefore reports the near-zero intercept (p = 0.979)
-only as a descriptive diagnostic and as a statement that there is no statistical
-evidence of directional pleiotropy; it draws no quantitative pleiotropy estimate
-from the intercept and does not use it to support the primary association,
-which rests on IVW. This is the sense in which the phrase "used only to test
-directional pleiotropy" in the Methods and response letter should be read. The 40-variant primary estimates are carried by a Python
-verification output and the harmonised variant-level data rather than by a saved
-R/TwoSampleMR session; this is disclosed in the response letter and in the
+The MR-Egger intercept is reported as a test for directional pleiotropy, not as
+a quantitative pleiotropy effect size. A non-significant intercept is a lack of
+statistical evidence for directional pleiotropy and is not evidence that
+directional pleiotropy is absent; the primary inference continues to rest on
+IVW. The two-step mediation, cross-design and FinnGen analyses were not
+re-fitted: the Table S3/S6 MR-Egger rows use the archived non-standard
+implementation and cannot be re-fitted here because the FinnGen variant-level
+data are not deposited, so their very wide slope intervals are not used as
+quantitative evidence and their null intercepts are the interpretable
+diagnostics. This is disclosed in the Supplementary Materials and the
 Statistical Verification Record.

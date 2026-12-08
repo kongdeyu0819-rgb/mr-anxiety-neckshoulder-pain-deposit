@@ -47,7 +47,7 @@ library(igraph)  # 路径图可视化
 #    Available: 较多欧洲人群GWAS
 
 # 2) BMI
-#    IEU OpenGWAS: ieu-a-835 (BMI GIANT + UKB)
+#    IEU OpenGWAS: ieu-a-2 (BMI; matches archived 06_ANXD_to_BMI_MR.csv and Table S7)
 #    强工具变量 (n SNPs > 100 at p<5e-8)
 
 # 3) 失眠 (Insomnia)
@@ -154,7 +154,7 @@ exposure_anxd_clumped_bmi <- clump_data(exposure_anxd_bmi)
 
 outcome_bmi <- extract_outcome_data(
   snps = exposure_anxd_clumped_bmi$SNP,
-  outcomes = "ieu-a-835"  # BMI
+  outcomes = "ieu-a-2"  # BMI (archived dataset)
 )
 
 dat_x_to_m_bmi <- harmonise_data(exposure_anxd_clumped_bmi, outcome_bmi)
@@ -162,7 +162,7 @@ res_x_to_m_bmi <- mr(dat_x_to_m_bmi)
 beta_xm_bmi <- res_x_to_m_bmi[res_x_to_m_bmi$method == "Inverse variance weighted (fixed effects)", ]$estimate
 
 # BMI → CNSP
-exposure_bmi <- extract_instruments("ieu-a-835", p1 = 5e-8, p2 = 5e-8)
+exposure_bmi <- extract_instruments("ieu-a-2", p1 = 5e-8, p2 = 5e-8)
 exposure_bmi_clumped <- clump_data(exposure_bmi)
 
 outcome_cnsp_for_bmi <- extract_outcome_data(

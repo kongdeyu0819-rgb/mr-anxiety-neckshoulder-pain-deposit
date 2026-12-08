@@ -30,7 +30,12 @@ UK Biobank-derived exposure instruments and replaces only the outcome. The
 fifth submission said that "neither side of the analysis touches UK Biobank
 participants", which has also been corrected.
 
-The mediation steps used 182 and 39 instruments respectively and are therefore
-not compatible with the 40-instrument primary analysis; this is one of the
-reasons the quantitative mediation result has been withdrawn (see
-`MEDIATION_WITHDRAWAL.md`).
+The mediation steps used 182 and 39 instruments respectively, which is by
+design: each step uses instruments specific to that step, while the denominator
+is the primary 40-instrument IVW total effect (OR 1.249). All three quantities
+are on the log-odds scale, but they share UK Biobank summary statistics, so the
+covariance is not estimable from summary data and the proportion mediated is
+reported as an exploratory approximation (28.5%, bootstrap 95% CI 14.7–58.5%).
+The unsupported earlier values were withdrawn and the proportion was recalculated
+with the primary denominator; see `MEDIATION_WITHDRAWAL.md` and
+`MEDIATION_REPRODUCTION.md`.

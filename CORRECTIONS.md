@@ -1,5 +1,49 @@
 # Corrections
 
+## 2026-12-08 — Standard re-fit of MR-Egger and weighted median; documentation alignment
+
+External review of the submitted package identified that the archived MR-Egger
+and weighted-median values for the 40-instrument primary analysis came from a
+verification script using a non-standard implementation: weights |bx|/SE(outcome)²
+instead of 1/SE(outcome)², a slope standard error without residual-variance
+scaling, and no orientation of instruments to the exposure-increasing allele.
+The primary analysis was therefore re-fitted with the standard TwoSampleMR
+estimators after orienting all coefficients to the exposure-increasing allele
+(16 of 40 sign-flipped). Script: `_work/experiment/egger_wm_recompute.R`; output:
+`egger_wm_results.csv`, reproducible with TwoSampleMR 0.7.8.
+
+- MR-Egger slope OR **1.439 (95% CI 0.775–2.671), p = 0.249** (was 1.249, 0.356–4.384, 0.729)
+- MR-Egger intercept **−0.00096 (se 0.00211), p = 0.649** (was −0.00001, 0.979)
+- Weighted median OR **1.181 (95% CI 1.014–1.376), p = 0.033** (was 1.185, no interval/p)
+
+The older values remain in `verify_estimates.log` as historical outputs and are
+not reported as results. IVW (OR 1.249, 95% CI 1.126–1.385, p = 2.53 × 10⁻⁵),
+Cochran's Q (45.5, df = 39, p = 0.220), the instrument set and the direction of
+all conclusions are unchanged; the two-sided Wald p basis is used throughout.
+Figure 2 was redrawn from the oriented coefficients so its lines match the
+re-fitted estimators. Table 1, Table S1, the abstract, Results, Figure 2/3
+legends, HARMONISATION.md and the Verification Record were updated in step.
+The p values in Tables S2–S5, which were already computed on the standard
+two-sided Wald basis, are unchanged.
+
+Documentation alignment: three files (`MEDIATION_WITHDRAWAL.md`,
+`INSTRUMENT_LISTS.md` and the covering letter) carried the earlier statement
+that the quantitative mediation finding had been removed, while the manuscript
+reports the recalculated proportion (28.5%, 95% CI 14.7–58.5%) using the primary
+denominator. These statements were reconciled in the 2026-12-07 recalculation
+but the three files were not updated at that time; they now consistently describe
+the recalculation and the withdrawal of only the unsupported earlier values.
+
+Other checks in this revision: the relaxed-threshold Cochran's Q is now reported
+as one consistent set (Q = 210.4, df = 181, p = 0.066) from the archived
+heterogeneity report; the reverse-MR power was recomputed with the 25 harmonised
+instruments (minimum detectable OR 1.132 at 80% and 1.091 at 50%, essentially
+unchanged); a 40-instrument MR-PRESSO result (global test p = 0.2130, no outliers
+detected) was generated from the archived SNP-level data and added to the
+deposit; and the original reverse-MR script was added to `code/` with its stored
+credential removed. No new hypothesis was tested and no primary-analysis estimate, instrument set
+or conclusion was changed.
+
 ## 2026-11-08 — Reverse-MR minimum detectable OR
 
 The values 3.10 / 2.97 in the manuscript and 3.095 / 2.971 in Table S4 and in `results/04_reverse_MR_power_analysis.csv` did not follow from the archived power calculation. The original run log prints 59.2% power at OR = 1.1 and 98.7% at OR = 1.2, which is incompatible with a minimum detectable OR of 3.095.
