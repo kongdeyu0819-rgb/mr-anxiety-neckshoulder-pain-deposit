@@ -34,5 +34,5 @@ L <- c("40-SNP MR-PRESSO on the archived primary instrument set",
                if (is.null(res$`MR-PRESSO results`$`Outlier Test`)) "none" else "see outlier test"),
        "The global test is not significant (p > 0.05), so no outlier-corrected estimate is computed.",
        "This supports the manuscript statement that MR-PRESSO identified no outlier variants.")
-writeLines(L, file.path(base, "mrpresso_40_result.txt"))
+writeLines(L, file.path(base, "mr_presso_40_result.txt"))
 cat(paste(L, collapse="\n"), "\n")

@@ -1,3 +1,3 @@
-"Exposure","Coefficient","SE","OR","OR_lower","OR_upper","Pvalue"
-"Anxiety (direct)",0.437557202562484,1.12449978138008,1.54891889823011,0.170936631199264,14.0353166928722,0.699770105587509
-"Depression (direct)",0.014722917326458,0.014282195090906,1.01483183333778,0.986817475667525,1.04364147914899,0.310336178208002
+"id.exposure","exposure","id.outcome","outcome","nsnp","b","se","pval","OR","OR_lower","OR_upper","shared_instruments"
+"ieu-a-1187","Major Depressive Disorder || id:ieu-a-1187","ukb-b-16118","Neck/shoulder pain for 3+ months || id:ukb-b-16118",25,-0.00702417930049168,0.0248922937662183,0.777803280114297,0.993000432587112,0.945715897235609,1.04264913173235,27
+"ukb-b-6991","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-16118","Neck/shoulder pain for 3+ months || id:ukb-b-16118",9,0.256917261200121,0.150671164583384,0.0881660503568663,1.29293814618316,0.962329644335654,1.73712725124414,27

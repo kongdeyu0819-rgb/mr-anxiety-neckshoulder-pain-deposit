@@ -1,3 +1,8 @@
+# LEGACY ARCHIVED SCRIPT — PROVENANCE ONLY, NOT A REPRODUCTION ENTRY POINT.
+# This file does not reproduce the deposited 06_* CSV outputs: its GWAS IDs,
+# input column names, output filenames and summary schema differ from those files.
+# The current mediation proportion is reproduced by code/71_mediation_bootstrap.py
+# from the archived step-specific CSVs; see MEDIATION_REPRODUCTION.md.
 ###############################################################################
 # 补充分析 6: 中介MR (Mediation MR) — 追踪因果通路
 # 目的：将机制讨论从"推测"升级为"半验证"，回应编辑对机制讨论的质疑

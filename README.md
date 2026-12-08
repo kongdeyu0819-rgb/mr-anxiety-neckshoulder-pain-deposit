@@ -42,11 +42,12 @@ The full FinnGen R12 summary-statistic files (approx. 800 MB each) are not redis
 |---|---|
 | `code/01_strict_threshold_comparison.R` | Primary genome-wide (p < 5e-8) vs relaxed-threshold (p < 1e-5) comparison |
 | `code/02_phenotype_comparison_PGC.R` | GP-ANXD vs PGC-MDD phenotype comparison |
-| `code/03_MVMR_anxiety_depression.R` | Multivariable MR (GP-ANXD and PGC-MDD) |
+| `code/03_MVMR_anxiety_depression.R` | Historical multivariable MR source |
+| `verification/code/03_MVMR_GPANXD_MDD_recompute.R` | Corrected GP-ANXD/PGC-MDD multivariable MR with 27 shared instruments |
 | `code/04_reverse_MR_power_calculation.R` | Reverse MR and formal power calculation |
 | `code/05_FinnGen_validation.R` | Exposure-side analyses with three further anxiety GWAS datasets |
-| `code/06_mediation_MR_analysis.R` | Two-step mediation MR (insomnia, CRP, BMI) |
-| `code/07_cross_design_FinnGen_outcome.py` | Exploratory outcome-side cross-design analysis into FinnGen R12 cervicalgia and shoulder lesions |
+| `code/06_mediation_MR_analysis.R` | Legacy two-step mediation script retained for provenance; not the generator of the deposited `06_*` outputs |
+| `code/07_cross_design_FinnGen_outcome.py` | Exploratory outcome-side cross-design analysis into FinnGen R12 cervicalgia and shoulder lesions; standard fixed- and multiplicative-random-effects IVW, second-order weighted median, exposure-oriented MR-Egger and Q |
 
 ## Results files
 
@@ -65,8 +66,9 @@ This repository is released under the MIT License (see `LICENSE`).
 
 This deposit matches the minor-revision manuscript (Manuscript ID 3082992). The
 revised manuscript reports an association, not a causal relationship; the
-FinnGen outcome-side analyses are labelled exploratory supportive evidence and
-are not described as replication (see `RELEASE_NOTES.md`).
+FinnGen outcome-side analyses are labelled exploratory outcome-side evidence
+and are not described as replication (see `RELEASE_NOTES.md`). The shoulder
+analysis additionally suggests possible directional pleiotropy.
 
 The reverse-MR power calculation was corrected on 2026-11-08. Running
 `Rscript code/04_reverse_MR_power_calculation.R` reproduces
@@ -92,8 +94,8 @@ correction of the primary-analysis figures.
 `verification/` holds the analytical-output package supplied for editorial
 verification with the sixth submission. It contains:
 
-- `STATISTICAL_VERIFICATION_RECORD.md` — line-by-line verification of all 52 reported
-  estimate rows against their archived source;
+- `STATISTICAL_VERIFICATION_RECORD.md` — line-by-line verification of 56 verification
+  rows against their archived source;
 - `statistical_verification_script.py` and `p_value_reconciliation.csv` — the arithmetic
   used for the verification and the archived-to-reported p-value mapping;
 - `INSTRUMENT_LISTS.md`, `HARMONISATION.md`, `REVERSE_MR_POWER_NOTES.md` and
@@ -103,10 +105,14 @@ verification with the sixth submission. It contains:
   verification log and the strict-threshold verification script used in the checks;
 - `code/` — copies of the analysis scripts referred to in those notes.
 
-The files under `verification/original_outputs/` and `verification/code/` are copies of
+Most files under `verification/original_outputs/` and `verification/code/` are copies of
 the corresponding files under `results/` and `code/`, grouped so that the verification
-chain can be followed in one directory. See `CORRECTIONS.md` for the 2026-12-04 reporting
-corrections.
+chain can be followed in one directory. The corrected MVMR script, its 27-variant input,
+harmonised exposure data, successful run log and R session are additional current files
+specific to `verification/`; the historical root-level MVMR script is not their generator.
+The current cross-design evidence chain additionally includes the 80-row harmonised
+variant-level input, complete standard output, fixed-seed run log and Python session.
+See `CORRECTIONS.md` for the 2026-12-04 reporting corrections and subsequent dated changes.
 
 
 ## v1.0.9 — additional source files (added 2026-12-04)
@@ -116,8 +122,9 @@ now also contains `CORRECTIONS.md`, `code/make_figures.py` (the script that draw
 the three Figure 2 regression lines), the BMI and CRP step-specific mediation
 outputs, and the three historical outputs cited as sources in the Statistical
 Verification Record (`run_log_02_03_06.txt`, `01_严格阈值对比分析报告.md` and
-`submitted_version_full_text.txt`). The verification record now lists 52 estimate
-rows including the six Table S7 step-specific estimates.
+`submitted_version_full_text.txt`). At that stage the verification record listed 52
+rows including the six Table S7 step-specific estimates; v1.0.17 expands field-level
+coverage to 56 rows.
 
 `REVERSE_MR_POWER_NOTES.md` records two corrections: the derivation of the
 combined R-squared cannot be reproduced from the deposited code and an earlier
@@ -126,18 +133,19 @@ is a superseded early computation, not the source of the reported 1.129/1.089.
 No file under `code/` or `results/` was changed; no new analysis was run.
 
 
-## v1.0.10 — final reporting corrections (added 2026-12-04)
+## v1.0.10 — reporting corrections (added 2026-12-04; superseded)
 
-A final read-only audit before upload identified three reporting issues, now
-corrected throughout the manuscript, the supplementary materials, the response
-letter, the cover letter and the Statistical Verification Record:
+A read-only audit before the v1.0.10 upload identified three reporting issues,
+which were corrected in that release throughout the manuscript, the supplementary
+materials, the response letter, the cover letter and the Statistical Verification Record:
 
 - The abstract now qualifies the reverse-MR power statement (the null reverse
   result is described under an approximate power calculation) rather than
   reporting the 80% threshold without qualification.
 - "Recomputed from/with the archived parameters" was replaced in the Results
-  and in Table S4(b), so that no wording implies power was recalculated for
-  the final 25-variant instrument set.
+  and in Table S4(b) with wording that did not state at that time that power had
+  been recalculated for the final 25-variant instrument set. v1.0.14 later reported
+  that recalculation explicitly (MDE 1.132/1.091).
 - The Verification Record no longer claims that every reported estimate is
   enumerated as a row: Cochran's Q statistics and MR-Egger intercepts that carry
   a reported p value are listed as rows in Section 2.1, while reverse-MR power
@@ -163,7 +171,7 @@ MR-Egger intercept. The four relaxed-threshold diagnostics reported in the
 Results text and Table S1 are therefore taken from one run. The alternative
 value 0.066 in `verification/original_outputs/01_严格阈值对比分析报告.md`
 (Q = 210.42) is retained unchanged as an original output and is disclosed in
-the Statistical Verification Record; it is not the reported value. No
+the Statistical Verification Record; it was not the reported value in v1.0.11. No
 numerical estimate, instrument set, figure, code file or result table changed,
 and no new analysis was run; only the source attribution of one already-reported
 heterogeneity diagnostic was aligned to the same run as the other rows.
@@ -255,17 +263,23 @@ TwoSampleMR 0.7.8 with a fixed seed (20261204). The reproducible script
   SNP-level data. The de-identified reverse-MR power script was added to
   `verification/code/`.
 
-The `statistical_verification_script.py` recomputes the archived p values and
-regenerates the Statistical Verification Record from a frozen authoritative
-template (`verification_record_template.md`), so re-running it reproduces the
-delivered record byte-for-byte. The abstract, Methods, Results, figure legends,
+The `statistical_verification_script.py` recomputes Wald p values from the
+transcribed coefficients and printed intervals, checks the three df=39 Q rows,
+and regenerates the Statistical Verification Record verbatim from its frozen
+authoritative template (`verification_record_template.md`). It does not
+independently re-read every field of every archived CSV; the manual field-level
+source comparison and the script's arithmetic checks are distinct. In the public
+`verification/` layout, re-running it writes the record, reconciliation CSV and
+numeric log to `reproduced_outputs/` beside `verification/`, reproducing the
+record byte-for-byte without creating a root-level `analytical_outputs/` directory.
+ The abstract, Methods, Results, figure legends,
 Table 1, Table S1, the response letter and the statistical verification record
 were updated in step. The primary IVW estimate (OR 1.249, 95% CI 1.126-1.385,
 p = 2.53 x 10^-5), Cochran's Q (45.5, df 39, p = 0.220), the instrument sets,
 the insomnia mediation proportion (28.5%) and the direction of all conclusions
 are unchanged. No new hypothesis was tested. Creators remain Anonymous.
 
-## v1.0.16 — external-review wording alignment (added 2026-12-09)
+## v1.0.16 — external-review wording alignment (added 2026-12-09; superseded by v1.0.17)
 
 A further read-only external review of the submitted package found no new
 statistical result but identified wording and reporting inconsistencies. This
@@ -276,7 +290,8 @@ conclusion.
   template. Cochran's Q statistics and MR-Egger intercepts with a reported p
   value are enumerated as Section 2.1 rows; reverse-MR power inputs remain in
   the table notes and archived outputs. Section 2.1 contains 41 rows, six of
-  which are standard re-fits (four MR-Egger and two weighted-median rows).
+  which were standard re-fits (four MR-Egger and two weighted-median rows) at that
+  release; v1.0.17 expands this to 45 Section 2.1 rows and 56 rows overall.
 - Table S6 no longer reports the two non-standard MR-Egger slope rows. They are
   retained in the Verification Record only as withdrawn rows; the null MR-Egger
   intercepts remain reported. The weighted-median statement is limited to
@@ -285,9 +300,75 @@ conclusion.
   the earlier qualifier implying no information is no longer used.
 - Methods now state second-order ratio weights and two-sided Wald z tests; the
   Table S2/Table S3 mapping is corrected.
-- README, CORRECTIONS and RELEASE_NOTES carry the current wording, and the
+- README, CORRECTIONS and RELEASE_NOTES were updated for that release, and the
   response letter no longer promises a bias-direction disclosure that was not
-  part of the analysis.
+  part of the analysis. Residual historical-version, archived-output-count and
+  path-description issues are corrected in v1.0.17.
 
 No statistical value, instrument set, figure, mediation result or conclusion
 changed from v1.0.15. Creators remain Anonymous.
+
+## v1.0.17 — verification alignment, corrected MVMR and standard cross-design re-fit (added 2026-12-09)
+
+A read-only review of v1.0.16 identified residual historical-version,
+archived-output-count, path-description and scope inconsistencies. A final
+source-to-output checks also identified an MVMR exposure-definition mismatch and
+non-standard cross-design secondary estimators; the documentation and both sets
+of results are corrected in this release.
+
+- RELEASE_NOTES now marks earlier versions as superseded and uses past tense for
+  their historical title-page citations.
+- The Verification Record and response letter disclose four archived
+  relaxed-threshold outputs, including the alternative weighted-median and
+  MR-Egger values in `01_严格阈值对比分析报告.md`.
+- Reproduction-script output paths and filenames now match the archived outputs;
+  second-order ratio-weight wording and the Table S5/S6 scope are aligned.
+- The Verification Record now covers 56 rows (45 + 5 + 6), including the previously
+  omitted PGC-MDD Egger/intercept and Table S6 Q rows with complete statistic fields.
+- Cochran's Q sources are explicit: primary Q/df/p is transcribed from
+  `verification/original_outputs/egger_wm_results.csv`; both Table S6 Q/df/p
+  triples are transcribed from the standard cross-design output and checked with
+  the chi-square survival function. The response letter distinguishes the editor's approximate 0.606,
+  the unrounded recalculation 0.6067 and the record's three-decimal 0.607.
+- `verification/statistical_verification_script.py` now independently reconstructs
+  the corrected 27-variant MVMR by weighted least squares in addition to its Wald,
+  interval and Q checks. It was run in the public repository layout: the record and
+  reconciliation CSV reproduced byte-for-byte in root-level `reproduced_outputs/`,
+  without creating a root-level `analytical_outputs/` directory.
+- Figure 3 axis labels agree between the delivered TIFF and
+  `verification/code/make_figures.py`: SNP ratio estimates and precision on the
+  log-odds scale. No plotted value changed. The abstract labels the mediation interval
+  exploratory and approximate; the Discussion limits the cross-exposure null to
+  weakening a strong, transportable causal interpretation rather than treating
+  cross-exposure replication as a requirement for causation.
+- The legacy mediation script is labelled as provenance; the strict-threshold input
+  path is portable, and figure outputs use the exact submission filenames.
+- Word-metadata wording is limited to author-identifying properties. The Zenodo
+  creator field is Anonymous; the GitHub-integration code-repository field and
+  archive filename contain the repository account name.
+
+The earlier MVMR output used `ukb-b-17243`, not GP-ANXD, and is withdrawn. The
+corrected GP-ANXD/PGC-MDD analysis uses 27 shared instruments: GP-ANXD OR 1.293
+(0.962–1.737), p = 0.088; PGC-MDD OR 0.993 (0.946–1.043), p = 0.778. Its input,
+standard script, successful run log and R session are in `verification/`.
+`results/03_MVMR_results_summary.csv` is now the corrected result and is
+byte-identical to `verification/original_outputs/03_MVMR_results_summary.csv`;
+the historical root-level MVMR script is not its generator.
+
+The former cross-design random-effects IVW, weighted-median and MR-Egger
+implementations were non-standard. Standard re-fits from 40 harmonised variants
+per outcome now report multiplicative random-effects ORs 5.762 (1.806–18.389),
+p = 0.00310 for cervicalgia and 1.886 (1.083–3.281), p = 0.0248 for shoulder
+lesions; weighted-median ORs 3.362 (0.938–12.053), p = 0.0627 and
+1.818 (1.010–3.274), p = 0.0462; and exposure-oriented MR-Egger slope ORs
+20.209 (0.021–19,490.355), p = 0.391 and 0.0698 (0.00315–1.545), p = 0.0921.
+The shoulder intercept is 0.02218 (p = 0.0342), suggesting possible directional
+pleiotropy; the cervicalgia intercept is −0.00844 (p = 0.716). Fixed-effect IVW
+and Q are unchanged. The variant-level input, corrected script, output, run log
+and Python session are supplied, and the root-level cross-design code and result
+CSV are current.
+
+The primary IVW estimate, primary instrument set, plotted estimates, mediation
+result and study conclusions are unchanged from v1.0.16. Figure 2 has a
+layout-only margin correction. Creators remain Anonymous.
+

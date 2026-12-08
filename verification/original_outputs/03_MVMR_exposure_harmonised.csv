@@ -1,0 +1,55 @@
+"SNP","exposure","id.exposure","effect_allele.exposure","other_allele.exposure","eaf.exposure","beta.exposure","se.exposure","pval.exposure"
+"rs10141157","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","C","T",0.513815,0.00579658,0.00097716,2.99999e-09
+"rs1021363","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","G","A",0.643587,-0.00740736,0.00102059,3.90032e-13
+"rs10959913","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","G","T",0.252913,-0.00584545,0.00112457,2e-07
+"rs11135349","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","C","A",0.532697,0.00565872,0.000977352,7.00003e-09
+"rs11643192","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","A","C",0.389893,0.00341006,0.00100085,0.000659994
+"rs11682175","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","C","T",0.473247,0.00492742,0.00097973,4.90004e-07
+"rs1226412","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","T","C",0.79496,0.00520289,0.00120955,1.7e-05
+"rs12552","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","G","A",0.563417,-0.00262,0.000987799,0.008
+"rs12967855","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","G","A",0.6688,-0.00687351,0.00104168,4.19952e-11
+"rs13084037","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","A","G",0.774396,-0.00651283,0.0011683,2.5e-08
+"rs1354115","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","A","C",0.629692,0.00318852,0.00101213,0.0016
+"rs159963","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","A","C",0.581647,-0.00411291,0.000992639,3.40001e-05
+"rs17727765","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","C","T",0.081234,0.00380054,0.00183361,0.0379997
+"rs1806153","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","T","G",0.23094,0.00353665,0.00116103,0.00230001
+"rs1950829","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","G","A",0.518611,-0.00456918,0.000977839,2.99999e-06
+"rs2179744","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","A","G",0.285957,0.0044101,0.00108244,4.60002e-05
+"rs2389016","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","T","C",0.294077,0.00390969,0.0010691,0.000259998
+"rs247910","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","G","A",0.461653,0.00540284,0.000980278,3.59998e-08
+"rs2568958","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","A","G",0.60362,0.00789599,0.000995888,2.19989e-15
+"rs3785234","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","T","C",0.61505,0.00398439,0.00101138,8.19993e-05
+"rs3807865","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","A","G",0.412206,0.00748877,0.000989897,3.90032e-14
+"rs4074723","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","C","A",0.588857,0.00204136,0.000993752,0.04
+"rs7430565","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","A","G",0.584283,-0.00550135,0.000989755,2.69998e-08
+"rs7856424","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","T","C",0.284224,-0.00434741,0.00108282,5.89997e-05
+"rs8025231","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","C","A",0.446133,0.00427135,0.000981214,1.29999e-05
+"rs915057","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","G","A",0.567489,0.00154169,0.000991028,0.12
+"rs9427672","Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991","ukb-b-6991","G","A",0.759909,0.00576531,0.00114546,4.79999e-07
+"rs10141157","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","C","T",NA,0.0288008,0.0049,3.99503e-09
+"rs1021363","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","G","A",NA,-0.0285972,0.005,1.18201e-08
+"rs10959913","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","G","T",NA,-0.0333961,0.0057,5.06198e-09
+"rs11135349","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","C","A",NA,0.0293979,0.0048,1.09199e-09
+"rs11643192","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","A","C",NA,0.0270021,0.0049,3.359e-08
+"rs11682175","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","C","T",NA,0.0281012,0.0048,4.68004e-09
+"rs1226412","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","T","C",NA,0.0332026,0.0059,2.38402e-08
+"rs12552","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","G","A",NA,-0.0428966,0.0048,6.07156e-19
+"rs12967855","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","G","A",NA,-0.0235962,0.0051,3.74498e-06
+"rs13084037","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","A","G",NA,-0.0234017,0.0054,1.59901e-05
+"rs1354115","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","A","C",NA,0.0275957,0.0049,2.37001e-08
+"rs159963","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","A","C",NA,-0.0270013,0.0049,3.19301e-08
+"rs17727765","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","C","T",NA,0.0507987,0.0088,8.51295e-09
+"rs1806153","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","T","G",NA,0.0361005,0.0059,1.17801e-09
+"rs1950829","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","G","A",NA,-0.0285,0.0048,2.81501e-09
+"rs2179744","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","A","G",NA,0.0305001,0.0053,9.834e-09
+"rs2389016","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","T","C",NA,0.0305001,0.0053,1.01801e-08
+"rs247910","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","G","A",NA,0.031501,0.0049,1.065e-10
+"rs2568958","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","A","G",NA,-0.0383043,0.005,1.31099e-14
+"rs3785234","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","T","C",NA,0.0280042,0.0049,1.39901e-08
+"rs3807865","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","A","G",NA,0.0274011,0.005,3.378e-08
+"rs4074723","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","C","A",NA,0.0270013,0.0049,3.11803e-08
+"rs7430565","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","A","G",NA,-0.0288008,0.0048,2.86801e-09
+"rs7856424","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","T","C",NA,-0.0306035,0.0053,8.47891e-09
+"rs8025231","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","C","A",NA,0.0338981,0.0048,2.35776e-12
+"rs915057","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","G","A",NA,0.0299954,0.0049,7.60904e-10
+"rs9427672","Major Depressive Disorder || id:ieu-a-1187","ieu-a-1187","G","A",NA,0.0320997,0.0058,3.11903e-08

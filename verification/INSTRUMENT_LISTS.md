@@ -18,8 +18,10 @@ none has been reconstructed.
 | Reverse-MR power calculation | Pre-harmonisation set used for the archived combined R² | **26** | `code/04_reverse_MR_power_calculation.R`; `results/04_reverse_MR_power_analysis.csv` |
 | Mediation, step 1 (GP-ANXD → insomnia) | GP-ANXD variants at p < 1 × 10⁻⁵ | **182** | `results/06_ANXD_to_Insomnia_MR.csv` |
 | Mediation, step 2 (insomnia → CNSP) | Insomnia variants | **39** | `results/06_Insomnia_to_CNSP_MR.csv` |
-| Multivariable MR | Shared GP-ANXD / PGC-MDD instruments | **34** | `results/03_MVMR_results_summary.csv` |
+| Multivariable MR | Complete harmonised GP-ANXD / PGC-MDD instruments; 9 and 25 respectively remained genome-wide significant within the shared set | **27** | `results/03_MVMR_results_summary.csv`; variant-level `results/03_MVMR_input_data.csv` |
 | Phenotype comparison (PGC-MDD → CNSP) | PGC-MDD instruments | **32** | `results/02_MDD_to_CNSP_MR_results.csv` |
+
+The MVMR count was corrected after a source check showed that the earlier 34-instrument summary used UKB anxiety/panic (ukb-b-17243), not GP-ANXD. The intended GP-ANXD/PGC-MDD analysis was re-run with TwoSampleMR 0.7.8; its 27 variant-level records and run log are deposited. The earlier 34 count and its estimates are withdrawn.
 
 Two clarifications follow from this list. The FinnGen anxiety-exposure analysis used
 **41** instruments whereas the primary analysis used **40**; the fifth submission

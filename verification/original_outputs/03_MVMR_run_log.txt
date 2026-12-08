@@ -1,0 +1,66 @@
+MVMR exposures: GP-ANXD=ukb-b-6991; PGC-MDD=ieu-a-1187
+MVMR outcome: CNSP=ukb-b-16118
+TwoSampleMR: 0.7.8 
+Instrument threshold: p < 5e-8; clumping r2 < 0.001; window 10000 kb
+Exposure rows after multivariable extraction and harmonisation: 54 
+
+ieu-a-1187 ukb-b-6991 
+        27         27 
+Outcome rows before multivariable harmonisation: 27 
+Complete harmonised shared MVMR instruments: 27 
+  id.exposure
+1  ieu-a-1187
+2  ukb-b-6991
+                                                                      exposure
+1                                   Major Depressive Disorder || id:ieu-a-1187
+2 Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991
+   id.outcome                                            outcome nsnp
+1 ukb-b-16118 Neck/shoulder pain for 3+ months || id:ukb-b-16118   25
+2 ukb-b-16118 Neck/shoulder pain for 3+ months || id:ukb-b-16118    9
+             b         se       pval        OR  OR_lower OR_upper
+1 -0.007024179 0.02489229 0.77780328 0.9930004 0.9457159 1.042649
+2  0.256917261 0.15067116 0.08816605 1.2929381 0.9623296 1.737127
+  shared_instruments
+1                 27
+2                 27
+MVMR_COMPLETE
+
+During startup - Warning messages:
+1: Setting LC_COLLATE=C.UTF-8 failed 
+2: Setting LC_CTYPE=C.UTF-8 failed 
+3: Setting LC_MONETARY=C.UTF-8 failed 
+4: Setting LC_TIME=C.UTF-8 failed 
+Please look at vignettes for options on running this locally if you need to run many instances of this command.
+Clumping 1, 79 variants, using EUR population reference
+Removing 20 of 79 variants due to LD with other variants or absence from LD reference panel
+Extracting data for 59 SNP(s) from 2 GWAS(s)
+Querying id chunk 1 of 1
+Querying variant chunk 1 of 2
+Querying variant chunk 2 of 2
+Finding proxies for 2 SNPs in outcome ukb-b-6991
+Extracting data for 2 SNP(s) from 1 GWAS(s)
+Querying id chunk 1 of 1
+Querying variant chunk 1 of 1
+Finding proxies for 35 SNPs in outcome ieu-a-1187
+Extracting data for 35 SNP(s) from 1 GWAS(s)
+Querying id chunk 1 of 1
+Querying variant chunk 1 of 1
+Harmonising Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991 (ukb-b-6991) and Major Depressive Disorder || id:ieu-a-1187 (ieu-a-1187)
+Removing the following SNPs for being palindromic with intermediate allele frequencies:
+rs10143492, rs34215985
+Warning messages:
+1: In `[.data.table`(d, !duplicated(proxy_snp.outcome), , by = outcome) :
+  Ignoring by/keyby because 'j' is not supplied
+2: In `[.data.table`(d, !duplicated(proxy_snp.outcome), , by = outcome) :
+  Ignoring by/keyby because 'j' is not supplied
+Extracting data for 27 SNP(s) from 1 GWAS(s)
+Querying id chunk 1 of 1
+Querying variant chunk 1 of 1
+Finding proxies for 2 SNPs in outcome ukb-b-16118
+Extracting data for 2 SNP(s) from 1 GWAS(s)
+Querying id chunk 1 of 1
+Querying variant chunk 1 of 1
+Warning message:
+In `[.data.table`(d, !duplicated(proxy_snp.outcome), , by = outcome) :
+  Ignoring by/keyby because 'j' is not supplied
+Harmonising Seen doctor (GP) for nerves, anxiety, tension or depression || id:ukb-b-6991 (ukb-b-6991) and Neck/shoulder pain for 3+ months || id:ukb-b-16118 (ukb-b-16118)

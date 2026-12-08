@@ -175,7 +175,7 @@ strict_egger <- res_strict[res_strict$method == "MR Egger (bootstrap)", ]
 
 strict_results <- data.frame(
   Method = c("IVW", "Weighted Median", "MR-Egger"),
-  OR_strict = exp(c(strict_ivw$estimate, strict_wm$estimate, strict_egger$estimate)),
+  OR_strict = exp(c(strict_ivw$b, strict_wm$b, strict_egger$b)),
   P_strict = c(strict_ivw$pval, strict_wm$pval, strict_egger$pval),
   SNPs_strict = c(strict_ivw$nsnp, strict_wm$nsnp, strict_egger$nsnp)
 )

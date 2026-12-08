@@ -1,0 +1,27 @@
+Standard cross-design MR re-fit
+Python standard-library implementation; seed=20261209; weighted-median bootstrap=10000
+Exposure coefficients oriented to bx>0; matching outcome coefficients sign-flipped.
+MR-Egger weights 1/SE(outcome)^2 with clipped residual-variance scaling.
+Random-effects IVW uses the fixed-effect estimate with multiplicative residual-scale SE inflation.
+Weighted median uses second-order ratio weights and Gaussian-perturbation bootstrap.
+Effect-estimate p values are two-sided Wald z tests; Q p values are chi-square.
+
+M13_CERVICALGIA
+Harmonised variants: 40
+IVW (fixed effects): b=1.751347391174 se=0.404997746056 OR=5.762361603 CI=2.605310362-12.745050160 p=1.52990154647e-05
+IVW (random effects): b=1.751347391174 se=0.592044953098 OR=5.762361603 CI=1.805683667-18.389052215 p=0.00309509097054
+Weighted median (standard): b=1.212535881793 se=0.651425839357 OR=3.361999485 CI=0.937762310-12.053204123 p=0.0626938142696
+MR-Egger slope (standard): b=3.006114720708 se=3.505898101173 OR=20.208730635 CI=0.020953584-19490.354848011 p=0.391199010773
+MR-Egger intercept (standard): b=-0.008441729494 se=0.023240200093 p=0.716426920499
+Cochran's Q (IVW): b=83.342929379142 se=39.000000000000 p=4.66025031067e-05
+Egger residual sigma=1.478393072
+
+M13_SHOULDER
+Harmonised variants: 40
+IVW (fixed effects): b=0.634299884931 se=0.192079293782 OR=1.885701471 CI=1.294111642-2.747730507 p=0.000959017964027
+IVW (random effects): b=0.634299884931 se=0.282610233815 OR=1.885701471 CI=1.083702942-3.281222096 p=0.0248045211325
+Weighted median (standard): b=0.597960148239 se=0.299966277900 OR=1.818405736 CI=1.010076675-3.273612296 p=0.04621497575
+MR-Egger slope (standard): b=-2.662069612028 se=1.580291101046 OR=0.069803606 CI=0.003152876-1.545428079 p=0.0920766177684
+MR-Egger intercept (standard): b=0.022184090045 se=0.010477844498 p=0.0342396577662
+Cochran's Q (IVW): b=84.426595204754 se=39.000000000000 p=3.41187826469e-05
+Egger residual sigma=1.409722398

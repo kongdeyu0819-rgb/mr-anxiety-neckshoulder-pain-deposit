@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Regenerate Figures 1-3 and Supplementary Figure S1 for the revised manuscript.
 Primary instrument set: 40 genome-wide significant (p<5e-8), non-ambiguous variants.
-Outputs: PNG (review) + TIFF 300dpi (submission) in PRI大修_2026-10/figures/.
+Outputs: PNG (review) + TIFF 300dpi (submission) in <package>/figures/ (resolved relative to this script).
 """
 import io, sys, csv, math, os
 
@@ -133,7 +133,7 @@ seg(5.0, 3.9, 5.0, 1.9)
 seg(5.0, 1.9, 1.7, 1.9); seg(1.7, 1.9, 1.7, 1.45, head=True)          # -> mediation
 seg(5.0, 1.9, 5.0, 1.45, head=True)                                    # -> reverse MR
 seg(5.0, 1.9, 8.3, 1.9); seg(8.3, 1.9, 8.3, 1.45, head=True)          # -> supplementary
-save(fig, "Figure_1_study_design")
+save(fig, "Figure 1 study design")
 
 # ---------- Figure 2: scatter (oriented to exposure-increasing allele) ----------
 fig, ax = plt.subplots(figsize=(5.4, 4.6))
@@ -145,11 +145,11 @@ ax.plot(xs, b_eg*xs + ic_eg, color=C["egger"], lw=1.4, ls="--", label=f"MR-Egger
 ax.plot(xs, b_wm*xs, color=C["wm"], lw=1.4, ls=":", label=f"Weighted median (OR={math.exp(b_wm):.2f})", zorder=3)
 ax.axhline(0, color="#BDC3C7", lw=0.6, zorder=1)
 ax.set_xlabel("SNP effect on GP-ANXD (per-allele log-odds)")
-ax.set_ylabel("SNP effect on chronic neck-shoulder pain (per-allele log-odds)")
+ax.set_ylabel("SNP effect on chronic neck-shoulder pain\n(per-allele log-odds)")
 ax.legend(frameon=False, loc="upper left")
 for sp in ax.spines.values():
     sp.set_color("#424949")
-save(fig, "Figure_2_scatter")
+save(fig, "Figure 2 scatter")
 
 # ---------- Figure 3: funnel ----------
 ratio = by/bx
@@ -163,8 +163,8 @@ ax.plot(mean_r - 1.96/se_range, se_range, color="#95A5A6", lw=0.9, ls="--", zord
 ax.plot(mean_r + 1.96/se_range, se_range, color="#95A5A6", lw=0.9, ls="--", zorder=1)
 ax.axvline(mean_r, color=C["ivw"], lw=1.5, label=f"IVW estimate", zorder=3)
 ax.axvline(0, color="#7F8C8D", lw=0.8, ls=":", zorder=1)
-ax.set_xlabel("SNP-specific ratio estimate (beta outcome / beta exposure)")
-ax.set_ylabel("1 / SE of ratio estimate")
+ax.set_xlabel("SNP ratio estimate (outcome effect / exposure effect, log-odds)")
+ax.set_ylabel("Precision (1 / SE of ratio estimate)")
 ax.set_ylim(bottom=0)
 # R5/E6: restrict the horizontal axis to the occupied range so the
 # distribution of individual variant estimates can be assessed.
@@ -173,7 +173,7 @@ ax.set_xlim(float(ratio.min()) - _pad, float(ratio.max()) + _pad)
 ax.legend(frameon=False, loc="upper left")
 for sp in ax.spines.values():
     sp.set_color("#424949")
-save(fig, "Figure_3_funnel")
+save(fig, "Figure 3 funnel")
 
 # ---------- Figure S1: leave-one-out ----------
 loo = []
@@ -193,6 +193,6 @@ ax.set_ylabel("Excluded SNP (ordered)")
 ax.legend(frameon=False, loc="lower right")
 for sp in ax.spines.values():
     sp.set_color("#424949")
-save(fig, "Figure_S1_leave_one_out")
+save(fig, "Figure S1 leave one out")
 
 print("ALL FIGURES DONE")

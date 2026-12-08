@@ -4,13 +4,20 @@
 
 This record accompanies the point-by-point response. It was produced in response to the
 request to verify **all** reported statistical estimates against the original analytical
-outputs, not only the four examples identified in the editorial letter. The 52 rows below
+outputs, not only the four examples identified in the editorial letter. The 56 rows below
 list the reported MR estimates in the manuscript, Tables 1-3 and Tables S1-S7, each with
-the archived file that carries it where a source exists; three rows are withdrawn or no longer reported (Sections 2.1 and 5). Cochran's Q statistics and the MR-Egger intercepts that carry a reported p value are
+the archived file that carries it where a source exists; one row is withdrawn (Sections 2.1 and 5). Cochran's Q statistics and the MR-Egger intercepts that carry a reported p value are
 enumerated as rows in Section 2.1; the reverse-MR power inputs are documented in the table
-notes and in the archived outputs named in Section 6 rather than as rows. The estimation rows in this record were transcribed from deposited outputs or
-recomputed arithmetically from their printed values; no new MR analysis was run
-for them. The one later addition, the insomnia mediation proportion (28.5%,
+notes and in the archived outputs named in Section 6 rather than as rows. Most estimation rows in this record were transcribed from deposited outputs or
+recomputed arithmetically from their printed values. The six primary standard re-fits
+were run with TwoSampleMR 0.7.8, and the 40-SNP MR-PRESSO result was generated from
+the archived variant-level data. The two MVMR rows were regenerated on 9 December 2026
+after the earlier summary was found to use UKB anxiety/panic (ukb-b-17243) rather than
+GP-ANXD; the intended GP-ANXD/PGC-MDD analysis now uses the standard TwoSampleMR
+multivariable workflow. The cross-design random-effects IVW, weighted-median and
+MR-Egger rows were regenerated from 40 harmonised variants per outcome using the
+standard parameterisations, 10,000 weighted-median bootstrap draws and seed 20261209.
+No new MR hypothesis was tested. The insomnia mediation proportion (28.5%,
 95% CI 14.7–58.5%), is a documented recalculation of 7 December 2026 using the
 archived step coefficients and the primary total effect; see
 `MEDIATION_REPRODUCTION.md`.
@@ -22,22 +29,26 @@ the log-odds scale was recovered as SE = (ln CI_upper - ln CI_lower) / 3.92, the
 as z = ln(OR) / SE, and the two-sided p value as p = erfc(|z| / sqrt(2)). Agreement between
 this recomputed p and the reported p was assessed with a tolerance that allows for the
 rounding of printed odds ratios and limits. Rows reporting only a statistic (Cochran's Q,
-MR-Egger intercept) were checked against the corresponding line of the archived log.
+MR-Egger intercept) were checked against the corresponding archived output. The primary
+Q/df/p set is transcribed from `egger_wm_results.csv`; the two Table S6 Q/df/p
+triples are transcribed from the standard cross-design output. All three were
+checked using the chi-square survival function.
 
 ## 2. Result of the full scan
 
-The scan covered 52 reported estimate rows: 41 rows in Section 2.1 (six of them
-re-fitted with the standard estimator: four MR-Egger rows and two weighted-median rows), the five MR-Egger rows in Section 3, and the six
-step-specific estimates of Table S7 in Section 2.2. Apart from the MR-Egger rows discussed in
-Section 3, every reported odds ratio, confidence interval and p value is mutually
-consistent with its archived output within rounding. One row (Table S1, relaxed-threshold
-weighted mode) had no supporting output in any deposited file and has been withdrawn. The
-two Table S6 MR-Egger slope rows were also removed from Table S6: their archived non-standard
-implementation gives intervals that are not interpretable, and the FinnGen variant-level data
-needed for a standard re-fit are not deposited. They are retained here only to disclose those
-archived values; they are not reported as results.
+The scan covered 56 verification rows: 45 rows in Section 2.1 (including six
+primary standard re-fits and eight standard cross-design re-fits), the five
+MR-Egger rows in Section 3, and the six step-specific estimates of Table S7 in
+Section 2.2. Apart from the withdrawn weighted-mode row and the historical
+source mismatches described in Section 5, every currently reported odds ratio,
+confidence interval and p value is mutually consistent with its archived output
+within rounding. One row (Table S1, relaxed-threshold weighted mode) had no
+supporting output in any deposited file and has been withdrawn. The former
+non-standard Table S6 random-effects IVW, weighted-median and MR-Egger values
+were replaced by standard re-fits from 40 harmonised variants per outcome; the
+complete variant-level input, output, run log and Python session are deposited.
 
-### 2.1 Line-by-line verification (41 rows, including six standard re-fits: four MR-Egger rows and two weighted-median rows)
+### 2.1 Line-by-line verification (45 rows, including six primary and eight cross-design standard re-fits)
 
 | Location | Estimate | OR | 95% CI | Reported p | p implied by CI | Verdict | Archived source |
 |---|---|---|---|---|---|---|---|
@@ -45,12 +56,12 @@ archived values; they are not reported as results.
 | Table 1 | Weighted median (standard re-fit) | 1.181 | 1.014–1.376 | 0.033 | 0.033 | consistent | `egger_wm_results.csv` (standard TwoSampleMR re-fit) |
 | Table 1 | MR-Egger (standard re-fit) | 1.439 | 0.775–2.671 | 0.249 | 0.249 | consistent | `egger_wm_results.csv` (standard TwoSampleMR re-fit) |
 | Table 1 | MR-Egger intercept (standard re-fit) | −0.00096 | — | 0.649 | 0.649 | consistent | `egger_wm_results.csv` (standard TwoSampleMR re-fit) |
-| Table 1 | Cochran's Q (IVW) | — | — | 0.22 | — | CI not applicable (Q statistic; p from log) | `verify_estimates.log` |
+| Table 1 | Cochran's Q (IVW) | 45.5 (df = 39) | — | 0.22 | — | CI not applicable (Q/df/p archived; chi-square checked) | `egger_wm_results.csv` |
 | Table S1 | Primary IVW | 1.249 | 1.126–1.385 | 2.53e-05 | 2.55e-05 | consistent | `verify_estimates.log` |
 | Table S1 | Primary weighted median (standard re-fit) | 1.181 | 1.014–1.376 | 0.033 | 0.033 | consistent | `egger_wm_results.csv` (standard TwoSampleMR re-fit) |
 | Table S1 | Primary MR-Egger (standard re-fit) | 1.439 | 0.775–2.671 | 0.249 | 0.249 | consistent | `egger_wm_results.csv` (standard TwoSampleMR re-fit) |
 | Table S1 | Primary MR-Egger intercept (standard re-fit) | −0.00096 | — | 0.649 | 0.649 | consistent | `egger_wm_results.csv` (standard TwoSampleMR re-fit) |
-| Table S1 | Primary Cochran's Q | — | — | 0.22 | — | CI not applicable (Q statistic; p from log) | `verify_estimates.log` |
+| Table S1 | Primary Cochran's Q | 45.5 (df = 39) | — | 0.22 | — | CI not applicable (Q/df/p archived; chi-square checked) | `egger_wm_results.csv` |
 | Table S1 | Relaxed IVW | 1.19 | 1.123–1.261 | 4.27e-09 | 4.02e-09 | consistent | `02_GPANXD_to_CNSP_MR_results.csv` |
 | Table S1 | Relaxed weighted median | 1.215 | 1.111–1.328 | 1.88e-05 | 1.88e-05 | consistent | `02_GPANXD_to_CNSP_MR_results.csv` |
 | Table S1 | Relaxed weighted mode | 1.193 | 0.877–1.622 | 0.263 | 0.261 | withdrawn — no archived source | `NO ARCHIVED OUTPUT` |
@@ -60,8 +71,10 @@ archived values; they are not reported as results.
 | Table S2 | GP-ANXD weighted median | 1.215 | — | 1.88e-05 | — | CI unavailable (p reported) | `02_phenotype_comparison_summary.csv` |
 | Table S2 | PGC-MDD IVW | 1.019 | 0.996–1.043 | 0.111 | 0.11 | consistent | `02_MDD_to_CNSP_MR_results.csv` |
 | Table S2 | PGC-MDD weighted median | 1.023 | — | 0.188 | — | CI unavailable (p reported) | `02_MDD_to_CNSP_MR_results.csv` |
-| Table S3 | Anxiety direct effect (MVMR) | 1.549 | 0.171–14.035 | 0.7 | 0.697 | consistent | `03_MVMR_results_summary.csv` |
-| Table S3 | Depression direct effect (MVMR) | 1.015 | 0.987–1.044 | 0.31 | 0.299 | consistent | `03_MVMR_results_summary.csv` |
+| Table S2 | PGC-MDD MR-Egger | 0.988 | — | — | — | OR only in Table S2; no slope CI/p reported | `02_MDD_to_CNSP_MR_results.csv` |
+| Table S2 | PGC-MDD MR-Egger intercept | — | — | 0.484 | — | CI not reported for intercept (p from log) | `run_log_02_03_06.txt` |
+| Table S3 | GP-ANXD direct effect (corrected MVMR) | 1.293 | 0.962–1.737 | 0.088 | 0.088 | consistent | `03_MVMR_results_summary.csv`; 27-variant input checked |
+| Table S3 | PGC-MDD direct effect (corrected MVMR) | 0.993 | 0.946–1.043 | 0.778 | 0.778 | consistent | `03_MVMR_results_summary.csv`; 27-variant input checked |
 | Table 2 / S5 | FinnGen IVW | 1.001 | 0.99–1.012 | 0.851 | 0.859 | consistent | `05_FinnGen_anxiety_to_CNSP.csv` |
 | Table S5 | FinnGen weighted median | 1.007 | 0.992–1.023 | 0.366 | 0.374 | consistent | `05_FinnGen_anxiety_to_CNSP.csv` |
 | Table 2 / S5 | EBI IVW | 1.907 | 0.949–3.833 | 0.07 | 0.0699 | consistent | `05_EBI_anxiety_to_CNSP.csv` |
@@ -71,17 +84,19 @@ archived values; they are not reported as results.
 | Table S4(a) | Reverse IVW | 1.025 | 0.984–1.068 | 0.238 | 0.237 | consistent | `04_reverse_MR_actual_results.csv` |
 | Table S4(a) | Reverse weighted median | 0.986 | 0.924–1.052 | 0.66 | 0.67 | consistent | `04_reverse_MR_actual_results.csv` |
 | Table 3 / S6 | Cervicalgia IVW fixed | 5.762 | 2.605–12.745 | 1.53e-05 | 1.53e-05 | consistent | `07_cross_design_FinnGen_outcome_results.csv` |
-| Table 3 / S6 | Cervicalgia IVW random | 5.79 | 2.308–14.522 | 0.000182 | 0.000182 | consistent | `07_cross_design_FinnGen_outcome_results.csv` |
-| Table S6 | Cervicalgia weighted median (ratio-scale) | 3.642 | — | — | — | CI and p unavailable (no archived SE/p) | `07_cross_design_FinnGen_outcome_results.csv` |
-| Table S6 | Cervicalgia MR-Egger slope | 6.825 | 0.000365–127692 | 0.702 | 0.702 | withdrawn — not reported in Table S6 | `07_cross_design_FinnGen_outcome_results.csv` |
-| Table S6 | Cervicalgia MR-Egger intercept | — | — | 0.431 | — | CI not reported for intercept (p from log) | `07_cross_design_FinnGen_outcome_results.csv` |
+| Table 3 / S6 | Cervicalgia IVW multiplicative random | 5.762 | 1.806–18.389 | 0.00310 | 0.00310 | consistent | `07_cross_design_FinnGen_outcome_results.csv` (standard re-fit) |
+| Table S6 | Cervicalgia weighted median (standard) | 3.362 | 0.938–12.053 | 0.0627 | 0.0627 | consistent | `07_cross_design_FinnGen_outcome_results.csv` (standard re-fit) |
+| Table S6 | Cervicalgia MR-Egger slope (standard) | 20.209 | 0.021–19490.355 | 0.391 | 0.391 | consistent | `07_cross_design_FinnGen_outcome_results.csv` (standard re-fit) |
+| Table S6 | Cervicalgia MR-Egger intercept (standard) | −0.00844 | — | 0.716 | — | CI not reported for intercept (p from archived CSV) | `07_cross_design_FinnGen_outcome_results.csv` |
+| Table S6 | Cervicalgia Cochran's Q (IVW) | 83.34 (df = 39) | — | < 0.001 | — | CI not applicable (Q/df/p archived; chi-square checked) | `07_cross_design_FinnGen_outcome_results.csv` |
 | Table 3 / S6 | Shoulder lesions IVW fixed | 1.886 | 1.294–2.748 | 0.00096 | 0.000959 | consistent | `07_cross_design_FinnGen_outcome_results.csv` |
-| Table 3 / S6 | Shoulder lesions IVW random | 1.985 | 1.094–3.602 | 0.024 | 0.0241 | consistent | `07_cross_design_FinnGen_outcome_results.csv` |
-| Table S6 | Shoulder lesions weighted median (ratio-scale) | 2.97 | — | — | — | CI and p unavailable (no archived SE/p) | `07_cross_design_FinnGen_outcome_results.csv` |
-| Table S6 | Shoulder lesions MR-Egger slope | 1.629 | 0.015–172.6 | 0.838 | 0.838 | withdrawn — not reported in Table S6 | `07_cross_design_FinnGen_outcome_results.csv` |
-| Table S6 | Shoulder lesions MR-Egger intercept | — | — | 0.926 | — | CI not reported for intercept (p from log) | `07_cross_design_FinnGen_outcome_results.csv` |
+| Table 3 / S6 | Shoulder lesions IVW multiplicative random | 1.886 | 1.083–3.281 | 0.0248 | 0.0248 | consistent | `07_cross_design_FinnGen_outcome_results.csv` (standard re-fit) |
+| Table S6 | Shoulder lesions weighted median (standard) | 1.818 | 1.010–3.274 | 0.0462 | 0.0462 | consistent | `07_cross_design_FinnGen_outcome_results.csv` (standard re-fit) |
+| Table S6 | Shoulder lesions MR-Egger slope (standard) | 0.0698 | 0.00315–1.545 | 0.0921 | 0.0921 | consistent | `07_cross_design_FinnGen_outcome_results.csv` (standard re-fit) |
+| Table S6 | Shoulder lesions MR-Egger intercept (standard) | 0.02218 | — | 0.0342 | — | CI not reported for intercept; possible directional pleiotropy (p from archived CSV) | `07_cross_design_FinnGen_outcome_results.csv` |
+| Table S6 | Shoulder lesions Cochran's Q (IVW) | 84.43 (df = 39) | — | < 0.001 | — | CI not applicable (Q/df/p archived; chi-square checked) | `07_cross_design_FinnGen_outcome_results.csv` |
 | Results / S2 | PGC-MDD phenotype comparison | 1.019 | 0.996–1.043 | 0.111 | 0.11 | consistent | `02_MDD_to_CNSP_MR_results.csv` |
-| Results / S3 | MVMR anxiety direct effect | 1.549 | 0.171–14.035 | 0.7 | 0.697 | consistent | `03_MVMR_results_summary.csv` |
+| Results / S3 | GP-ANXD direct effect (corrected MVMR) | 1.293 | 0.962–1.737 | 0.088 | 0.088 | consistent | `03_MVMR_results_summary.csv`; 27-variant input checked |
 
 Rows in which a confidence interval or p value is absent are addressed in Section 4.
 
@@ -132,50 +147,62 @@ the printed confidence limits (for example 0.876 versus 0.896 for the FinnGen MR
 row). This is rounding, not a second discrepancy: the archived coefficients are the
 original analytical output and are the values used in the manuscript.
 
-The two Table S6 MR-Egger slope rows are not affected by this p-value correction: their p
-values came from `07_cross_design_FinnGen_outcome_results.csv` and are already two-sided and
-consistent with their intervals. The Table 1 and S1 (primary) MR-Egger rows were re-fitted
-with the standard estimator for this revision; the old non-standard p = 0.729 was internally
-consistent, and the re-fitted slope and intercept (p = 0.249 and 0.649) are now the reported
-values. The two Table S6 intercepts were checked against the archived log and are unchanged.
+The Table S6 MR-Egger rows are not part of this five-row archived-bootstrap
+correction. Their former custom implementation was replaced by a standard
+exposure-oriented weighted least-squares re-fit using the 40 harmonised variants
+for each outcome. The current cervicalgia slope and intercept p values are 0.391
+and 0.716; the shoulder values are 0.0921 and 0.0342. The shoulder intercept
+therefore suggests possible directional pleiotropy and is not described as null.
+The Table 1 and S1 (primary) MR-Egger rows were likewise re-fitted with the
+standard estimator for this revision; the re-fitted slope and intercept
+(p = 0.249 and 0.649) are now the reported values.
 
 ## 4. Weighted-median confidence intervals and p values
 
-The editorial letter asked for confidence intervals and p values for the weighted-median
-estimates in Tables 1, S1 and S6, or an explanation of why these are unavailable. They are
-unavailable for the following archived reason, and no values have been imputed:
+The editorial letter asked for confidence intervals and p values for the
+weighted-median estimates in Tables 1, S1 and S6, or an explanation of why these
+were unavailable. No values were imputed. All currently reported weighted-median
+rows in those tables now have a standard error, confidence interval and p value
+generated by a standard re-fit:
 
-- **Table 1 and the primary-analysis rows of Table S1.** The archived `verify_estimates.log`
-  weighted-median routine returned only the point estimate (OR 1.185) and no standard error.
-  For this revision the primary weighted median was re-fitted with the standard TwoSampleMR
-  estimator (ratio weights, bootstrap SE over 10,000 resamples, seed 20261204), giving OR 1.181
-  (95% CI 1.014–1.376, p = 0.033), now reported in Table 1 and Table S1. The archived
-  point-only value remains in the log as a historical output and is not reported as a result.
-- **Table S6 (OR 3.642 and 2.970, ratio scale).** In
-  `07_cross_design_FinnGen_outcome_results.csv` the two `Weighted median (ratio-scale)`
-  rows have empty `se`, `CI_low`, `CI_high` and `p` columns for the same reason.
+- **Table 1 and the primary-analysis rows of Table S1.** The archived
+  `verify_estimates.log` weighted-median routine returned only the point estimate
+  (OR 1.185) and no standard error. For this revision the primary weighted median
+  was re-fitted with the standard TwoSampleMR estimator (second-order ratio
+  weights, bootstrap SE over 10,000 resamples, seed 20261204), giving OR 1.181
+  (95% CI 1.014–1.376, p = 0.033). The archived point-only value remains in the
+  log as a historical output and is not reported as a result.
+- **Table S6.** The two weighted medians were re-fitted from the 40 harmonised
+  variants for each FinnGen outcome using second-order ratio weights,
+  centred-cumulative-weight interpolation and 10,000 Gaussian-perturbation
+  bootstrap draws (seed 20261209). Cervicalgia gave OR 3.362 (95% CI
+  0.938–12.053, p = 0.0627); shoulder lesions gave OR 1.818 (95% CI
+  1.010–3.274, p = 0.0462). The variant-level input, complete output, run log
+  and Python session are deposited.
 
-By contrast, the relaxed-threshold weighted median in Table S1 (OR 1.215, 95% CI
-1.111–1.328, p = 1.88 x 10^-5) does have a complete output, because it came from
-`02_GPANXD_to_CNSP_MR_results.csv`, produced by TwoSampleMR, which does return a standard
-error and p value. The asymmetry within Table S1 therefore reflects the two different
-implementations, not a selective decision to omit statistics. A note to this effect has
-been added beneath Tables 1, S1 and S6.
+The relaxed-threshold weighted median in Table S1 (OR 1.215, 95% CI
+1.111–1.328, p = 1.88 × 10⁻⁵) was already present with a complete output in
+`02_GPANXD_to_CNSP_MR_results.csv`. Notes beneath Tables 1, S1 and S6 identify
+the applicable estimator and reproduction details.
 
 ## 5. Other findings of the full verification
 
 - **Table S1, weighted mode row (OR 1.193, 95% CI 0.877–1.622, p = 0.263).** No deposited
   output contains this estimate. It has been removed from Table S1 rather than retained
   without a source.
-- **Relaxed-threshold (182-instrument) analysis.** Three archived outputs describe this
+- **Relaxed-threshold (182-instrument) analysis.** Four archived outputs describe this
   analysis and do not agree in every respect: `02_GPANXD_to_CNSP_MR_results.csv`
   (MR-Egger OR 1.109, weighted median 1.215 with CI and p),
   `05_UKB_GPANXD_replication.csv` (nearly identical but with a different weighted-median
-  standard error) and `verify_estimates.log` (MR-Egger OR 1.193, weighted median 1.185,
-  Q = 210.4). The manuscript uses the TwoSampleMR output `02_GPANXD_to_CNSP_MR_results.csv`
+  standard error), `verify_estimates.log` (MR-Egger OR 1.193, weighted median 1.185,
+  Q = 210.4), and `01_严格阈值对比分析报告.md` (weighted median OR 1.215, 95% CI
+  1.114–1.325, p = 1.04 × 10⁻⁵; MR-Egger OR 1.105, 95% CI 0.910–1.341, p = 0.153).
+  The manuscript uses the TwoSampleMR output `02_GPANXD_to_CNSP_MR_results.csv`
   as its source for Table S1; `verify_estimates.log` is a verification-script output for
   the 40-instrument primary set and is not used as the source of the relaxed-threshold
-  rows. This is now stated explicitly in the table note.
+  rows. The heterogeneity report is used below only as the source of the reported Q/df/p
+  set; its differing secondary-estimator values are disclosed here and are not used for
+  Table S1. This is now stated explicitly in the table note.
 - **Relaxed-threshold heterogeneity and intercept.** Cochran's Q is now reported as
   one consistent set, Q = 210.4 on 181 degrees of freedom with p = 0.066, from the
   archived heterogeneity report `01_严格阈值对比分析报告.md` (Q = 210.42). The run log
@@ -185,19 +212,26 @@ been added beneath Tables 1, S1 and S6.
   disclosed here so that the source of each printed value is unambiguous; no archived
   output was altered. The MR-Egger intercept p = 0.225 reported in Table S1 is taken
   from the same run log as the other relaxed-threshold rows.
-- **Primary 40-instrument set.** IVW and Cochran's Q are carried by `verify_estimates.log`;
-  the standard re-fitted MR-Egger and weighted-median estimates are carried by
+- **Primary 40-instrument set.** IVW is carried by `verify_estimates.log`; the Q/df/p set
+  and the standard re-fitted MR-Egger and weighted-median estimates are carried by
   `egger_wm_results.csv`; the harmonised variant-level data are in `real_snp_data.csv`.
   There is no saved R/TwoSampleMR session for this set; the verification script recomputed
   the estimators from the harmonised variant-level data. This limitation is stated in the
   response letter.
+
+- **Multivariable MR source mismatch.** The earlier Table S3 values (34 shared instruments; GP-ANXD OR 1.549, 95% CI 0.171–14.035; PGC-MDD OR 1.015, 95% CI 0.987–1.044) were withdrawn after the generating log showed that the anxiety exposure was UKB anxiety/panic (`ukb-b-17243`), not GP-ANXD (`ukb-b-6991`). The intended analysis was re-run with GP-ANXD and PGC-MDD (`ieu-a-1187`) against CNSP using TwoSampleMR 0.7.8 multivariable extraction, harmonisation and no-intercept IVW. The corrected model has 27 complete shared instruments (9 and 25 genome-wide significant for GP-ANXD and PGC-MDD respectively): GP-ANXD OR 1.293 (95% CI 0.962–1.737), p = 0.088; PGC-MDD OR 0.993 (95% CI 0.946–1.043), p = 0.778. The verification script independently reconstructs both coefficients and residual-scaled standard errors from `03_MVMR_input_data.csv`. This correction does not change the primary IVW analysis or its interpretation.
+- **Cross-design secondary-estimator correction.** The former Table S6 random-effects IVW used custom ratio reweighting, the weighted median did not use the stated second-order ratio weights, and MR-Egger lacked exposure-increasing orientation and used non-standard weights. Those outputs were superseded by standard re-fits from `07_cross_design_FinnGen_harmonised.csv` (40 variants per outcome). Multiplicative random-effects IVW retains the fixed-effect point estimate and inflates its standard error by max(1, √(Q/df)); the weighted median and MR-Egger parameterisations are given in Section 4 and Table S6. Fixed-effect IVW and Q are unchanged. The new shoulder MR-Egger intercept is 0.02218 (p = 0.0342), so the former claim that both intercepts were null is withdrawn. The cervicalgia intercept is −0.00844 (p = 0.716). The current output, run log and Python session are deposited with the variant-level input.
 
 ## 6. Files supplied with this revision for editorial verification
 
 | File | Content |
 |---|---|
 | `p_value_reconciliation.csv` | b, se, archived p and corrected two-sided p for all five MR-Egger rows |
-| `statistical_verification_script.py` | the script that recomputes the archived p values and regenerates this record from the frozen template |
+| `statistical_verification_script.py` | regenerates this record from the frozen template; checks transcribed estimates, archived p values, intervals and Q statistics, and independently reconstructs the corrected MVMR |
+| `code/07_cross_design_FinnGen_outcome.py` | standard cross-design harmonisation, fixed- and multiplicative-random-effects IVW, weighted median, MR-Egger and Q calculations |
+| `original_outputs/07_cross_design_FinnGen_harmonised.csv` | 40 harmonised variants for each FinnGen outcome used in the standard cross-design re-fits |
+| `original_outputs/07_cross_design_FinnGen_outcome_results.csv` | complete current cross-design estimates, intervals, p values and Q/df/p triples |
+| `original_outputs/07_cross_design_standard_refit_log.txt`, `07_cross_design_standard_refit_session.txt` | successful cross-design run record and Python session, including seed 20261209 and 10,000 bootstrap draws |
 | `HARMONISATION.md` | allele orientation and harmonisation procedure, including the MR-Egger orientation question |
 | `REVERSE_MR_POWER_NOTES.md` | how the combined R-squared was obtained and the limits of the power approximation |
 | `MEDIATION_WITHDRAWAL.md` | provenance of the withdrawn bootstrap interval (15.2–61.4%) and the legacy 1.18-based estimate (38.3%) |
@@ -205,10 +239,13 @@ been added beneath Tables 1, S1 and S6.
 | `code/71_mediation_bootstrap.py` | fixed-seed script that regenerates the mediated proportion and interval from archived files |
 | `original_outputs/mediation_bootstrap_result.txt` | fixed-seed output of that reproduction script |
 | `INSTRUMENT_LISTS.md` | instrument sets and counts used in each analysis |
+| `code/03_MVMR_GPANXD_MDD_recompute.R` | corrected GP-ANXD/PGC-MDD multivariable extraction, harmonisation and IVW analysis |
+| `original_outputs/03_MVMR_input_data.csv` | 27 complete harmonised variants used in the corrected MVMR |
+| `original_outputs/03_MVMR_results_summary.csv`, `03_MVMR_run_log.txt`, `03_MVMR_session_info.txt` | corrected MVMR estimates, successful run record and software session |
 | `CORRECTIONS.md` | dated record of corrections, including the 2026-11-08 power correction that supersedes the 3.095 paragraph in the run log |
 | `code/make_figures.py` | script that draws the three regression lines in Figure 2 from `original_outputs/real_snp_data.csv` |
 | `original_outputs/run_log_02_03_06.txt` | archived source of MR-Egger intercept p = 0.225; prints an alternative Cochran's Q p = 0.0703 without the Q statistic |
-| `original_outputs/01_严格阈值对比分析报告.md` | archived source of the reported Cochran's Q: Q = 210.42, df = 181, p = 0.066 |
+| `original_outputs/01_严格阈值对比分析报告.md` | archived source of the reported Cochran's Q (Q = 210.42, df = 181, p = 0.066) and of the alternative relaxed-threshold weighted-median and MR-Egger values disclosed in Section 5 |
 | `original_outputs/submitted_version_full_text.txt` | line 62, the original wording of the withdrawn bootstrap interval |
 | `original_outputs/06_ANXD_to_BMI_MR.csv`, `06_BMI_to_CNSP_MR.csv`, `06_ANXD_to_CRP_MR.csv`, `06_CRP_to_CNSP_MR.csv` | step-specific mediation outputs for the BMI and CRP rows of Table S7 |
 

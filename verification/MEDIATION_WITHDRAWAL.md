@@ -61,8 +61,8 @@ single active primary analysis; we therefore retain the archived step-1
 coefficients and the primary total effect (OR 1.249). The three quantities share
 UK Biobank summary statistics, so the covariance cannot be estimated from
 summary data; the proportion is reported as an exploratory approximation with
-the threshold mismatch and its likely direction of bias disclosed as a
-limitation.
+the threshold mismatch disclosed as a limitation; no direction of bias is
+asserted without a quantitative basis.
 
 ## 4. Uncertainty in the total effect and covariance
 
@@ -79,7 +79,7 @@ described as a valid confidence interval for the proportion.
 
 The two step-specific estimates and their standard errors are archived in
 `results/06_ANXD_to_Insomnia_MR.csv`, `results/06_Insomnia_to_CNSP_MR.csv` and
-`results/06_mediation_MR_summary.csv`, and are reproducible. When those
+`results/06_mediation_MR_summary.csv`, and are directly checkable against those archived outputs. When those
 unsupported values were withdrawn, no derivation for the reported interval
 existed in the deposit: the fifth-submission response letter stated that a
 re-derivation script had been added to the public repository, but that script
@@ -113,8 +113,10 @@ the total effect share UK Biobank summary statistics, so
 the covariance is not estimable from summary data and the interval is an
 approximation. It is a hypothesis about a possible pathway, not a quantified
 causal mediation effect or a therapeutic target. Full details are in
-`MEDIATION_REPRODUCTION.md`; the research question, design, primary analysis,
-estimates and conclusions are unchanged.
+`MEDIATION_REPRODUCTION.md`; the research question, design, primary IVW estimate,
+primary Q, instrument sets and conclusions are unchanged. The mediation result and
+the secondary Egger/weighted-median estimates were updated as documented above and
+in the dated correction record.
 
 The withdrawn interval (15.2–61.4%) had no computational basis and the
 legacy 1.18-based point estimate (38.3%) had no methodological justification;

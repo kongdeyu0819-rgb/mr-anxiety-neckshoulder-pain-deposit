@@ -2,7 +2,7 @@
 """Verify strict/relaxed threshold IVW, WM, Egger estimates from local harmonized data."""
 import io, sys, csv, math, os
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
-BASE = r"D:\workburry数据\AGENT\医学科研专家\MR_NeckPain_Anxiety\results"
+BASE = os.path.dirname(os.path.abspath(__file__))
 
 rows = []
 with open(os.path.join(BASE, "real_snp_data.csv"), encoding="utf-8") as f:

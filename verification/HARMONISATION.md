@@ -1,6 +1,6 @@
 # Harmonisation and allele-orientation procedure
 
-**Manuscript 3082992 | Sixth submission | 8 December 2026**
+**Manuscript 3082992 | Sixth submission | 9 December 2026**
 
 This note answers the request to clarify whether the genetic instruments were
 oriented toward the exposure-increasing allele before the MR-Egger regression,
@@ -36,10 +36,11 @@ IVW estimate unchanged (the IVW numerator and denominator are both invariant to
 a simultaneous sign flip) but changes the MR-Egger slope and intercept, which
 are not anchored at the origin. MR-Egger was fitted by weighted least squares
 with weights 1/SE(outcome)² and residual-variance scaling (Bowden et al., 2015),
-and the weighted median with the standard ratio weights and a bootstrap standard
+and the weighted median with second-order ratio weights and a bootstrap standard
 error (10,000 resamples, seed 20261204; Bowden et al., 2016). The reproduction
 script is `code/egger_wm_recompute.R`, run with TwoSampleMR 0.7.8;
-its output is `egger_wm_results.csv` in the same directory. The MR-Egger slope
+its outputs are written to and archived at `original_outputs/egger_wm_results.csv` and
+`original_outputs/egger_wm_recompute_results.txt`. The MR-Egger slope
 OR is 1.439 (95% CI 0.775–2.671, p = 0.249) and the intercept is −0.00096
 (se 0.00211, p = 0.649), both p values on the two-sided Wald basis used for the
 intervals.
@@ -89,10 +90,21 @@ The MR-Egger intercept is reported as a test for directional pleiotropy, not as
 a quantitative pleiotropy effect size. A non-significant intercept is a lack of
 statistical evidence for directional pleiotropy and is not evidence that
 directional pleiotropy is absent; the primary inference continues to rest on
-IVW. The two-step mediation, cross-design and FinnGen analyses were not
-re-fitted: the Table S3/S6 MR-Egger rows use the archived non-standard
-implementation and cannot be re-fitted here because the FinnGen variant-level
-data are not deposited, so their very wide slope intervals are not used as
-quantitative evidence and their null intercepts are the interpretable
-diagnostics. This is disclosed in the Supplementary Materials and the
-Statistical Verification Record.
+IVW. The two-step mediation and exposure-side replication were not re-fitted.
+The Table S5 MR-Egger p values were recalculated from archived b/se on the
+two-sided Wald basis. The FinnGen outcome-side secondary estimators were
+standardly re-fitted on 9 December 2026 from 40 harmonised variants per outcome.
+Multiplicative random-effects IVW retains the fixed-effect point estimate and
+inflates its standard error by max(1, √(Q/df)); the weighted median uses
+second-order ratio weights, centred-cumulative-weight interpolation and 10,000
+Gaussian-perturbation bootstrap draws (seed 20261209); MR-Egger uses
+exposure-increasing orientation, weights 1/SE(outcome)² and clipped
+residual-variance scaling. The variant-level input is deposited as
+`original_outputs/07_cross_design_FinnGen_harmonised.csv`, with the complete
+output, fixed-seed run log and Python session alongside it. Fixed-effect IVW and
+Q are unchanged. The cervicalgia MR-Egger intercept is −0.00844 (p = 0.716);
+the shoulder intercept is 0.02218 (p = 0.0342), suggesting possible directional
+pleiotropy. The former custom random-effects, weighted-median and MR-Egger
+values are superseded, and the earlier statement that both intercepts were null
+is withdrawn. Both FinnGen endpoints remain exploratory outcome-side findings,
+not replication or quantitative confirmation.

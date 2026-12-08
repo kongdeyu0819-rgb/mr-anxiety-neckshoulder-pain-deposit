@@ -1,6 +1,6 @@
 # egger_wm_recompute.R
 # Standard MR-Egger / weighted median / IVW recomputation for PRI ms 3082992 (R6).
-# All material claims in egger_wm_frozen.md are produced by this script.
+# This script produces the standard re-fit outputs described in HARMONISATION.md.
 #
 # Run FROM THIS SCRIPT'S DIRECTORY (relative entry point):
 #   cd "<package>/analytical_outputs/code"
@@ -161,7 +161,7 @@ out <- c(
           fmt(exp(chk_signed$b+1.96*chk_signed$se),6)),
   sprintf("intercept p_z=%s", formatC(chk_signed$p_int_z,format="e",digits=6))
 )
-res_path <- file.path(script_dir, "egger_wm_recompute_results.txt")
+res_path <- file.path(script_dir, "..", "original_outputs", "egger_wm_recompute_results.txt")
 writeLines(out, res_path)
 cat(paste(out, collapse = "\n"), "\n")
 cat("\nwritten:", res_path, "\n")
@@ -179,6 +179,6 @@ tab <- data.frame(
                ivw$Q,ivw$Q_df,ivw$Q_pval)),
   stringsAsFactors = FALSE
 )
-csv_path <- file.path(script_dir, "egger_wm_results.csv")
+csv_path <- file.path(script_dir, "..", "original_outputs", "egger_wm_results.csv")
 write.csv(tab, csv_path, row.names = FALSE)
 cat("written:", csv_path, "\n")

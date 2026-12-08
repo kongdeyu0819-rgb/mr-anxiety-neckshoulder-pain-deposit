@@ -71,6 +71,7 @@ abstract, Methods, Results, Discussion and Table S7.
 | File | Role |
 |---|---|
 | `code/71_mediation_bootstrap.py` | reproduction script (fixed seed, no network) |
+| `code/06_mediation_MR_analysis.R` | legacy archived script retained for provenance; its IDs, fields, output names and summary schema do not match the deposited step CSVs, so it is not the current reproduction entry point |
 | `original_outputs/mediation_bootstrap_result.txt` | its fixed-seed output |
 | `original_outputs/06_ANXD_to_Insomnia_MR.csv` | archived step-1 IVW coefficient |
 | `original_outputs/06_Insomnia_to_CNSP_MR.csv` | archived step-2 IVW coefficient |
