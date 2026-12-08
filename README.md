@@ -76,8 +76,13 @@ without any network access or credentials.
 
 The primary analysis uses 40 genome-wide significant, non-ambiguous instruments;
 `results/verify_estimates.log` records IVW OR = 1.249 (95% CI 1.126–1.385,
-p = 2.53 × 10⁻⁵), weighted median OR = 1.185, MR-Egger OR = 1.249 (p = 0.729;
-intercept p = 0.979) and Cochran's Q = 45.5 (df = 39, p = 0.220). The CSV result
+p = 2.53 × 10⁻⁵) and Cochran's Q = 45.5 (df = 39, p = 0.220); these are unchanged.
+The current weighted median (OR 1.181, 1.014–1.376, p 0.033) and MR-Egger
+(slope OR 1.439, 0.775–2.671, p 0.249; intercept −0.00096, p 0.649) are the
+standard re-fit of 2026-12-08 in `verification/original_outputs/egger_wm_results.csv`;
+the earlier point estimates (weighted median 1.185; slope 1.249, p 0.729;
+intercept p 0.979) remain in `verify_estimates.log` as historical outputs only.
+The CSV result
 tables for the 182-instrument analysis correspond to the relaxed-threshold
 sensitivity analysis (IVW OR = 1.190). See `CORRECTIONS.md` for the 2026-11-18
 correction of the primary-analysis figures.
@@ -87,7 +92,7 @@ correction of the primary-analysis figures.
 `verification/` holds the analytical-output package supplied for editorial
 verification with the sixth submission. It contains:
 
-- `STATISTICAL_VERIFICATION_RECORD.md` — line-by-line verification of all 46 reported
+- `STATISTICAL_VERIFICATION_RECORD.md` — line-by-line verification of all 52 reported
   estimate rows against their archived source;
 - `statistical_verification_script.py` and `p_value_reconciliation.csv` — the arithmetic
   used for the verification and the archived-to-reported p-value mapping;
@@ -146,6 +151,8 @@ No numerical result, instrument set, figure, or file under `code/` or
 
 ## v1.0.11 — same-source relaxed-threshold diagnostic (added 2026-12-04)
 
+(Superseded by v1.0.14: the reported value is now Q = 210.4, df = 181, p = 0.066;
+0.0703 is retained below only as a historical run-log alternative.)
 The Cochran's Q p reported in the Results text and Table S1 for the
 182-instrument relaxed-threshold sensitivity analysis was changed from 0.066
 to 0.0703. Both values are archived outputs for the same statistic; 0.0703 is
@@ -184,7 +191,8 @@ The v1.0.8 note stating that the derivation "cannot be reproduced from the
 deposited code" is therefore superseded by this reproduction. No saved R/TwoSampleMR
 session from the original run existed or was restored. No primary-analysis
 estimate, instrument set, figure, code file or result table changed; the four
-relaxed-threshold diagnostics remain same-source at Q p = 0.0703. Creators remain
+relaxed-threshold diagnostics were same-source at Q p = 0.0703 at that time;
+v1.0.14 reports Q = 210.4 (df 181), p = 0.066. Creators remain
 Anonymous.
 
 
@@ -207,12 +215,15 @@ deposited files and needs no network access or individual-level data.
 
 The fabricated interval 15.2–61.4% and the legacy 1.18-based estimate 38.3%
 remain withdrawn and documented in `MEDIATION_WITHDRAWAL.md`; neither is
-re-reported as a result. Because the steps use mediator-specific instruments and
-share UK Biobank summary statistics with the total effect, covariance is
+re-reported as a result. Step 1 uses 182 relaxed-threshold GP-ANXD instruments,
+step 2 uses 39 insomnia-specific instruments (only step 2 is mediator-specific)
+and the total effect uses 40 strict-threshold primary instruments; the steps
+share UK Biobank summary statistics with the total effect, so covariance is
 non-zero and cannot be estimated from summary data; the interval is reported as
 an exploratory approximation. No primary-analysis estimate, instrument set,
 figure, code file or result table changed; the reverse-MR R² reproduction from
-v1.0.12 and the relaxed-threshold Q p = 0.0703 are unchanged. Creators remain
+v1.0.12 and the relaxed-threshold Q p = 0.066 reported in v1.0.14 are unchanged.
+Creators remain
 Anonymous.
 
 

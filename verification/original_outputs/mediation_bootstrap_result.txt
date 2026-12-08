@@ -22,7 +22,8 @@ PARAMETRIC BOOTSTRAP 95% CI (200000 draws, seed 20261207)
   delta method (fixed denom) : 16.31% to 40.70%
 
 BOUNDARY
-  - steps use 182/39 mediator-specific instruments; total effect uses 40.
+  - step 1: 182 relaxed; step 2: 39 insomnia-specific (only step 2 is mediator-specific);
+    total effect: 40 strict-threshold; step-1/denominator threshold mismatch is a limitation.
     All quantities are on the log-odds scale.
   - steps and total effect share UK Biobank summary statistics, so covariance
     is non-zero and cannot be estimated without individual-level data. The

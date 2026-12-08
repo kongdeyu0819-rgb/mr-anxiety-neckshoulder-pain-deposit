@@ -11,8 +11,9 @@ named in the SOURCE column.
 """
 import math, os, csv
 
-ROOT = r"D:\workburry数据\AGENT\医学科研专家\MR_NeckPain_Anxiety"
-DEST = os.path.join(ROOT, "PRI大修_2026-10", "2026.12.04返修上传")
+AO_ROOT = os.path.dirname(os.path.abspath(__file__))
+DEST = os.path.dirname(AO_ROOT)
+ROOT = os.path.dirname(DEST)
 WORK = os.path.join(DEST, "_work")
 AO   = os.path.join(DEST, "analytical_outputs")
 for d in (WORK, AO):
@@ -63,22 +64,22 @@ for loc, src, n, b, se, p_arch, orv, lo, hi in EGGER:
 REPORTED = [
     # Table 1 / primary analysis (verification output)
     ("Table 1", "IVW (primary)", 1.249, 1.126, 1.385, 2.53e-5, "verify_estimates.log", ""),
-    ("Table 1", "Weighted median", 1.185, None, None, None, "verify_estimates.log", "CI/p not computed by the archived weighted-median implementation"),
-    ("Table 1", "MR-Egger", 1.249, 0.356, 4.384, 0.729, "verify_estimates.log", ""),
-    ("Table 1", "MR-Egger intercept", None, None, None, 0.979, "verify_estimates.log", "intercept -0.00001, se 0.00040"),
+    ("Table 1", "Weighted median (standard re-fit)", 1.181, 1.014, 1.376, 0.033, "egger_wm_results.csv", "standard TwoSampleMR re-fit"),
+    ("Table 1", "MR-Egger (standard re-fit)", 1.439, 0.775, 2.671, 0.249, "egger_wm_results.csv", ""),
+    ("Table 1", "MR-Egger intercept (standard re-fit)", None, None, None, 0.649, "egger_wm_results.csv", "intercept -0.00096, se 0.00211"),
     ("Table 1", "Cochran's Q (IVW)", None, None, None, 0.220, "verify_estimates.log", "Q=45.5, df=39; chi-square p recomputed"),
     # Table S1 primary rows
     ("Table S1", "Primary IVW", 1.249, 1.126, 1.385, 2.53e-5, "verify_estimates.log", ""),
-    ("Table S1", "Primary weighted median", 1.185, None, None, None, "verify_estimates.log", "CI/p not computed"),
-    ("Table S1", "Primary MR-Egger", 1.249, 0.356, 4.384, 0.729, "verify_estimates.log", ""),
-    ("Table S1", "Primary MR-Egger intercept", None, None, None, 0.979, "verify_estimates.log", ""),
+    ("Table S1", "Primary weighted median (standard re-fit)", 1.181, 1.014, 1.376, 0.033, "egger_wm_results.csv", ""),
+    ("Table S1", "Primary MR-Egger (standard re-fit)", 1.439, 0.775, 2.671, 0.249, "egger_wm_results.csv", ""),
+    ("Table S1", "Primary MR-Egger intercept (standard re-fit)", None, None, None, 0.649, "egger_wm_results.csv", ""),
     ("Table S1", "Primary Cochran's Q", None, None, None, 0.220, "verify_estimates.log", "Q=45.5, df=39"),
     # Table S1 relaxed rows
     ("Table S1", "Relaxed IVW", 1.190, 1.123, 1.261, 4.27e-9, "02_GPANXD_to_CNSP_MR_results.csv", ""),
     ("Table S1", "Relaxed weighted median", 1.215, 1.111, 1.328, 1.88e-5, "02_GPANXD_to_CNSP_MR_results.csv", ""),
     ("Table S1", "Relaxed weighted mode", 1.193, 0.877, 1.622, 0.263, "NO ARCHIVED OUTPUT", "row has no supporting output; withdrawn"),
     ("Table S1", "Relaxed MR-Egger intercept", None, None, None, 0.225, "run_log_02_03_06.txt", "also 01_严格阈值对比分析报告.md; verify_estimates.log gives 0.78"),
-    ("Table S1", "Relaxed Cochran's Q", None, None, None, 0.0703, "run_log_02_03_06.txt", "same run as IVW/WM/intercept; 01_严格阈值对比分析报告.md gives 0.066; verify_estimates.log gives Q=210.4"),
+    ("Table S1", "Relaxed Cochran's Q", None, None, None, 0.066, "01_严格阈值对比分析报告.md", "reported Q=210.4, df=181; run_log_02_03_06.txt prints Q_pval=0.0703 without a Q statistic"),
     # Table S2
     ("Table S2", "GP-ANXD IVW", 1.190, 1.123, 1.261, 4.27e-9, "02_GPANXD_to_CNSP_MR_results.csv", ""),
     ("Table S2", "GP-ANXD weighted median", 1.215, None, None, 1.88e-5, "02_phenotype_comparison_summary.csv", "CI not printed in this summary"),

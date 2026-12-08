@@ -52,8 +52,10 @@ The newly supplied per-variant file
 it leaves 0.001112626. **The assertion in the fifth submission that removing
 one variant leaves the combined R² "effectively unchanged" is therefore
 withdrawn**: the contribution is small but not zero, and the earlier statement
-was unquantified. The power estimates remain conditional on the archived
-26-variant R² and are reported as approximate. A saved R/TwoSampleMR session
+was unquantified. The 26-variant estimates are conditional on the archived R²;
+for this revision power was also recomputed for the 25 harmonised variants
+(R² = 0.001112626), giving 1.132 at 80% and 1.091 at 50% (Table S4(b)). All
+estimates remain approximate. A saved R/TwoSampleMR session
 from the original run does not exist; the reproduction used the archived
 script and a fresh data query, not a restored session.
 

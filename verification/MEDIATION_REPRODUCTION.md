@@ -55,8 +55,11 @@ requires no individual-level data.
 
 ## Stated limitation
 
-The two steps use mediator-specific instruments (182 and 39) while the total
-effect uses the 40 primary instruments; all quantities are on the log-odds scale.
+Step 1 uses 182 relaxed-threshold GP-ANXD instruments, step 2 uses 39
+insomnia-specific instruments (only step 2 is mediator-specific), and the total
+effect uses 40 strict-threshold primary instruments; all quantities are on the
+log-odds scale. The step-1 versus denominator threshold mismatch is a stated
+limitation.
 Because the steps and the total effect are estimated from UK Biobank summary
 statistics, their covariance is non-zero and cannot be estimated without
 individual-level data. The interval is therefore an exploratory approximation,

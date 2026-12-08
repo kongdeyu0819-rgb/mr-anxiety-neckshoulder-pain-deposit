@@ -9,7 +9,7 @@ instead of 1/SE(outcome)², a slope standard error without residual-variance
 scaling, and no orientation of instruments to the exposure-increasing allele.
 The primary analysis was therefore re-fitted with the standard TwoSampleMR
 estimators after orienting all coefficients to the exposure-increasing allele
-(16 of 40 sign-flipped). Script: `_work/experiment/egger_wm_recompute.R`; output:
+(16 of 40 sign-flipped). Script: `code/egger_wm_recompute.R`; output:
 `egger_wm_results.csv`, reproducible with TwoSampleMR 0.7.8.
 
 - MR-Egger slope OR **1.439 (95% CI 0.775–2.671), p = 0.249** (was 1.249, 0.356–4.384, 0.729)
@@ -57,7 +57,9 @@ Recomputed with the same Brion approximation and the archived parameters (outcom
 
 ## 2026-11-18 — Primary-analysis figures
 
-During the current revision the primary-analysis figures in the manuscript were checked against the archived analytical output `results/verify_estimates.log`, which reports 40 genome-wide significant (p < 5 × 10⁻⁸), non-ambiguous instruments. The corresponding estimates are:
+During the current revision the primary-analysis figures in the manuscript were checked against the archived analytical output `results/verify_estimates.log`, which reports 40 genome-wide significant (p < 5 × 10⁻⁸), non-ambiguous instruments. The corresponding archived verification-log values at that stage were (the
+MR-Egger and weighted-median values were superseded by the 2026-12-08 standard
+re-fit; IVW and Q are unchanged):
 
 - IVW OR = 1.249 (95% CI 1.126–1.385), p = 2.53 × 10⁻⁵
 - Weighted median OR = 1.185
@@ -136,8 +138,10 @@ cannot yield that value; that attribution was withdrawn. On 7 December 2026 the
 original script was re-run with a fresh token and reproduced R2 = 0.001152382 from
 26 CNSP instruments; the per-variant file
 `verification/original_outputs/04_CNSP_instruments_R2_Fstat.csv` was regenerated
-and is now supplied. The power estimates remain conditional on the archived
-26-variant R2 and are described as approximate. In addition, the power paragraph of
+and is now supplied. The 26-variant estimates are conditional on the archived R2;
+for this revision power was also recomputed for the 25 harmonised variants
+(R2 = 0.001112626, MDE 1.132/1.091; see the 2026-12-08 entry and Table S4(b)).
+All estimates remain approximate. In addition, the power paragraph of
 `run_log_04_05_v2.txt`
 (3.095 at 80% power, "Null finding is INCONCLUSIVE") is a superseded early
 computation that contradicts the same log's power curve; it is not a source for

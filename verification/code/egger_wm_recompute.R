@@ -3,24 +3,23 @@
 # All material claims in egger_wm_frozen.md are produced by this script.
 #
 # Run FROM THIS SCRIPT'S DIRECTORY (relative entry point):
-#   cd "<package>/_work/experiment"
-#   "C:/Program1/bin/x64/Rscript.exe" egger_wm_recompute.R
+#   cd "<package>/analytical_outputs/code"
+#   Rscript egger_wm_recompute.R
 #
-# Input is read ONLY. All paths are resolved relative to the current working
-# directory, so the entry point can be re-run from a fresh copy of the package
-# with no absolute/non-ASCII path literals in the source (Windows R encoding
-# safe).
+# Input is read ONLY. Paths are resolved relative to this script's own
+# directory, so the entry point runs unchanged from a fresh copy of the
+# package (as analytical_outputs/code/ or verification/code/) with no
+# absolute/non-ASCII path literals in the source.
 
 suppressPackageStartupMessages(library(TwoSampleMR))
 
 # ---- resolve paths at runtime (relative to the working directory) ----
-script_dir <- normalizePath(getwd())
-data_path  <- normalizePath(file.path(script_dir, "..", "..",
-                                      "analytical_outputs", "original_outputs",
-                                      "real_snp_data.csv"))
+script_path <- sub("^--file=", "", grep("^--file=", commandArgs(trailingOnly = FALSE), value = TRUE)[1])
+script_dir  <- normalizePath(dirname(script_path))
+data_path   <- normalizePath(file.path(script_dir, "..", "original_outputs", "real_snp_data.csv"))
 if (!file.exists(data_path)) {
   stop("Input not found at ", data_path,
-       " - run this script from the _work/experiment directory of the package")
+       " - run this script from the analytical_outputs/code directory of the package")
 }
 
 cat("script dir :", script_dir, "\n")

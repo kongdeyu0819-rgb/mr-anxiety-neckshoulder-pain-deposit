@@ -38,7 +38,7 @@ are not anchored at the origin. MR-Egger was fitted by weighted least squares
 with weights 1/SE(outcome)² and residual-variance scaling (Bowden et al., 2015),
 and the weighted median with the standard ratio weights and a bootstrap standard
 error (10,000 resamples, seed 20261204; Bowden et al., 2016). The reproduction
-script is `_work/experiment/egger_wm_recompute.R`, run with TwoSampleMR 0.7.8;
+script is `code/egger_wm_recompute.R`, run with TwoSampleMR 0.7.8;
 its output is `egger_wm_results.csv` in the same directory. The MR-Egger slope
 OR is 1.439 (95% CI 0.775–2.671, p = 0.249) and the intercept is −0.00096
 (se 0.00211, p = 0.649), both p values on the two-sided Wald basis used for the

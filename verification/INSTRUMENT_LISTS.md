@@ -30,12 +30,16 @@ UK Biobank-derived exposure instruments and replaces only the outcome. The
 fifth submission said that "neither side of the analysis touches UK Biobank
 participants", which has also been corrected.
 
-The mediation steps used 182 and 39 instruments respectively, which is by
-design: each step uses instruments specific to that step, while the denominator
-is the primary 40-instrument IVW total effect (OR 1.249). All three quantities
-are on the log-odds scale, but they share UK Biobank summary statistics, so the
-covariance is not estimable from summary data and the proportion mediated is
-reported as an exploratory approximation (28.5%, bootstrap 95% CI 14.7–58.5%).
+Mediation step 1 (GP-ANXD → insomnia) used 182 instruments at the relaxed
+threshold p < 1 × 10⁻⁵ and step 2 (insomnia → CNSP) used 39 insomnia-specific
+instruments. Only step 2 is mediator-specific: step 1 and the primary total
+effect are both exposure-end analyses of GP-ANXD, but the archived step-1 output
+uses the relaxed threshold (182) while the denominator uses the genome-wide
+threshold (40, OR 1.249). The sets are not identical and the difference is not
+by design; it is disclosed as a limitation. The three quantities share UK
+Biobank summary statistics, so covariance is not estimable and the proportion
+mediated is reported as an exploratory approximation (28.5%, bootstrap 95% CI
+14.7–58.5%).
 The unsupported earlier values were withdrawn and the proportion was recalculated
 with the primary denominator; see `MEDIATION_WITHDRAWAL.md` and
 `MEDIATION_REPRODUCTION.md`.

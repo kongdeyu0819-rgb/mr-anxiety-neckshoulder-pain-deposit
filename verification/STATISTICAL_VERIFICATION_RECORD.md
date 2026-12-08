@@ -6,7 +6,7 @@ This record accompanies the point-by-point response. It was produced in response
 request to verify **all** reported statistical estimates against the original analytical
 outputs, not only the four examples identified in the editorial letter. The 52 rows below
 list the reported MR estimates in the manuscript, Tables 1-3 and Tables S1-S7, each with
-the archived file that carries it. Heterogeneity statistics, MR-Egger intercepts and the
+the archived file that carries it where a source exists; one row was withdrawn. Heterogeneity statistics, MR-Egger intercepts and the
 reverse-MR power inputs are documented in the table notes and in the archived outputs
 named in Section 6 rather than enumerated as rows. The estimation rows in this record were transcribed from deposited outputs or
 recomputed arithmetically from their printed values; no new MR analysis was run
@@ -26,14 +26,14 @@ MR-Egger intercept) were checked against the corresponding line of the archived 
 
 ## 2. Result of the full scan
 
-The scan covered 52 reported estimate rows: 41 non-Egger rows with an
-interval in Section 2.1, the five MR-Egger rows in Section 3, and the six
+The scan covered 52 reported estimate rows: 41 rows in Section 2.1 (four of
+them re-fitted MR-Egger rows), the five MR-Egger rows in Section 3, and the six
 step-specific estimates of Table S7 in Section 2.2. Apart from the MR-Egger rows discussed in
 Section 3, every reported odds ratio, confidence interval and p value is mutually
 consistent with its archived output within rounding. One row (Table S1, relaxed-threshold
 weighted mode) had no supporting output in any deposited file and has been withdrawn.
 
-### 2.1 Line-by-line verification (all non-Egger rows)
+### 2.1 Line-by-line verification (41 rows, including four re-fitted MR-Egger rows)
 
 | Location | Estimate | OR | 95% CI | Reported p | p implied by CI | Verdict | Archived source |
 |---|---|---|---|---|---|---|---|

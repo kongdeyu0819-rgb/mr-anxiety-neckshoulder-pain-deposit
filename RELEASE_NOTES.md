@@ -140,3 +140,27 @@ No other scripts, result tables, metadata or figure files were changed.
   template; three stopgap disclosure statements were removed after the script
   was made genuinely reproducible. No primary estimate, instrument set,
   mediation result, figure or conclusion changed; creators remain Anonymous.
+
+## 2026-12-08 — v1.0.15 (cited version)
+
+- Documentation-consistency release; no statistical value, instrument set,
+  figure or conclusion changed. The current wording was made identical across
+  the manuscript, response letter, verification record and this deposit.
+- All references to the reproduction script now use `code/egger_wm_recompute.R`
+  (here `verification/code/egger_wm_recompute.R`); the former `_work/experiment/`
+  path is removed. The reverse-MR power notes now state that power was also
+  recomputed for the 25 harmonised variants (MDE 1.132/1.091).
+- Instrument-set wording is uniform: step 1 uses 182 relaxed-threshold GP-ANXD
+  instruments, step 2 uses 39 insomnia-specific instruments (only step 2 is
+  mediator-specific), and the total effect uses 40 strict-threshold instruments;
+  the step-1/denominator threshold mismatch is a stated limitation.
+- Analysis scripts no longer contain absolute local paths: `make_figures.py`,
+  `mr_presso_40.R`, `07_cross_design_FinnGen_outcome.py` and
+  `statistical_verification_script.py` resolve inputs relative to the script or
+  via an environment variable, and were re-run to confirm byte-identical or
+  numerically identical outputs.
+- README.md now carries the current reported values and flags the 0.0703
+  relaxed-threshold Q alternative as historical (the reported value is 0.066).
+  The Statistical Verification Record states 52 rows including four re-fitted
+  MR-Egger rows in Section 2.1.
+- Creators remain Anonymous.

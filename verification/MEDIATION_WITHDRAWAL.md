@@ -45,17 +45,24 @@ point that the choice materially changes the proportion (approximately 38%,
 
 ## 3. Instrument sets for the two steps and the total effect
 
-Step 1 (GP-ANXD → insomnia) used **182** instruments
-(`results/06_ANXD_to_Insomnia_MR.csv`); step 2 (insomnia → CNSP) used **39**
-(`results/06_Insomnia_to_CNSP_MR.csv`); the primary total effect used **40**
+Step 1 (GP-ANXD → insomnia) used **182** instruments at the relaxed threshold
+p < 1 × 10⁻⁵ (`results/06_ANXD_to_Insomnia_MR.csv`); step 2 (insomnia → CNSP)
+used **39** insomnia-specific instruments (`results/06_Insomnia_to_CNSP_MR.csv`);
+the primary total effect used **40** instruments at p < 5 × 10⁻⁸
 (`results/verify_estimates.log`). All three quantities are on the log-odds
-scale. In two-step mediation each step is estimated with instruments specific
-to that step, so the counts differ from the primary total effect by design; the
-total effect used as denominator is the primary 40-instrument IVW estimate.
-The three quantities share UK Biobank summary statistics, so the covariance
-between them cannot be estimated from summary data, and the resulting
-proportion is reported as an exploratory approximation rather than an exact
-mediation effect.
+scale. Only step 2 is mediator-specific. Step 1 and the total effect are both
+exposure-end analyses of GP-ANXD but use different thresholds (182 relaxed
+versus 40 strict); the sets are therefore not identical, and this difference is
+a consequence of the archived step-1 output rather than a design choice.
+Re-running step 1 on the 40 strict instruments is not possible from the
+archived step-1 output without re-deriving instrument–outcome associations, and
+replacing the denominator with the relaxed-threshold OR 1.190 would abandon the
+single active primary analysis; we therefore retain the archived step-1
+coefficients and the primary total effect (OR 1.249). The three quantities share
+UK Biobank summary statistics, so the covariance cannot be estimated from
+summary data; the proportion is reported as an exploratory approximation with
+the threshold mismatch and its likely direction of bias disclosed as a
+limitation.
 
 ## 4. Uncertainty in the total effect and covariance
 
@@ -99,8 +106,10 @@ bootstrap that propagates uncertainty in both steps and in the total effect.
 This gives a proportion mediated of **28.5%** with a bootstrap 95% CI of
 **14.7–58.5%** (16.5–40.9% with the denominator fixed). It is reported in the
 abstract, Methods, Results, Discussion and Table S7 as an **exploratory,
-approximate** estimate: the two steps use mediator-specific instrument sets
-(182 and 39) and share UK Biobank summary statistics with the total effect, so
+approximate** estimate: step 1 uses 182 relaxed-threshold instruments, step 2
+uses 39 insomnia-specific instruments (only step 2 is mediator-specific), and
+the total effect uses 40 strict-threshold primary instruments; the steps and
+the total effect share UK Biobank summary statistics, so
 the covariance is not estimable from summary data and the interval is an
 approximation. It is a hypothesis about a possible pathway, not a quantified
 causal mediation effect or a therapeutic target. Full details are in

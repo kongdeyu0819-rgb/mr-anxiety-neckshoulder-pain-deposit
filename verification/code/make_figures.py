@@ -10,9 +10,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-BASE = r"D:\workburry数据\AGENT\医学科研专家\MR_NeckPain_Anxiety"
-DATA = os.path.join(BASE, "results", "real_snp_data.csv")
-OUT = os.path.join(BASE, "PRI大修_2026-10", "figures")
+HERE = os.path.dirname(os.path.abspath(__file__))              # .../code
+DATA_DIR = os.path.normpath(os.path.join(HERE, "..", "original_outputs"))
+DATA = os.path.join(DATA_DIR, "real_snp_data.csv")
+OUT = os.environ.get("MR_FIGURE_OUT", os.path.normpath(os.path.join(HERE, "..", "..", "figures")))
 os.makedirs(OUT, exist_ok=True)
 
 plt.rcParams.update({
@@ -80,8 +81,7 @@ b_ivw, se_ivw = ivw(bx, by, sy)
 b_eg, ic_eg = egger_std(bx_o, by_o, sy)   # standard: oriented, 1/sy^2, residual-scaled slope b
 # Weighted-median slope is the standard TwoSampleMR re-fit, read from the
 # archived output so the plotted line is reproducible from the deposit.
-_WM_CSV = os.path.join(BASE, "PRI大修_2026-10", "2026.12.04返修上传",
-                      "analytical_outputs", "original_outputs", "egger_wm_results.csv")
+_WM_CSV = os.path.join(DATA_DIR, "egger_wm_results.csv")
 with open(_WM_CSV, encoding="utf-8") as _f:
     _wm_vals = {r["quantity"]: float(r["value"]) for r in csv.DictReader(_f)}
 b_wm = _wm_vals["wm_b"]                       # 0.1663441736275; log-OR, CI/p in egger_wm_results.csv

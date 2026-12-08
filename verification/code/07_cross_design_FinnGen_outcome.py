@@ -9,7 +9,7 @@ import io, sys, gzip, csv, math, json, os
 
 sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
 
-BASE = r"D:\workburry数据\AGENT\医学科研专家\MR_NeckPain_Anxiety\results"
+BASE = os.environ.get("MR_FINNGEN_DIR", os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "original_outputs")))
 INSTR = os.path.join(BASE, "real_snp_data.csv")
 OUTCOMES = {
     "M13_CERVICALGIA": os.path.join(BASE, "finngen_outcomes", "finngen_R12_M13_CERVICALGIA.gz"),

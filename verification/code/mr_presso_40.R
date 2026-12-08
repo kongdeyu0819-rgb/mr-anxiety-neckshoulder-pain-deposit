@@ -1,6 +1,16 @@
 # 40-SNP MR-PRESSO on the archived primary instrument set (final archived run)
 suppressPackageStartupMessages({library(MRPRESSO)})
-base <- "C:/temp_mr"
+# Resolve the input directory without relying on the script path: R on Windows
+# cannot translate a non-ASCII --file= path to UTF-8. Run from the package
+# directory, or set MR_DATA_DIR to the directory holding real_snp_data.csv.
+env_dir <- Sys.getenv("MR_DATA_DIR", unset = "")
+if (nzchar(env_dir)) {
+  base <- normalizePath(env_dir)
+} else {
+  cwd <- normalizePath(getwd())
+  base <- if (file.exists(file.path(cwd, "real_snp_data.csv"))) cwd else
+          normalizePath(file.path(cwd, "..", "original_outputs"))
+}
 d <- read.csv(file.path(base, "real_snp_data.csv"), stringsAsFactors = FALSE)
 d <- d[d$mr_keep == "TRUE" & d$pval.exposure < 5e-8, ]
 stopifnot(nrow(d) == 40)
