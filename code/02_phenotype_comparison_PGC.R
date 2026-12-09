@@ -1,3 +1,8 @@
+# LEGACY ARCHIVED SCRIPT — PROVENANCE ONLY, NOT THE CURRENT TABLE S2 GENERATOR.
+# This historical source retains older placeholder comparisons and fields.
+# Current Table S2 values are traced to verification/original_outputs/
+# 02_GPANXD_to_CNSP_MR_results.csv, 02_MDD_to_CNSP_MR_results.csv and
+# 02_phenotype_comparison_summary.csv; see STATISTICAL_VERIFICATION_RECORD.md.
 ###############################################################################
 # 补充分析 2: 表型对比分析 (PGC-MDD vs GP-ANXD)
 # 目的：回应编辑质疑——GP咨询表型是否适用于临床诊断焦虑/抑郁？

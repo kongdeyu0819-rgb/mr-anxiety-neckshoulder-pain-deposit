@@ -39,11 +39,12 @@ checked using the chi-square survival function.
 The scan covered 56 verification rows: 45 rows in Section 2.1 (including six
 primary standard re-fits and eight standard cross-design re-fits), the five
 MR-Egger rows in Section 3, and the six step-specific estimates of Table S7 in
-Section 2.2. Apart from the withdrawn weighted-mode row and the historical
-source mismatches described in Section 5, every currently reported odds ratio,
-confidence interval and p value is mutually consistent with its archived output
-within rounding. One row (Table S1, relaxed-threshold weighted mode) had no
-supporting output in any deposited file and has been withdrawn. The former
+Section 2.2. Every currently reported odds ratio, confidence interval and p
+value is mutually consistent with its selected archived output within rounding.
+The historical Table S1 weighted-mode row is also source-verified against
+`real_mr_results.csv`, but is not restored to the current table, which is
+limited to the IVW, weighted-median and MR-Egger estimators described in Methods.
+The historical source differences are disclosed in Section 5. The former
 non-standard Table S6 random-effects IVW, weighted-median and MR-Egger values
 were replaced by standard re-fits from 40 harmonised variants per outcome; the
 complete variant-level input, output, run log and Python session are deposited.
@@ -64,7 +65,7 @@ complete variant-level input, output, run log and Python session are deposited.
 | Table S1 | Primary Cochran's Q | 45.5 (df = 39) | — | 0.22 | — | CI not applicable (Q/df/p archived; chi-square checked) | `egger_wm_results.csv` |
 | Table S1 | Relaxed IVW | 1.19 | 1.123–1.261 | 4.27e-09 | 4.02e-09 | consistent | `02_GPANXD_to_CNSP_MR_results.csv` |
 | Table S1 | Relaxed weighted median | 1.215 | 1.111–1.328 | 1.88e-05 | 1.88e-05 | consistent | `02_GPANXD_to_CNSP_MR_results.csv` |
-| Table S1 | Relaxed weighted mode | 1.193 | 0.877–1.622 | 0.263 | 0.261 | withdrawn — no archived source | `NO ARCHIVED OUTPUT` |
+| Table S1 | Relaxed weighted mode (historical) | 1.193 | 0.877–1.622 | 0.263 | 0.261 | source verified; not in current Table S1 | `real_mr_results.csv` (182 instruments; b = 0.176082714591095, SE = 0.156923410514946, archived p = 0.263309091712177) |
 | Table S1 | Relaxed MR-Egger intercept | — | — | 0.225 | — | CI not reported for intercept (p from log) | `run_log_02_03_06.txt` |
 | Table S1 | Relaxed Cochran's Q | 210.4 (df = 181) | — | 0.066 | — | CI not applicable (Q statistic; p from archived heterogeneity report) | `01_严格阈值对比分析报告.md` (Q/df/p set) |
 | Table S2 | GP-ANXD IVW | 1.19 | 1.123–1.261 | 4.27e-09 | 4.02e-09 | consistent | `02_GPANXD_to_CNSP_MR_results.csv` |
@@ -187,22 +188,31 @@ the applicable estimator and reproduction details.
 
 ## 5. Other findings of the full verification
 
-- **Table S1, weighted mode row (OR 1.193, 95% CI 0.877–1.622, p = 0.263).** No deposited
-  output contains this estimate. It has been removed from Table S1 rather than retained
-  without a source.
-- **Relaxed-threshold (182-instrument) analysis.** Four archived outputs describe this
-  analysis and do not agree in every respect: `02_GPANXD_to_CNSP_MR_results.csv`
-  (MR-Egger OR 1.109, weighted median 1.215 with CI and p),
-  `05_UKB_GPANXD_replication.csv` (nearly identical but with a different weighted-median
-  standard error), `verify_estimates.log` (MR-Egger OR 1.193, weighted median 1.185,
-  Q = 210.4), and `01_严格阈值对比分析报告.md` (weighted median OR 1.215, 95% CI
-  1.114–1.325, p = 1.04 × 10⁻⁵; MR-Egger OR 1.105, 95% CI 0.910–1.341, p = 0.153).
-  The manuscript uses the TwoSampleMR output `02_GPANXD_to_CNSP_MR_results.csv`
-  as its source for Table S1; `verify_estimates.log` is a verification-script output for
-  the 40-instrument primary set and is not used as the source of the relaxed-threshold
-  rows. The heterogeneity report is used below only as the source of the reported Q/df/p
-  set; its differing secondary-estimator values are disclosed here and are not used for
-  Table S1. This is now stated explicitly in the table note.
+- **Table S1, historical weighted-mode row (OR 1.193, 95% CI 0.877–1.622,
+  p = 0.263).** The earlier statement that no deposited output contained this
+  estimate was incorrect. `real_mr_results.csv` contains a 182-instrument
+  weighted-mode row with b = 0.176082714591095, SE = 0.156923410514946 and
+  p = 0.263309091712177, giving OR 1.1925367 and 95% CI 0.8767905–1.6219881.
+  The row is not restored because the current Table S1 display is limited to
+  the IVW, weighted-median and MR-Egger estimators described in Methods. The CSV
+  is retained and explicitly labelled historical/provenance.
+- **Relaxed-threshold (182-instrument) analysis.** Five archived outputs describe
+  this analysis and do not agree in every field. Their roles and current status
+  are:
+
+  | Archived source | Relevant archived values | Current use |
+  |---|---|---|
+  | `02_GPANXD_to_CNSP_MR_results.csv` | IVW OR 1.190; weighted median OR 1.215 (1.111–1.328), p = 1.88 × 10⁻⁵; MR-Egger OR 1.109 (0.918–1.341) | Selected current Table S1 effect-estimate source; the MR-Egger p is reported on the Wald basis described in Methods |
+  | `05_UKB_GPANXD_replication.csv` | Nearly identical point estimates but a different weighted-median standard error | Historical alternative; not used for current Table S1 |
+  | `verify_estimates.log` | MR-Egger OR 1.193; weighted median 1.185; Q = 210.4; intercept p = 0.78 | Verification-script output; not used as the source of the relaxed-threshold effect rows |
+  | `01_严格阈值对比分析报告.md` | Weighted median OR 1.215 (1.114–1.325), p = 1.04 × 10⁻⁵; MR-Egger OR 1.105 (0.910–1.341), p = 0.153; Q = 210.42, df = 181, p = 0.066 | Current Q/df/p source only; alternative effect estimates disclosed but not used |
+  | `real_mr_results.csv` | IVW OR 1.190, SE = 0.031920, p = 5.11 × 10⁻⁸; weighted median OR 1.215, SE = 0.043537, p = 7.84 × 10⁻⁶; MR-Egger OR 1.388 (1.075–1.791), p = 0.0127; weighted mode OR 1.193 (0.877–1.622), p = 0.263 | Historical/provenance output; not used for current Table S1 |
+
+  Retaining `02_GPANXD_to_CNSP_MR_results.csv` as the current effect-estimate
+  source avoids combining differently processed historical outputs within one
+  table. The Q/df/p set and intercept p retain their separately identified
+  sources below. No archived output was altered, and the differing values are
+  disclosed rather than pooled or selectively presented as current results.
 - **Relaxed-threshold heterogeneity and intercept.** Cochran's Q is now reported as
   one consistent set, Q = 210.4 on 181 degrees of freedom with p = 0.066, from the
   archived heterogeneity report `01_严格阈值对比分析报告.md` (Q = 210.42). The run log
@@ -246,6 +256,7 @@ the applicable estimator and reproduction details.
 | `code/make_figures.py` | script that draws the three regression lines in Figure 2 from `original_outputs/real_snp_data.csv` |
 | `original_outputs/run_log_02_03_06.txt` | archived source of MR-Egger intercept p = 0.225; prints an alternative Cochran's Q p = 0.0703 without the Q statistic |
 | `original_outputs/01_严格阈值对比分析报告.md` | archived source of the reported Cochran's Q (Q = 210.42, df = 181, p = 0.066) and of the alternative relaxed-threshold weighted-median and MR-Egger values disclosed in Section 5 |
+| `original_outputs/real_mr_results.csv` | fifth archived 182-instrument output; historical/provenance source of the weighted-mode row and the alternative IVW, weighted-median and standard MR-Egger values disclosed in Section 5 |
 | `original_outputs/submitted_version_full_text.txt` | line 62, the original wording of the withdrawn bootstrap interval |
 | `original_outputs/06_ANXD_to_BMI_MR.csv`, `06_BMI_to_CNSP_MR.csv`, `06_ANXD_to_CRP_MR.csv`, `06_CRP_to_CNSP_MR.csv` | step-specific mediation outputs for the BMI and CRP rows of Table S7 |
 

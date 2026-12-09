@@ -1,6 +1,46 @@
 # Corrections
 
-## 2026-12-09 — v1.0.17 verification alignment, corrected MVMR and standard cross-design re-fit
+## 2026-12-09 — v1.0.18 final text and public-entry synchronization
+
+Independent read-only review of the published v1.0.17 archive identified
+documentation/provenance errors and stale public-code entries. This release
+corrects them without changing any statistical result.
+
+- The response letter and `MEDIATION_REPRODUCTION.md` now state that the
+  step/total-effect covariance is unknown, may be non-zero and cannot be
+  estimated from the deposited summary data alone. They no longer infer that
+  shared UK Biobank summary statistics make the covariance certainly non-zero.
+  The corresponding historical summary in README is clarified in the same way.
+- The Table S2 introduction in the accompanying supplementary materials no
+  longer describes the GP-ANXD and PGC-MDD instrument-selection procedures as
+  identical: GP-ANXD used 182 instruments retained after relaxed-threshold
+  selection (p < 1 × 10⁻⁵), whereas PGC-MDD used 32 instruments retained after
+  genome-wide selection (p < 5 × 10⁻⁸). The comparison remains descriptive.
+- The earlier claim that the relaxed-threshold weighted-mode row had no archived
+  source is withdrawn as factually incorrect. `real_mr_results.csv` contains the
+  182-instrument row (b = 0.176082714591095, SE = 0.156923410514946,
+  p = 0.263309091712177), corresponding to OR 1.193 (0.877–1.622), p = 0.263.
+  It is supplied as historical/provenance and is not restored to the current
+  IVW/weighted-median/MR-Egger Table S1 display. The response letter and
+  Verification Record now disclose five, not four, archived relaxed-threshold
+  outputs, including this file's alternative IVW, weighted-median and standard
+  MR-Egger fields and each source's current-use status.
+- The public root `code/01_strict_threshold_comparison.R` entry is replaced by
+  the corrected current `verification/code/01_strict_threshold_comparison.R`
+  copy. The root entry therefore uses the TwoSampleMR `b` field and the current
+  182-instrument relaxed-threshold comparison rather than the former
+  `$estimate` field and historical 192-instrument placeholder values.
+- The root `02_phenotype_comparison_PGC.R` and `05_FinnGen_validation.R` scripts
+  are explicitly labelled historical/provenance in both their file headers and
+  README. They are no longer presented as current generators of Tables S2 or S5;
+  README points instead to the actual archived result CSVs and Verification
+  Record. The root legacy `06_mediation_MR_analysis.R` comment now points to the
+  actual public path `verification/code/71_mediation_bootstrap.py`.
+
+No numerical result, instrument set, figure, statistical output or study
+conclusion changes. Version 1.0.17 is superseded. Creators remain Anonymous.
+
+## 2026-12-09 — v1.0.17 verification alignment, corrected MVMR and standard cross-design re-fit (superseded by v1.0.18)
 
 A read-only review of v1.0.16 identified residual historical-version,
 archived-output-count, path-description and scope inconsistencies. Final
@@ -8,11 +48,12 @@ source-to-output checks also identified an exposure-definition mismatch in the
 archived MVMR summary and non-standard cross-design secondary estimators. This
 release corrects the documentation, MVMR and cross-design secondary results.
 
-- Historical release notes now use past tense and superseded labels; v1.0.17 is
-  the sole current release in this record.
-- The Statistical Verification Record and response letter disclose four archived
-  relaxed-threshold outputs, including the alternative weighted-median and
-  MR-Egger values in `01_严格阈值对比分析报告.md`.
+- Historical release notes now use past tense and superseded labels; v1.0.17 was
+  the current release at that stage and is superseded by v1.0.18.
+- At that stage, the Statistical Verification Record and response letter disclosed
+  four archived relaxed-threshold outputs, including the alternative weighted-median
+  and MR-Egger values in `01_严格阈值对比分析报告.md`; v1.0.18 adds the fifth
+  historical output `real_mr_results.csv` and corrects the weighted-mode provenance.
 - The Egger/weighted-median reproduction script writes both outputs to
   `original_outputs/`; the MR-PRESSO script uses the archived filename
   `mr_presso_40_result.txt`; HARMONISATION and the figure-script comment match
@@ -196,7 +237,9 @@ the arithmetic is reproducible with `verification/statistical_verification_scrip
    0.390 -> 0.808; Table S1 relaxed-threshold MR-Egger 0.132 -> 0.283. The archived result
    files are retained unchanged.
 2. The relaxed-threshold **weighted-mode** row of Table S1 (OR 1.193, 95% CI 0.877-1.622,
-   p = 0.263) had no supporting output in any deposited file and was withdrawn.
+   p = 0.263) was removed from the current estimator display. At that stage it was
+   incorrectly described as having no supporting output; v1.0.18 identifies its
+   historical source as `real_mr_results.csv` and corrects that provenance statement.
 3. Confidence intervals and p values for the **weighted median** are unavailable where the
    archived verification routine returns only a point estimate; they have not been imputed.
    The reason is documented in Section 4 of the Verification Record.

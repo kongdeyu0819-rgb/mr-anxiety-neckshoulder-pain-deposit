@@ -61,8 +61,8 @@ effect uses 40 strict-threshold primary instruments; all quantities are on the
 log-odds scale. The step-1 versus denominator threshold mismatch is a stated
 limitation.
 Because the steps and the total effect are estimated from UK Biobank summary
-statistics, their covariance is non-zero and cannot be estimated without
-individual-level data. The interval is therefore an exploratory approximation,
+statistics, their covariance is unknown, may be non-zero and cannot be estimated
+from the deposited summary data alone. The interval is therefore an exploratory approximation,
 not an exact confidence interval, and the result is reported as such in the
 abstract, Methods, Results, Discussion and Table S7.
 

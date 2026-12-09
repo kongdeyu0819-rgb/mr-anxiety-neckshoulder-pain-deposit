@@ -93,7 +93,7 @@ REPORTED = [
     # Table S1 relaxed rows
     ("Table S1", "Relaxed IVW", 1.190, 1.123, 1.261, 4.27e-9, "02_GPANXD_to_CNSP_MR_results.csv", ""),
     ("Table S1", "Relaxed weighted median", 1.215, 1.111, 1.328, 1.88e-5, "02_GPANXD_to_CNSP_MR_results.csv", ""),
-    ("Table S1", "Relaxed weighted mode", 1.193, 0.877, 1.622, 0.263, "NO ARCHIVED OUTPUT", "row has no supporting output; withdrawn"),
+    ("Table S1", "Relaxed weighted mode (historical)", 1.193, 0.877, 1.622, 0.263, "real_mr_results.csv", "182 instruments; b=0.176082714591095, se=0.156923410514946, archived p=0.263309091712177; source verified, not restored to the current IVW/weighted-median/MR-Egger table"),
     ("Table S1", "Relaxed MR-Egger intercept", None, None, None, 0.225, "run_log_02_03_06.txt", "also 01_严格阈值对比分析报告.md; verify_estimates.log gives 0.78"),
     ("Table S1", "Relaxed Cochran's Q", None, None, None, 0.066, "01_严格阈值对比分析报告.md", "reported Q=210.4, df=181; run_log_02_03_06.txt prints Q_pval=0.0703 without a Q statistic"),
     # Table S2
@@ -152,6 +152,25 @@ for label, q, df, archived_p in q_items:
         raise RuntimeError("Archived Q_p differs from chi-square survival for " + label)
     q_lines.append("  %s: Q=%.12g df=%d archived_p=%.12g chi_square_sf=%.12g" %
                    (label, q, df, archived_p, derived))
+
+# Historical relaxed-threshold weighted mode: verify the previously withdrawn
+# printed row against the fifth archived output rather than claiming no source.
+with open(os.path.join(AO, "original_outputs", "real_mr_results.csv"), encoding="utf-8", newline="") as f:
+    real_mr_rows = list(csv.DictReader(f))
+historical_mode = [r for r in real_mr_rows if r["method"] == "Weighted mode"]
+if len(historical_mode) != 1:
+    raise RuntimeError("Expected one historical weighted-mode row in real_mr_results.csv")
+hm = historical_mode[0]
+hm_or = math.exp(float(hm["b"]))
+hm_lo = math.exp(float(hm["b"]) - 1.96 * float(hm["se"]))
+hm_hi = math.exp(float(hm["b"]) + 1.96 * float(hm["se"]))
+if not (int(hm["nsnp"]) == 182 and abs(hm_or - 1.1925367) < 1e-6
+        and abs(hm_lo - 0.8767905) < 1e-6 and abs(hm_hi - 1.6219881) < 1e-6
+        and abs(float(hm["pval"]) - 0.263309091712177) < 1e-15):
+    raise RuntimeError("Historical weighted-mode source values do not match the disclosed row")
+historical_mode_line = ("  real_mr_results.csv: n=182 OR=%.10g CI=%.10g-%.10g p=%.12g; "
+                        "historical/provenance, not restored to current Table S1" %
+                        (hm_or, hm_lo, hm_hi, float(hm["pval"])))
 
 # Corrected MVMR: independently reconstruct the two-exposure no-intercept
 # weighted least-squares fit from the 27 deposited variant-level records.
@@ -269,6 +288,9 @@ for r in egger_rows:
 log.append("")
 log.append("Cochran's Q provenance and chi-square checks:")
 log.extend(q_lines)
+log.append("")
+log.append("Historical relaxed-threshold weighted-mode source check:")
+log.append(historical_mode_line)
 log.append("")
 log.append("Corrected MVMR independently reconstructed from 27 variant-level records:")
 log.extend(mvmr_lines)

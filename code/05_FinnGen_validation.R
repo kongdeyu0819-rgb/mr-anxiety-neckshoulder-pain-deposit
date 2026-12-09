@@ -1,3 +1,8 @@
+# LEGACY ARCHIVED SCRIPT — PROVENANCE ONLY, NOT THE CURRENT TABLE S5 GENERATOR.
+# This historical FinnGen anxiety/depression source does not implement the
+# current three-exposure comparison. Current exposure-side values are traced to
+# verification/original_outputs/05_FinnGen_anxiety_to_CNSP.csv,
+# 05_EBI_anxiety_to_CNSP.csv and 05_UKB_anxiety_to_CNSP.csv; see the Verification Record.
 ###############################################################################
 # 补充分析 5: FinnGen外部验证
 # 目的：回应编辑质疑——"缺乏独立外部验证"

@@ -1,3 +1,6 @@
+# Archived script; relaxed-threshold summary constants updated 2026-12-08 to
+# match archived outputs (182 instruments; IVW 1.190 [1.123-1.261]; WM 1.215),
+# replacing earlier placeholders (192 / 1.18). See 01_严格阈值对比分析报告.md.
 ###############################################################################
 # 补充分析 1: 严格阈值对比分析 (p < 5×10⁻⁸ vs p < 1×10⁻⁵)
 # 目的：回应编辑质疑——宽松阈值是否引入偏倚？
@@ -153,7 +156,9 @@ cat("  P-value:", grs_strict$pval, "\n")
 
 # ==================== 11. 与原始宽松阈值结果对比 ====================
 
-# 原始结果（从论文中获取）
+# Historical values reported by the original source paper (NOT this analysis).
+# Retained only as a labelled comparison; the archived analysis uses 182 instruments
+# (IVW 1.190). These original-paper numbers are not reported in the manuscript.
 original_results <- data.frame(
   Method = c("IVW", "Weighted Median", "MR-Egger", "MR-PRESSO", "MR-RAPS", "GRS"),
   OR_original = c(1.18, 1.16, 1.12, 1.18, 1.17, 1.190),
@@ -170,7 +175,7 @@ strict_egger <- res_strict[res_strict$method == "MR Egger (bootstrap)", ]
 
 strict_results <- data.frame(
   Method = c("IVW", "Weighted Median", "MR-Egger"),
-  OR_strict = exp(c(strict_ivw$estimate, strict_wm$estimate, strict_egger$estimate)),
+  OR_strict = exp(c(strict_ivw$b, strict_wm$b, strict_egger$b)),
   P_strict = c(strict_ivw$pval, strict_wm$pval, strict_egger$pval),
   SNPs_strict = c(strict_ivw$nsnp, strict_wm$nsnp, strict_egger$nsnp)
 )
@@ -180,18 +185,19 @@ strict_results <- data.frame(
 # 效应量对比森林图
 comparison_df <- data.frame(
   Threshold = c("Relaxed (p<1e-5)", "Strict (p<5e-8)"),
-  IVW_OR = c(1.18, strict_results$OR_strict[1]),
-  IVW_lower = c(1.11, NA),  # 需从结果中提取CI
-  IVW_upper = c(1.27, NA),
-  WM_OR = c(1.16, strict_results$OR_strict[2]),
-  NSNP = c(192, strict_results$SNPs_strict[1])
+  IVW_OR = c(1.190, strict_results$OR_strict[1]),
+  IVW_lower = c(1.123, NA),  # 需从结果中提取CI
+  IVW_upper = c(1.261, NA),
+  WM_OR = c(1.215, strict_results$OR_strict[2]),
+  NSNP = c(182, strict_results$SNPs_strict[1])
 )
 
 # 打印对比结果表
 cat("\n========================================\n")
 cat("对比结果: 宽松阈值 vs 严格阈值\n")
 cat("========================================\n")
-cat("宽松阈值 (p<1e-5): 192 SNPs, IVW OR=1.18 (1.11-1.27)\n")
+cat("Relaxed (p<1e-5): 182 SNPs, IVW OR=1.190 (1.123-1.261)
+")
 cat("严格阈值 (p<5e-8):", strict_results$SNPs_strict[1], "SNPs\n")
 cat("  IVW OR:", round(strict_results$OR_strict[1], 3), "\n")
 cat("  Weighted Median OR:", round(strict_results$OR_strict[2], 3), "\n")

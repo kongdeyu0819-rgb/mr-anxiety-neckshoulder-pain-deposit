@@ -41,11 +41,11 @@ The full FinnGen R12 summary-statistic files (approx. 800 MB each) are not redis
 | Script | Analysis |
 |---|---|
 | `code/01_strict_threshold_comparison.R` | Primary genome-wide (p < 5e-8) vs relaxed-threshold (p < 1e-5) comparison |
-| `code/02_phenotype_comparison_PGC.R` | GP-ANXD vs PGC-MDD phenotype comparison |
+| `code/02_phenotype_comparison_PGC.R` | Historical/provenance phenotype-comparison source, not the current Table S2 generator; current Table S2 values are traced to `verification/original_outputs/02_GPANXD_to_CNSP_MR_results.csv`, `02_MDD_to_CNSP_MR_results.csv` and `02_phenotype_comparison_summary.csv` |
 | `code/03_MVMR_anxiety_depression.R` | Historical multivariable MR source |
 | `verification/code/03_MVMR_GPANXD_MDD_recompute.R` | Corrected GP-ANXD/PGC-MDD multivariable MR with 27 shared instruments |
 | `code/04_reverse_MR_power_calculation.R` | Reverse MR and formal power calculation |
-| `code/05_FinnGen_validation.R` | Exposure-side analyses with three further anxiety GWAS datasets |
+| `code/05_FinnGen_validation.R` | Historical/provenance FinnGen anxiety/depression source, not the current three-exposure Table S5 generator; current exposure-side values are traced to `verification/original_outputs/05_FinnGen_anxiety_to_CNSP.csv`, `05_EBI_anxiety_to_CNSP.csv` and `05_UKB_anxiety_to_CNSP.csv` |
 | `code/06_mediation_MR_analysis.R` | Legacy two-step mediation script retained for provenance; not the generator of the deposited `06_*` outputs |
 | `code/07_cross_design_FinnGen_outcome.py` | Exploratory outcome-side cross-design analysis into FinnGen R12 cervicalgia and shoulder lesions; standard fixed- and multiplicative-random-effects IVW, second-order weighted median, exposure-oriented MR-Egger and Q |
 
@@ -103,6 +103,8 @@ verification with the sixth submission. It contains:
   reverse-MR power derivation and the provenance of the withdrawn mediation quantities;
 - `original_outputs/` — the original result files, the reverse-MR run log, the
   verification log and the strict-threshold verification script used in the checks;
+  `real_mr_results.csv` is explicitly retained as a fifth historical/provenance
+  relaxed-threshold output, not as the selected current Table S1 source;
 - `code/` — copies of the analysis scripts referred to in those notes.
 
 Most files under `verification/original_outputs/` and `verification/code/` are copies of
@@ -228,8 +230,8 @@ re-reported as a result. Step 1 uses 182 relaxed-threshold GP-ANXD instruments,
 step 2 uses 39 insomnia-specific instruments (only step 2 is mediator-specific)
 and the total effect uses 40 strict-threshold primary instruments; the steps
 share UK Biobank summary statistics with the total effect, so covariance is
-non-zero and cannot be estimated from summary data; the interval is reported as
-an exploratory approximation. No primary-analysis estimate, instrument set,
+unknown, may be non-zero and cannot be estimated from the deposited summary
+data alone; the interval is reported as an exploratory approximation. No primary-analysis estimate, instrument set,
 figure, code file or result table changed; the reverse-MR R² reproduction from
 v1.0.12 and the relaxed-threshold Q p = 0.066 reported in v1.0.14 are unchanged.
 Creators remain
@@ -308,7 +310,7 @@ conclusion.
 No statistical value, instrument set, figure, mediation result or conclusion
 changed from v1.0.15. Creators remain Anonymous.
 
-## v1.0.17 — verification alignment, corrected MVMR and standard cross-design re-fit (added 2026-12-09)
+## v1.0.17 — verification alignment, corrected MVMR and standard cross-design re-fit (added 2026-12-09; superseded by v1.0.18)
 
 A read-only review of v1.0.16 identified residual historical-version,
 archived-output-count, path-description and scope inconsistencies. A final
@@ -318,9 +320,10 @@ of results are corrected in this release.
 
 - RELEASE_NOTES now marks earlier versions as superseded and uses past tense for
   their historical title-page citations.
-- The Verification Record and response letter disclose four archived
-  relaxed-threshold outputs, including the alternative weighted-median and
-  MR-Egger values in `01_严格阈值对比分析报告.md`.
+- At that stage, the Verification Record and response letter disclosed four
+  archived relaxed-threshold outputs, including the alternative weighted-median
+  and MR-Egger values in `01_严格阈值对比分析报告.md`; v1.0.18 adds the fifth
+  historical output `real_mr_results.csv` and corrects the weighted-mode provenance.
 - Reproduction-script output paths and filenames now match the archived outputs;
   second-order ratio-weight wording and the Table S5/S6 scope are aligned.
 - The Verification Record now covers 56 rows (45 + 5 + 6), including the previously
@@ -371,4 +374,35 @@ CSV are current.
 The primary IVW estimate, primary instrument set, plotted estimates, mediation
 result and study conclusions are unchanged from v1.0.16. Figure 2 has a
 layout-only margin correction. Creators remain Anonymous.
+
+## v1.0.18 — final provenance and public-entry synchronization (added 2026-12-09)
+
+This documentation and public-entry release supersedes v1.0.17. It corrects the
+weighted-mode provenance and aligns the public code entrances without changing
+any statistical result.
+
+- `verification/original_outputs/real_mr_results.csv` is now included as the
+  fifth historical/provenance output for the 182-instrument relaxed-threshold
+  analysis. Its weighted-mode row (b = 0.176082714591095,
+  SE = 0.156923410514946, p = 0.263309091712177) yields OR 1.193
+  (95% CI 0.877–1.622), p = 0.263 after rounding. The earlier statement that no
+  deposited source contained this estimate is withdrawn. The row is not restored
+  to the current Table S1, which retains its selected IVW/weighted-median/
+  MR-Egger display from `02_GPANXD_to_CNSP_MR_results.csv`. Section 5 of the
+  Verification Record tabulates all five sources, their differing fields and
+  their current-use status.
+- Root `code/01_strict_threshold_comparison.R` is synchronized with the current
+  verification copy, using the TwoSampleMR `b` field and the 182-instrument
+  relaxed comparison. Root `02_phenotype_comparison_PGC.R` and
+  `05_FinnGen_validation.R` are marked in their headers and in the pipeline table
+  as historical/provenance, not current generators of Tables S2 or S5; the actual
+  archived result CSVs are named instead. The root legacy mediation script now
+  points to `verification/code/71_mediation_bootstrap.py`.
+- The mediation covariance wording is clarified as unknown and potentially
+  non-zero, not certainly non-zero. The accompanying supplementary Table S2
+  introduction separately states the GP-ANXD relaxed-threshold 182-instrument
+  set and the PGC-MDD genome-wide 32-instrument set.
+
+No numerical result, instrument set, figure, statistical output or study
+conclusion changes. Creators remain Anonymous.
 
