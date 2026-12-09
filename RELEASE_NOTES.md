@@ -1,8 +1,8 @@
 # Release notes — alignment with the R3 revised manuscript
 
-## Current package — v1.0.18
+## Current package — v1.0.19
 
-This document records the version history through v1.0.18, the sole current release in this record. Earlier versions are historical and superseded.
+This document records the version history through v1.0.19, the sole current release in this record. Earlier versions are historical and superseded.
 
 ## 2026-11-08 — v1.0.6 preparation (superseded)
 
@@ -253,7 +253,7 @@ No other scripts, result tables, metadata or figure files were changed.
 - The primary IVW, 40-instrument set, plotted estimates, mediation result and study
   conclusions are unchanged. Figure 2 has a layout-only margin correction.
 
-## 2026-12-09 — v1.0.18 (cited version)
+## 2026-12-09 — v1.0.18 (superseded by v1.0.19)
 
 - Corrects the weighted-mode provenance: `real_mr_results.csv` contains the
   historical 182-instrument row corresponding to OR 1.193 (0.877–1.622),
@@ -277,3 +277,36 @@ No other scripts, result tables, metadata or figure files were changed.
 - No numerical result, instrument set, figure, statistical output or study
   conclusion changes. Creators remain Anonymous.
 
+
+## 2026-12-09 — v1.0.19 — reported relaxed-threshold MR-Egger value and reporting alignment (current)
+
+A source-to-output check of v1.0.18 found that the relaxed-threshold MR-Egger
+slope had been presented only as a disclosed archived bootstrap value (OR 1.109;
+p = 0.132 archived / 0.283 Wald), while the standard estimator described in
+Methods could be reproduced from the deposited variant-level data. This release
+adopts that standard re-fit as the reported value and aligns the accompanying
+statements; the primary analysis is unchanged.
+
+- The 182-instrument relaxed-threshold MR-Egger slope is now the standard
+  inverse-variance-weighted least-squares re-fit from `real_snp_data.csv`,
+  oriented to the exposure-increasing allele: b = 0.327750624226038,
+  SE = 0.130235352398683, OR 1.388 (95% CI 1.075–1.791), p = 0.0127
+  (two-sided t, df = 180), reproducing row 3 of `real_mr_results.csv`. The
+  archived bootstrap slope (OR 1.109; p = 0.132 / 0.283) and intercept p = 0.225
+  are retained for provenance only.
+- The five reported MR-Egger p values are described as four two-sided Wald
+  tests plus one standard WLS re-fit: S1 relaxed = 0.0127 (standard re-fit);
+  S4 = 0.603, S5 FinnGen = 0.876, S5 EBI = 0.575, S5 UKB = 0.808 unchanged.
+- Reporting statements were aligned across the manuscript, supplementary tables,
+  response letter and Verification Record: all IVW estimates labelled
+  fixed-effect; re-fit count as three estimators x two tables = six rows from
+  three actual primary fits; corrected 27-variant MVMR instrument strength
+  reported from the deposited input (median F 18.9 GP-ANXD, 33.3 PGC-MDD;
+  conditional F not computed, stated as a limitation); withdrawn-row wording
+  "source-verified but not retained"; reverse-MR R² wording remains limited.
+- Abstract, Discussion and Conclusions restrict inference to the fixed-effect
+  IVW direction plus possible shoulder directional pleiotropy; exploratory and
+  approximate qualifications retained.
+
+No primary IVW estimate, instrument set, figure, mediation result or study
+conclusion changes. Creators remain Anonymous.

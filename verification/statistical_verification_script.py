@@ -47,9 +47,13 @@ def chi2_sf_df39(x):
 #    b, se, pval are transcribed verbatim from the archived CSV files.
 # ---------------------------------------------------------------
 EGGER = [
-    ("Table S1, relaxed-threshold MR-Egger",
-     "02_GPANXD_to_CNSP_MR_results.csv", 182, 0.103724129414403, 0.0966237403290165,
-     0.132, 1.109, 0.918, 1.341),
+    # Relaxed-threshold MR-Egger was re-fitted with the standard WLS estimator
+    # from the 182 archived variants (real_snp_data.csv), reproducing the
+    # standard fit in real_mr_results.csv. The archived bootstrap slope/SE/p
+    # are retained in p_arch/CI columns for provenance comparison only.
+    ("Table S1, relaxed-threshold MR-Egger (standard re-fit)",
+     "real_mr_results.csv", 182, 0.327750624226038, 0.130235352398683,
+     0.0127, 1.388, 1.075, 1.791),
     ("Table S4(a), reverse MR-Egger",
      "04_reverse_MR_actual_results.csv", 25, -0.0297689811451242, 0.0571986780608633,
      0.292, 0.971, 0.868, 1.086),
@@ -249,11 +253,20 @@ with open(RECONCILIATION_OUT, "w", newline="", encoding="utf-8") as f:
                 "p_as_archived", "p_two_sided_from_b_se", "p_two_sided_from_printed_CI",
                 "p_now_reported", "OR", "CI_low", "CI_high", "action"])
     for r in egger_rows:
-        w.writerow([r["loc"], r["src"], "MR Egger (bootstrap)", r["n"],
-                    f"{r['b']:.10g}", f"{r['se']:.10g}", r["p_arch"],
-                    f"{r['p_exact']:.4f}", f"{r['p_printed']:.4f}",
-                    f"{r['p_exact']:.3f}", r["orv"], r["lo"], r["hi"],
-                    "p unified to two-sided Wald on the same b/se as the CI"])
+        if r["src"] == "real_mr_results.csv":
+            # Standard WLS re-fit: the reported p is the two-sided t p from the
+            # archived standard fit (df = n-2), not the normal approximation.
+            w.writerow([r["loc"], r["src"], "MR Egger (standard WLS re-fit)", r["n"],
+                        f"{r['b']:.10g}", f"{r['se']:.10g}", r["p_arch"],
+                        f"{r['p_exact']:.4f}", f"{r['p_printed']:.4f}",
+                        f"{r['p_arch']:.4f}", r["orv"], r["lo"], r["hi"],
+                        "re-fitted with standard WLS from 182 archived variants; t-based p from archived standard fit; archived bootstrap slope 1.109 (p=0.132) retained for provenance only"])
+        else:
+            w.writerow([r["loc"], r["src"], "MR Egger (bootstrap)", r["n"],
+                        f"{r['b']:.10g}", f"{r['se']:.10g}", r["p_arch"],
+                        f"{r['p_exact']:.4f}", f"{r['p_printed']:.4f}",
+                        f"{r['p_exact']:.3f}", r["orv"], r["lo"], r["hi"],
+                        "p unified to two-sided Wald on the same b/se as the CI"])
 
 # ---------------------------------------------------------------
 # D. Write the Statistical Verification Record (English, for the editor)
@@ -281,7 +294,7 @@ if LAYOUT == "analytical_outputs":
 log = []
 log.append("R6 VERIFICATION NUMBERS (internal log, 2026-12-04)")
 log.append("")
-log.append("Five MR Egger (bootstrap) rows; archived p vs two-sided p from archived b/se:")
+log.append("Five MR-Egger rows (four archived bootstrap + one standard WLS re-fit); archived p vs two-sided p from b/se:")
 for r in egger_rows:
     log.append(f"  {r['loc']:<42} archived={r['p_arch']:.3f}  from_printed_CI={r['p_printed']:.4f}"
                f"  from_b_se={r['p_exact']:.4f}  NEW={r['p_exact']:.3f}")

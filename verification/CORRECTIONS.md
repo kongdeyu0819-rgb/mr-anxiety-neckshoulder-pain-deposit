@@ -1,6 +1,41 @@
 # Corrections
 
-## 2026-12-09 — v1.0.18 final text and public-entry synchronization
+## 2026-12-09 — v1.0.19 reported relaxed-threshold MR-Egger value and reporting alignment
+
+A source-to-output check of v1.0.18 found that the relaxed-threshold
+MR-Egger slope had been presented only as a disclosed archived bootstrap value
+(OR 1.109; p = 0.132 archived / 0.283 Wald), while the standard estimator
+described in Methods could be reproduced from the deposited variant-level data.
+This release adopts that standard re-fit as the reported value and aligns the
+accompanying statements; it does not change the primary analysis.
+
+- The 182-instrument relaxed-threshold MR-Egger slope is now the standard
+  inverse-variance-weighted least-squares re-fit from `real_snp_data.csv`,
+  oriented to the exposure-increasing allele: b = 0.327750624226038,
+  SE = 0.130235352398683, OR 1.388 (95% CI 1.075–1.791), p = 0.0127
+  (two-sided t, df = 180), reproducing row 3 of `real_mr_results.csv`.
+  The archived bootstrap slope (OR 1.109; p = 0.132 archived / 0.283 Wald)
+  and intercept p = 0.225 are retained for provenance only.
+- The five reported MR-Egger p values are now described as four two-sided
+  Wald tests plus one standard WLS re-fit: S1 relaxed = 0.0127 (standard
+  re-fit); S4 = 0.603, S5 FinnGen = 0.876, S5 EBI = 0.575 and S5 UKB = 0.808
+  are unchanged.
+- Reporting statements were aligned across the manuscript, supplementary
+  tables, response letter and Verification Record: all IVW estimates are
+  labelled fixed-effect; the re-fit count is three estimators x two tables =
+  six rows from three actual primary fits; the corrected 27-variant MVMR
+  instrument-strength summary is reported from the deposited input (median F
+  18.9 for GP-ANXD and 33.3 for PGC-MDD; conditional F not computed, stated as
+  a limitation); the withdrawn-row wording is "source-verified but not
+  retained"; and the reverse-MR R² wording remains limited.
+- The abstract, Discussion and Conclusions restrict the inference to the
+  fixed-effect IVW direction together with the possible shoulder directional
+  pleiotropy; exploratory and approximate qualifications are retained.
+
+No primary IVW estimate, instrument set, figure, mediation result or study
+conclusion changes. Version 1.0.18 is superseded. Creators remain Anonymous.
+
+## 2026-12-09 — v1.0.18 final text and public-entry synchronization (superseded by v1.0.19)
 
 Independent read-only review of the published v1.0.17 archive identified
 documentation/provenance errors and stale public-code entries. This release
@@ -231,11 +266,16 @@ the arithmetic is reproducible with `verification/statistical_verification_scrip
 
 1. **Five MR-Egger rows** were labelled `MR Egger (bootstrap)` in the archived result files.
    Their confidence intervals use a two-sided normal approximation (b +/- 1.96 x se) while
-   the archived p values came from the bootstrap procedure. All five were placed on the same
+   the archived p values came from the bootstrap procedure. Four were placed on the same
    two-sided Wald basis as their intervals: Table S4(a) reverse MR-Egger 0.292 -> 0.603;
    Table S5 FinnGen 0.440 -> 0.876; Table S5 EBI 0.292 -> 0.575; Table S5 UK Biobank
-   0.390 -> 0.808; Table S1 relaxed-threshold MR-Egger 0.132 -> 0.283. The archived result
-   files are retained unchanged.
+   0.390 -> 0.808. The archived result files are retained unchanged. The fifth row
+   (Table S1 relaxed-threshold MR-Egger) was handled differently: rather than only
+   reconciling its p, it was re-fitted with the standard WLS estimator from the 182
+   archived variants (real_snp_data.csv), reproducing the standard fit in
+   real_mr_results.csv. The reported value is OR 1.388 (1.075-1.791), p = 0.0127
+   (two-sided t, df = 180), replacing the archived bootstrap slope OR 1.109
+   (p = 0.132 as archived / 0.283 Wald); the latter is retained for provenance only.
 2. The relaxed-threshold **weighted-mode** row of Table S1 (OR 1.193, 95% CI 0.877-1.622,
    p = 0.263) was removed from the current estimator display. At that stage it was
    incorrectly described as having no supporting output; v1.0.18 identifies its

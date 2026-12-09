@@ -375,7 +375,7 @@ The primary IVW estimate, primary instrument set, plotted estimates, mediation
 result and study conclusions are unchanged from v1.0.16. Figure 2 has a
 layout-only margin correction. Creators remain Anonymous.
 
-## v1.0.18 — final provenance and public-entry synchronization (added 2026-12-09)
+## v1.0.18 — final provenance and public-entry synchronization (added 2026-12-09; superseded by v1.0.19)
 
 This documentation and public-entry release supersedes v1.0.17. It corrects the
 weighted-mode provenance and aligns the public code entrances without changing
@@ -406,3 +406,17 @@ any statistical result.
 No numerical result, instrument set, figure, statistical output or study
 conclusion changes. Creators remain Anonymous.
 
+
+## v1.0.19 — reported relaxed-threshold MR-Egger value and reporting alignment (current)
+
+This release synchronizes the public archive with the submitted manuscript.
+The 182-instrument relaxed-threshold MR-Egger slope is now reported as the
+standard WLS re-fit OR 1.388 (1.075–1.791), p = 0.0127, reproducible from
+`verification/original_outputs/real_snp_data.csv` and matching row 3 of
+`verification/original_outputs/real_mr_results.csv`; the archived bootstrap
+value (OR 1.109, p = 0.132 / 0.283) is retained only for provenance. The five
+reported MR-Egger p values are four two-sided Wald tests plus one standard
+re-fit (S1 = 0.0127). Wording on IVW fixed-effect, re-fit counts, corrected MVMR
+instrument strength, withdrawn rows and the reverse-MR R² was aligned across
+the package. No primary estimate, instrument set, figure, mediation result or
+conclusion changes. Creators remain Anonymous.
