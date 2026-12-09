@@ -1,8 +1,8 @@
 # Release notes — alignment with the R3 revised manuscript
 
-## Current package — v1.0.19
+## Current package — v1.0.20
 
-This document records the version history through v1.0.19, the sole current release in this record. Earlier versions are historical and superseded.
+This document records the version history through v1.0.20, the sole current release in this record. Earlier versions are historical and superseded.
 
 ## 2026-11-08 — v1.0.6 preparation (superseded)
 
@@ -278,7 +278,7 @@ No other scripts, result tables, metadata or figure files were changed.
   conclusion changes. Creators remain Anonymous.
 
 
-## 2026-12-09 — v1.0.19 — reported relaxed-threshold MR-Egger value and reporting alignment (current)
+## 2026-12-09 — v1.0.19 — reported relaxed-threshold MR-Egger value and reporting alignment (superseded by v1.0.20)
 
 A source-to-output check of v1.0.18 found that the relaxed-threshold MR-Egger
 slope had been presented only as a disclosed archived bootstrap value (OR 1.109;
@@ -310,3 +310,43 @@ statements; the primary analysis is unchanged.
 
 No primary IVW estimate, instrument set, figure, mediation result or study
 conclusion changes. Creators remain Anonymous.
+
+## 2026-12-09 — v1.0.20 — single p basis and restored disclosure of archived differences (current)
+
+A further source-to-output check of v1.0.19 found that the archived p column in the
+statistical verification record had been overwritten with the reported p, so the
+record no longer distinguished the t-based value printed in `real_mr_results.csv`
+(0.0127) from the Wald-z value reported in the manuscript (0.0118). This release
+restores that distinction and states the change of basis; it changes no OR, CI or
+primary estimate.
+
+- The relaxed-threshold MR-Egger row now records p as archived = 0.0127 (two-sided
+  t, df = 180, the value printed in `real_mr_results.csv`) and p now reported =
+  0.0118 (two-sided Wald z on the same b/se basis as the interval). Both values
+  appear in `p_value_reconciliation.csv`; Methods declares the Wald basis.
+- Section 5 of the Verification Record again lists the differing values in the
+  five archived outputs and why they differ, so each claim that the differences
+  are disclosed is matched by the disclosure itself.
+- The outcome-side Discussion sentence was corrected so its subject is the
+  primary positive association, which was not quantitatively replicated in the
+  null exposure-side data; the outcome-side results remain exploratory only.
+- The MR-Egger intercept is consistently 0.223 (two-sided Wald z from the
+  standard fit); the archived 0.225 bootstrap value and the mis-keyed 0.285 are
+  no longer presented as reported values. The same-day correction entries are
+  labelled by version so only one current reported value is stated.
+- The primary Table 1 IVW row is labelled `IVW (fixed effects)` in Table 1 and
+  the Verification Record. The caption still identifies the analysis as
+  primary; the row label now matches Methods, Results, Table S1 and the
+  archived estimator name. No numerical result changes.
+- A runnable `verification/code/82_relaxed_egger.R` and its printed output
+  (`verification/original_outputs/82_relaxed_egger_results.txt`) now regenerate
+  the archived 1.388 slope (b = 0.327750624226038, SE = 0.130235352398683) and
+  intercept p = 0.223 from `real_snp_data.csv`, giving the reproducibility claim
+  made since v1.0.19 a runnable entry point. Section 5 now states that the
+  archived non-standard outputs do not share a single cause: 1.109/1.105 are two
+  bootstrap runs and 1.193 is an unoriented, unscaled fit whose intercept uses a
+  different standard-error basis; none is reported.
+
+No primary IVW estimate (OR 1.249, 95% CI 1.126-1.385, p = 2.53 x 10^-5),
+40-instrument set, figure, mediation result or study conclusion changes.
+Creators remain Anonymous.

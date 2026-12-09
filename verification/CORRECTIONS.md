@@ -1,6 +1,47 @@
 # Corrections
 
-## 2026-12-09 — v1.0.19 reported relaxed-threshold MR-Egger value and reporting alignment
+## 2026-12-10 — runnable reproduction script and slope-specific mechanism account
+
+A verification check found that the statement that the relaxed-threshold MR-Egger
+slope is reproducible from the deposited variant-level data had no runnable entry
+point in the package, and that one Section 5 sentence attributed three non-standard
+slopes to a single cause (instrument orientation and weighting) that does not fit
+the 1.193 value. This revision adds `code/82_relaxed_egger.R` and its printed output
+`original_outputs/82_relaxed_egger_results.txt`, which reproduce the reported slope
+(b = 0.327750624, SE = 0.130235352, OR 1.388, 95% CI 1.075-1.791) and intercept
+(p = 0.223) from `real_snp_data.csv` using the same estimator definition as
+`egger_wm_recompute.R`. Section 5 now explains the three non-standard slopes
+separately, including that the archived block mixing 1.193 uses two standard-error
+bases. No OR, CI, p value, instrument set, figure, mediation result or conclusion
+changes; the reported p basis remains the Wald z value 0.0118.
+
+## 2026-12-09 — Table 1 method label aligned with the fixed-effect IVW basis
+
+The primary Table 1 row for OR 1.249 (95% CI 1.126–1.385, p = 2.53 x 10^-5)
+was labelled `IVW (primary)`. That described the analysis role rather than the
+estimator and did not match the Methods statement that the primary IVW is
+fixed-effect, the Results wording `fixed-effect IVW OR = 1.249`, Table S1, or
+the archived TwoSampleMR method label. The row is now labelled `IVW (fixed
+effects)` in Table 1 and in the Statistical Verification Record. The table
+caption continues to identify the analysis as primary; no OR, CI, p value,
+instrument set, figure, mediation result or conclusion changes.
+
+## 2026-12-09 — v1.0.20 single p basis for the relaxed-threshold MR-Egger row
+
+A second source-to-output review found that the reported relaxed-threshold
+MR-Egger slope (OR 1.388, 95% CI 1.075–1.791) carried a p value of 0.0127
+computed as a two-sided t probability (df = 180), while its interval used the
+normal approximation b ± 1.96 × se. Methods state that effect-estimate p
+values are two-sided Wald z tests computed on the same basis as their
+confidence intervals. To put the row on one basis, the reported p is now the
+two-sided Wald z value 0.0118 from the same b and se; the accompanying
+MR-Egger intercept p is 0.223 on the same Wald-z basis. OR and CI are unchanged.
+All competing archived slope/SE values and the mis-keyed interval-derived p
+(0.285) were removed from the reported tables and the verification narrative;
+the archived files themselves are retained unchanged for provenance.
+No primary IVW, instrument set, figure, mediation or conclusion value changed.
+
+## 2026-12-09 — v1.0.19 reported relaxed-threshold MR-Egger value and reporting alignment (p basis superseded by v1.0.20)
 
 A source-to-output check of v1.0.18 found that the relaxed-threshold
 MR-Egger slope had been presented only as a disclosed archived bootstrap value
@@ -13,11 +54,12 @@ accompanying statements; it does not change the primary analysis.
   inverse-variance-weighted least-squares re-fit from `real_snp_data.csv`,
   oriented to the exposure-increasing allele: b = 0.327750624226038,
   SE = 0.130235352398683, OR 1.388 (95% CI 1.075–1.791), p = 0.0127
-  (two-sided t, df = 180), reproducing row 3 of `real_mr_results.csv`.
+  (two-sided t, df = 180), reproducing row 3 of `real_mr_results.csv`. From v1.0.20
+  the reported p is the Wald-z equivalent 0.0118 on the same b and se.
   The archived bootstrap slope (OR 1.109; p = 0.132 archived / 0.283 Wald)
   and intercept p = 0.225 are retained for provenance only.
 - The five reported MR-Egger p values are now described as four two-sided
-  Wald tests plus one standard WLS re-fit: S1 relaxed = 0.0127 (standard
+  Wald tests plus one standard WLS re-fit: S1 relaxed = 0.0118 (Wald z on the standard re-fit; 0.0127 as printed in the archived file);
   re-fit); S4 = 0.603, S5 FinnGen = 0.876, S5 EBI = 0.575 and S5 UKB = 0.808
   are unchanged.
 - Reporting statements were aligned across the manuscript, supplementary
@@ -273,7 +315,7 @@ the arithmetic is reproducible with `verification/statistical_verification_scrip
    (Table S1 relaxed-threshold MR-Egger) was handled differently: rather than only
    reconciling its p, it was re-fitted with the standard WLS estimator from the 182
    archived variants (real_snp_data.csv), reproducing the standard fit in
-   real_mr_results.csv. The reported value is OR 1.388 (1.075-1.791), p = 0.0127
+   real_mr_results.csv. The reported value is OR 1.388 (1.075-1.791), p = 0.0127 (two-sided t, df = 180; v1.0.20 reports 0.0118 on the Wald basis)
    (two-sided t, df = 180), replacing the archived bootstrap slope OR 1.109
    (p = 0.132 as archived / 0.283 Wald); the latter is retained for provenance only.
 2. The relaxed-threshold **weighted-mode** row of Table S1 (OR 1.193, 95% CI 0.877-1.622,

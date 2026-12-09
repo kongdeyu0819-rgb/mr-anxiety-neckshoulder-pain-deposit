@@ -83,7 +83,7 @@ for loc, src, n, b, se, p_arch, orv, lo, hi in EGGER:
 # ---------------------------------------------------------------
 REPORTED = [
     # Table 1 / primary analysis (verification output)
-    ("Table 1", "IVW (primary)", 1.249, 1.126, 1.385, 2.53e-5, "verify_estimates.log", ""),
+    ("Table 1", "IVW (fixed effects)", 1.249, 1.126, 1.385, 2.53e-5, "verify_estimates.log", ""),
     ("Table 1", "Weighted median (standard re-fit)", 1.181, 1.014, 1.376, 0.033, "egger_wm_results.csv", "standard TwoSampleMR re-fit"),
     ("Table 1", "MR-Egger (standard re-fit)", 1.439, 0.775, 2.671, 0.249, "egger_wm_results.csv", ""),
     ("Table 1", "MR-Egger intercept (standard re-fit)", None, None, None, 0.649, "egger_wm_results.csv", "intercept -0.00096, se 0.00211"),
@@ -98,8 +98,8 @@ REPORTED = [
     ("Table S1", "Relaxed IVW", 1.190, 1.123, 1.261, 4.27e-9, "02_GPANXD_to_CNSP_MR_results.csv", ""),
     ("Table S1", "Relaxed weighted median", 1.215, 1.111, 1.328, 1.88e-5, "02_GPANXD_to_CNSP_MR_results.csv", ""),
     ("Table S1", "Relaxed weighted mode (historical)", 1.193, 0.877, 1.622, 0.263, "real_mr_results.csv", "182 instruments; b=0.176082714591095, se=0.156923410514946, archived p=0.263309091712177; source verified, not restored to the current IVW/weighted-median/MR-Egger table"),
-    ("Table S1", "Relaxed MR-Egger intercept", None, None, None, 0.225, "run_log_02_03_06.txt", "also 01_严格阈值对比分析报告.md; verify_estimates.log gives 0.78"),
-    ("Table S1", "Relaxed Cochran's Q", None, None, None, 0.066, "01_严格阈值对比分析报告.md", "reported Q=210.4, df=181; run_log_02_03_06.txt prints Q_pval=0.0703 without a Q statistic"),
+    ("Table S1", "Relaxed MR-Egger intercept", None, None, None, 0.223, "real_snp_data.csv", "two-sided Wald z from the standard fit"),
+    ("Table S1", "Relaxed Cochran's Q", None, None, None, 0.066, "01_严格阈值对比分析报告.md", "reported Q=210.4, df=181"),
     # Table S2
     ("Table S2", "GP-ANXD IVW", 1.190, 1.123, 1.261, 4.27e-9, "02_GPANXD_to_CNSP_MR_results.csv", ""),
     ("Table S2", "GP-ANXD weighted median", 1.215, None, None, 1.88e-5, "02_phenotype_comparison_summary.csv", "CI not printed in this summary"),
@@ -254,13 +254,14 @@ with open(RECONCILIATION_OUT, "w", newline="", encoding="utf-8") as f:
                 "p_now_reported", "OR", "CI_low", "CI_high", "action"])
     for r in egger_rows:
         if r["src"] == "real_mr_results.csv":
-            # Standard WLS re-fit: the reported p is the two-sided t p from the
-            # archived standard fit (df = n-2), not the normal approximation.
+            # Standard WLS re-fit: p_arch is the pval printed in the archived CSV
+            # (two-sided t, df = n-2); the reported p is the two-sided Wald z on
+            # the same b/se basis as the confidence interval.
             w.writerow([r["loc"], r["src"], "MR Egger (standard WLS re-fit)", r["n"],
-                        f"{r['b']:.10g}", f"{r['se']:.10g}", r["p_arch"],
+                        f"{r['b']:.10g}", f"{r['se']:.10g}", f"{r['p_arch']:.4f}",
                         f"{r['p_exact']:.4f}", f"{r['p_printed']:.4f}",
-                        f"{r['p_arch']:.4f}", r["orv"], r["lo"], r["hi"],
-                        "re-fitted with standard WLS from 182 archived variants; t-based p from archived standard fit; archived bootstrap slope 1.109 (p=0.132) retained for provenance only"])
+                        f"{r['p_exact']:.4f}", r["orv"], r["lo"], r["hi"],
+                        "re-fitted with standard WLS from 182 archived variants; reported p is the two-sided Wald z on the same b/se basis as the CI"])
         else:
             w.writerow([r["loc"], r["src"], "MR Egger (bootstrap)", r["n"],
                         f"{r['b']:.10g}", f"{r['se']:.10g}", r["p_arch"],

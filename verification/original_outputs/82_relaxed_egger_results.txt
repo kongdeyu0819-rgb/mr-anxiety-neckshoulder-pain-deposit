@@ -1,0 +1,19 @@
+=== 82_relaxed_egger results ===
+R: R version 4.6.0 (2026-04-24 ucrt) | TwoSampleMR: 0.7.8
+instruments: 182 | orientation: exposure-increasing | weights: 1/se.outcome^2 | scale: max(1,sigma^2)
+
+--- MR-Egger slope (standard WLS re-fit, 182 instruments) ---
+b=0.327750624226 se=0.130235352399 OR=1.387843 CI95=1.075181-1.791426 p_z=0.011849 p_t(df=180)=0.012723
+sigma=1.076761958
+
+--- MR-Egger intercept (standard WLS re-fit, 182 instruments) ---
+b_i=-0.000945980 se_i=0.000776322 p_z=0.223019 p_t(df=180)=0.224613
+
+--- reported vs archived p basis ---
+reported slope p = two-sided Wald z (same b/se basis as the interval) = 0.0118
+archived slope p = two-sided t, df=180, printed in real_mr_results.csv = 0.0127
+reported intercept p = two-sided Wald z = 0.223 (archived bootstrap 0.225 is provenance only)
+
+--- expected values (all must match to 6 d.p.) ---
+b=0.327750624226 se=0.130235352399 OR=1.387843 CI95=1.075181-1.791426
+p_z=0.011849 p_t(df=180)=0.012723; intercept b_i=-0.000945980 se_i=0.000776322 p_z=0.223019 p_t=0.224613

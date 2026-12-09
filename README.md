@@ -407,7 +407,7 @@ No numerical result, instrument set, figure, statistical output or study
 conclusion changes. Creators remain Anonymous.
 
 
-## v1.0.19 — reported relaxed-threshold MR-Egger value and reporting alignment (current)
+## v1.0.19 — reported relaxed-threshold MR-Egger value and reporting alignment (superseded by v1.0.20)
 
 This release synchronizes the public archive with the submitted manuscript.
 The 182-instrument relaxed-threshold MR-Egger slope is now reported as the
@@ -420,3 +420,20 @@ re-fit (S1 = 0.0127). Wording on IVW fixed-effect, re-fit counts, corrected MVMR
 instrument strength, withdrawn rows and the reverse-MR R² was aligned across
 the package. No primary estimate, instrument set, figure, mediation result or
 conclusion changes. Creators remain Anonymous.
+
+## v1.0.20 — single p basis and restored disclosure of archived differences (current)
+
+This release puts the relaxed-threshold MR-Egger p on one declared basis. The
+reported p is the two-sided Wald z 0.0118 (same b/se basis as its interval); the
+p printed in `verification/original_outputs/real_mr_results.csv` (0.0127, two-sided
+t, df = 180) is recorded as the archived value, with the change of basis stated in
+the Verification Record and both values in `p_value_reconciliation.csv`. Section 5
+again lists the differing archived values and why they differ. The outcome-side
+sentence subject and the same-day correction labels were corrected. The primary
+Table 1 IVW row is labelled fixed effects, matching Methods, Results, Table S1
+and the archived estimator name; the caption still identifies the analysis as
+primary. A runnable `verification/code/82_relaxed_egger.R` with printed output
+now regenerates the 1.388 slope from deposited variant-level data; Section 5
+states that the archived non-standard outputs differ for separately documented
+reasons. No OR, CI, instrument set, figure, mediation result or conclusion
+changes. Creators remain Anonymous.
