@@ -85,3 +85,24 @@ dir.create("results", showWarnings = FALSE, recursive = TRUE)
 write.csv(power_results, "results/04_reverse_MR_power_analysis.csv", row.names = FALSE)
 write.csv(power_curve,   "results/04_reverse_MR_power_curve.csv",   row.names = FALSE)
 cat("Wrote results/04_reverse_MR_power_analysis.csv and results/04_reverse_MR_power_curve.csv\n")
+
+
+# ---- Observed-standard-error basis (reported since 2026-12-10) -----------------
+# The 25-variant fixed-effect IVW estimate from the deposited actual-results file
+# has b = 0.024840 and se = 0.021049.  Deriving power from the observed SE avoids
+# the outcome-scale assumption of the continuous-outcome Brion approximation.
+se_obs   <- 0.0210493014069616
+z80      <- qnorm(0.975) + qnorm(0.80)   # 2.8016
+z50      <- qnorm(0.975)                 # 1.9600
+mde80_obs <- exp(z80 * se_obs)           # 1.0607 -> 1.061
+mde50_obs <- exp(z50 * se_obs)           # 1.0421 -> 1.042
+cat(sprintf("Observed-SE (reported) minimum detectable OR, 80%% power: %.3f\n", mde80_obs))
+cat(sprintf("Observed-SE (reported) minimum detectable OR, 50%% power: %.3f\n", mde50_obs))
+cat(sprintf("Observed SE %.7f vs Brion-implied SE %.5f (ratio %.2f)\n",
+            se_obs, 1/sqrt(N_outcome * 0.001112626),
+            (1/sqrt(N_outcome * 0.001112626)) / se_obs))
+
+power_results$ObsSE_MDE_80power <- round(mde80_obs, 3)
+power_results$ObsSE_MDE_50power <- round(mde50_obs, 3)
+power_results$MDE_basis <- "observed SE (reported); Brion columns = conservative upper bounds"
+write.csv(power_results, "results/04_reverse_MR_power_analysis.csv", row.names = FALSE)

@@ -1,2 +1,2 @@
-"Analysis","Threshold","N_SNPs","Total_R2","Mean_F","Min_F","Outcome_N","Actual_reverse_OR","Actual_reverse_P","Min_detectable_OR_80power","Min_detectable_OR_50power","Power_adequate"
-"Reverse MR (CNSP -> GP-ANXD)","p<1e-5",26,0.001152,21.4,19.5,459560,1.025,0.238,1.129,1.089,"ADEQUATE_FOR_OR>=1.13"
+"Analysis","Threshold","N_SNPs","Total_R2","Mean_F","Min_F","Outcome_N","Actual_reverse_OR","Actual_reverse_P","Brion_MDE_80power_upper_bound","Brion_MDE_50power_upper_bound","ObsSE_MDE_80power_reported","ObsSE_MDE_50power_reported","Obs_SE","MDE_basis"
+"Reverse MR (CNSP -> GP-ANXD)","p<1e-5",26,0.001152,21.4,19.5,459560,1.025,0.238,1.129,1.089,1.061,1.042,0.021049,"observed SE reported; Brion conservative upper bounds only"

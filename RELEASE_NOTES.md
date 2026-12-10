@@ -1,8 +1,8 @@
 # Release notes — alignment with the R3 revised manuscript
 
-## Current package — v1.0.20
+## Current package — v1.0.21
 
-This document records the version history through v1.0.20, the sole current release in this record. Earlier versions are historical and superseded.
+This document records the version history through v1.0.21, the sole current release in this record. Earlier versions are historical and superseded.
 
 ## 2026-11-08 — v1.0.6 preparation (superseded)
 
@@ -350,3 +350,20 @@ primary estimate.
 No primary IVW estimate (OR 1.249, 95% CI 1.126-1.385, p = 2.53 x 10^-5),
 40-instrument set, figure, mediation result or study conclusion changes.
 Creators remain Anonymous.
+
+## 2026-12-10 — v1.0.21 — reverse-MR power on observed standard error (current)
+
+The reported minimum detectable odds ratios for the reverse analysis are now derived
+from the observed fixed-effect IVW standard error (SE = 0.021): 1.061 at 80% power and
+1.042 at 50%, using MDE = exp(z x SE). The Brion continuous-outcome approximation had
+implied SE = 0.044, about 2.1 times the observed SE, because it omits the variance of
+the binary outcome (K(1-K) = 0.22); its values (1.129/1.089 for 26 variants and
+1.132/1.091 for 25 variants) are retained as disclosed conservative upper bounds and
+are no longer the reported power basis. The interpretive sentence uses the 95% CI
+(0.984-1.068), which excludes reverse ORs above about 1.07. `REVERSE_MR_POWER_NOTES.md`
+section 8 and `CORRECTIONS.md` record the derivation; the power script and archived CSV
+carry the observed-SE columns. The Table S2 PGC-MDD MR-Egger row is labelled bootstrap
+and the abstract qualifier approximate is restored. The combined R2, the 3.45%
+contribution of rs4973076 and the superseded run-log paragraph are unchanged. No
+primary IVW estimate (OR 1.249, 95% CI 1.126-1.385, p = 2.53 x 10^-5), 40-instrument
+set, figure, mediation result or study conclusion changes. Creators remain Anonymous.

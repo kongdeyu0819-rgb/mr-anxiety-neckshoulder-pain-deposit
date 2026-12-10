@@ -437,3 +437,15 @@ now regenerates the 1.388 slope from deposited variant-level data; Section 5
 states that the archived non-standard outputs differ for separately documented
 reasons. No OR, CI, instrument set, figure, mediation result or conclusion
 changes. Creators remain Anonymous.
+
+## v1.0.21 — reverse-MR power on observed standard error (current)
+
+The reported reverse-MR minimum detectable odds ratios now use the observed fixed-effect
+IVW standard error (SE = 0.021): 1.061 at 80% power and 1.042 at 50%. The earlier Brion
+values (1.129/1.089 and 1.132/1.091) are disclosed conservative upper bounds only,
+because that approximation implies SE = 0.044, about twice the observed SE, having
+omitted the binary-outcome variance K(1-K) = 0.22. The interpretation uses the 95% CI
+(0.984-1.068), which excludes reverse ORs above about 1.07. The Table S2 PGC-MDD
+MR-Egger row is labelled bootstrap and the abstract qualifier approximate is restored.
+No OR, CI, instrument set, figure, mediation result or conclusion changes. Creators
+remain Anonymous.

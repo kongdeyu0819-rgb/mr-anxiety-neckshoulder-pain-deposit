@@ -142,3 +142,33 @@ rs4973076 has R² = 3.9756 × 10⁻⁵ (3.45% of the total); the 25-variant tota
 a saved R session, which was never created. No primary-analysis estimate,
 instrument set, figure or code file was changed, and no new MR hypothesis was
 tested.
+
+
+## 8. Observed-standard-error power basis (2026-12-10)
+
+A further review identified that the Brion approximation exp(z/√(N·R²)), derived for a
+standardized continuous outcome, was being applied to the binary GP-ANXD outcome as the
+reported power basis. Its implied standard error, 1/√(N·R²) = 1/√(459,560 × 0.001112626)
+= 0.0442 for the 25 harmonised variants, is about 2.1 times the observed fixed-effect IVW
+standard error of 0.02105 taken directly from `original_outputs/04_reverse_MR_actual_results.csv`
+(b = 0.024840, se = 0.021049, 25 SNPs). The discrepancy is the outcome-variance factor
+omitted by the continuous-outcome approximation: solving √(K(1−K)) = 0.02105 × √(N·R²)
+gives K(1−K) = 0.2266, of the order expected for a binary 0/1 outcome (~0.22).
+
+From 7 December 2026 the reported minimum detectable odds ratios are therefore derived
+from the observed standard error rather than from R²: MDE = exp(z × SE), with z = 2.8016
+for 80% power and z = 1.9600 for 50% power at two-sided α = 0.05. This gives
+**1.061 at 80% power and 1.042 at 50% power**. Because the observed standard error is a
+property of the fitted estimator, this basis requires no assumption about the outcome
+scale. The corresponding conclusion is stated in terms of the 95% CI: the interval
+0.984–1.068 excludes reverse odds ratios above approximately 1.07, while smaller
+effects remain compatible with the data.
+
+The Brion values (1.129/1.089 for the 26-variant R² = 0.001152; 1.132/1.091 for the
+25-variant R² = 0.001112626) remain reproducible from `code/04_reverse_MR_power_calculation.R`
+and are retained as **disclosed conservative upper bounds only**. They are not the
+reported power basis in any report layer. The combined R², the 3.45% contribution of
+rs4973076 and the superseded 3.095 paragraph in the run log remain documented exactly as
+before, since they answer the editor's separate questions about R² derivation and
+instrument contribution. No primary estimate, instrument set, figure or mediation result
+changes.
