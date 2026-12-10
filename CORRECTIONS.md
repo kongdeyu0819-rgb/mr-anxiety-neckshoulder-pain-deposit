@@ -1,5 +1,20 @@
 # Corrections
 
+## 2026-12-10 — Reverse-MR power basis changed to observed standard error
+
+The reported minimum detectable odds ratios for the reverse analysis were previously
+computed with the Brion continuous-outcome approximation exp(z/√(N·R²)), giving 1.129/1.089
+(26 variants) and 1.132/1.091 (25 variants). That approximation implies a standard error
+of 0.044, about 2.1 times the observed fixed-effect IVW standard error of 0.02105 in
+`original_outputs/04_reverse_MR_actual_results.csv`, because it omits the variance of the
+binary outcome (K(1−K) ≈ 0.22). The reported basis was therefore changed to the observed
+standard error: MDE = exp(z × SE), giving **1.061 at 80% power and 1.042 at 50% power**.
+The interpretive sentence now uses the 95% CI (0.984–1.068), which excludes reverse ORs
+above about 1.07. The Brion values remain reproducible and are disclosed as conservative
+upper bounds in Table S4(b) and `REVERSE_MR_POWER_NOTES.md` §8; they are not reported as
+the study's minimum detectable effects. No OR, CI, instrument set, figure or primary
+conclusion changes.
+
 ## 2026-12-10 — runnable reproduction script and slope-specific mechanism account
 
 A verification check found that the statement that the relaxed-threshold MR-Egger
@@ -446,19 +461,3 @@ reproduction of an archived diagnostic, not a new Mendelian randomisation
 hypothesis or a change to the primary analysis: no estimate, instrument set,
 figure or file under `code/` or `results/` was altered, and no saved R session
 from the original run existed or was restored. Creators remain Anonymous.
-
-
-## 2026-12-10 — Reverse-MR power basis changed to observed standard error
-
-The reported minimum detectable odds ratios for the reverse analysis were previously
-computed with the Brion continuous-outcome approximation exp(z/√(N·R²)), giving 1.129/1.089
-(26 variants) and 1.132/1.091 (25 variants). That approximation implies a standard error
-of 0.044, about 2.1 times the observed fixed-effect IVW standard error of 0.02105 in
-`original_outputs/04_reverse_MR_actual_results.csv`, because it omits the variance of the
-binary outcome (K(1−K) ≈ 0.22). The reported basis was therefore changed to the observed
-standard error: MDE = exp(z × SE), giving **1.061 at 80% power and 1.042 at 50% power**.
-The interpretive sentence now uses the 95% CI (0.984–1.068), which excludes reverse ORs
-above about 1.07. The Brion values remain reproducible and are disclosed as conservative
-upper bounds in Table S4(b) and `REVERSE_MR_POWER_NOTES.md` §8; they are not reported as
-the study's minimum detectable effects. No OR, CI, instrument set, figure or primary
-conclusion changes.

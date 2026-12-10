@@ -1,8 +1,8 @@
 # Release notes — alignment with the R3 revised manuscript
 
-## Current package — v1.0.21
+## Current package — v1.0.22
 
-This document records the version history through v1.0.21, the sole current release in this record. Earlier versions are historical and superseded.
+This document records the version history through v1.0.22, the sole current release in this record. Earlier versions are historical and superseded.
 
 ## 2026-11-08 — v1.0.6 preparation (superseded)
 
@@ -351,7 +351,7 @@ No primary IVW estimate (OR 1.249, 95% CI 1.126-1.385, p = 2.53 x 10^-5),
 40-instrument set, figure, mediation result or study conclusion changes.
 Creators remain Anonymous.
 
-## 2026-12-10 — v1.0.21 — reverse-MR power on observed standard error (current)
+## 2026-12-10 — v1.0.21 — reverse-MR power on observed standard error (superseded by v1.0.22)
 
 The reported minimum detectable odds ratios for the reverse analysis are now derived
 from the observed fixed-effect IVW standard error (SE = 0.021): 1.061 at 80% power and
@@ -367,3 +367,14 @@ and the abstract qualifier approximate is restored. The combined R2, the 3.45%
 contribution of rs4973076 and the superseded run-log paragraph are unchanged. No
 primary IVW estimate (OR 1.249, 95% CI 1.126-1.385, p = 2.53 x 10^-5), 40-instrument
 set, figure, mediation result or study conclusion changes. Creators remain Anonymous.
+
+## 2026-12-10 — v1.0.22 — presentation-only archive correction (current)
+
+The 2026-12-10 entry describing the reverse-MR power-basis change in `CORRECTIONS.md`
+was appended at the end of the file even though the record is ordered newest-first;
+it is now placed at the top. The standard-error notation in the archived
+`STATISTICAL_VERIFICATION_RECORD.md` and its generation template was changed from
+`|bx|/se.outcome^2` to `abs(bx)/se.outcome^2` to match the revised word copy, removing
+a pipe character that could be read as a markdown table delimiter. These are
+presentation changes only: no OR, CI, p value, instrument set, figure, mediation
+result, reverse-MR power basis or study conclusion changes. Creators remain Anonymous.

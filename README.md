@@ -438,7 +438,7 @@ states that the archived non-standard outputs differ for separately documented
 reasons. No OR, CI, instrument set, figure, mediation result or conclusion
 changes. Creators remain Anonymous.
 
-## v1.0.21 — reverse-MR power on observed standard error (current)
+## v1.0.21 — reverse-MR power on observed standard error (superseded by v1.0.22)
 
 The reported reverse-MR minimum detectable odds ratios now use the observed fixed-effect
 IVW standard error (SE = 0.021): 1.061 at 80% power and 1.042 at 50%. The earlier Brion
@@ -449,3 +449,11 @@ omitted the binary-outcome variance K(1-K) = 0.22. The interpretation uses the 9
 MR-Egger row is labelled bootstrap and the abstract qualifier approximate is restored.
 No OR, CI, instrument set, figure, mediation result or conclusion changes. Creators
 remain Anonymous.
+
+## v1.0.22 — presentation-only archive correction (current)
+
+The 2026-12-10 CORRECTIONS.md entry is moved to the top so the record reads
+newest-first, and the archived Statistical Verification Record and its template use
+`abs(bx)/se.outcome^2` instead of the pipe form, matching the revised word copy.
+No estimate, confidence interval, p value, instrument set, figure, mediation result,
+power basis or conclusion changes. Creators remain Anonymous.

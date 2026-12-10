@@ -235,7 +235,7 @@ the applicable estimator and reproduction details.
   implementation: their p values come from the bootstrap and their intervals use a
   normal approximation; they are retained only in the archived files. The 1.193
   value in `verify_estimates.log` is reproduced by an unoriented fit with weights
-  |bx|/se.outcome^2 and no residual-variance scaling (b = 0.17612, SE = 0.36493,
+  abs(bx)/se.outcome^2 and no residual-variance scaling (b = 0.17612, SE = 0.36493,
   OR 1.193, 95% CI 0.583-2.439, p = 0.629). The intercept printed in that same log
   (b = 0.00006, SE = 0.00021, p = 0.78) is reproduced only when the residual-variance
   scaling is applied, so that archived block mixes two standard-error bases. None of
